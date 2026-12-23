@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff7fa">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Meu cantinho</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#fff8fb;
+  --card:#ffffff;
+  --ink:#362930;
+  --soft:#8f7e86;
+  --pink:#ff8fb3;
+  --pink-dark:#e86b95;
+  --pink-light:#ffd6e4;
+  --pink-soft:#fff0f5;
+  --lilac:#e9e1ff;
+  --lilac-ink:#6b58a6;
+  --yellow:#fff2d6;
+  --yellow-ink:#9a6b16;
+  --mint:#e1f7eb;
+  --mint-ink:#2f7a53;
+  --blue:#e1f0ff;
+  --blue-ink:#326a9c;
+  --line:#f3e4ea;
+  --m-bem:#ffd6e4;
+  --m-ok:#e9e1ff;
+  --m-cansado:#fff2d6;
+  --m-cheio:#e1f0ff;
+}
+body[data-cor="lilas"]{--pink:#a894f5;--pink-dark:#836bd9;--pink-light:#dfd8fc;--pink-soft:#f4f1fe;--line:#ebe6fa}
+body[data-cor="menta"]{--pink:#63c798;--pink-dark:#42a375;--pink-light:#cdeee0;--pink-soft:#eef9f3;--line:#e0f1e9}
+body[data-cor="ceu"]{--pink:#6ab3e0;--pink-dark:#4790bd;--pink-light:#cfe8f7;--pink-soft:#eef7fc;--line:#e0eef7}
+body[data-cor="cereja"]{--pink:#e86b86;--pink-dark:#c94c67;--pink-light:#f9d2da;--pink-soft:#fdf0f3;--line:#f4dfe4}
+body[data-cor="pessego"]{--pink:#f59e7a;--pink-dark:#d97b54;--pink-light:#fce2d7;--pink-soft:#fef4f0;--line:#f5e5de}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;
+  padding:0;
+  background:var(--bg);
+  background-image:radial-gradient(var(--pink-light) 1px, transparent 1px);
+  background-size:26px 26px;
+  color:var(--ink);
+  font:15px/1.5 "Nunito",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+
+.wrap{
+  max-width:460px;
+  margin:0 auto;
+  padding-top:max(18px,env(safe-area-inset-top,0px));
+  padding-bottom:calc(112px + env(safe-area-inset-bottom,0px));
+  padding-left:max(18px,env(safe-area-inset-left,0px));
+  padding-right:max(18px,env(safe-area-inset-right,0px));
+}
+
+/* Topo limpo */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.topbar-btn{
+  width:42px;height:42px;border-radius:14px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:1.1rem;
+  display:grid;place-items:center;box-shadow:0 4px 12px rgba(255,143,179,.1);cursor:pointer;
+}
+.greet{margin-bottom:16px;position:relative}
+.greet h1{font-family:"Fredoka",system-ui,sans-serif;font-size:1.7rem;font-weight:600;line-height:1.15;margin:0;color:var(--ink)}
+.greet h1 span{color:var(--pink-dark)}
+.greet p{margin:3px 0 0;color:var(--soft);font-size:.88rem}
+
+/* Adesivos fofos */
+.sticker{position:absolute;pointer-events:none;user-select:none;filter:drop-shadow(0 3px 6px rgba(255,143,179,.22));z-index:2}
+.sticker-bunny{top:-26px;right:12px;width:52px;height:52px}
+.sticker-cat{top:-22px;right:14px;width:46px;height:46px}
+
+/* Seções */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}
+.sec-head h2{font-family:"Fredoka",system-ui,sans-serif;font-size:1.08rem;font-weight:600;margin:0;color:var(--ink)}
+.sec-link{background:none;border:0;color:var(--pink-dark);font:700 .84rem "Nunito",sans-serif;cursor:pointer;padding:4px}
+
+/* Cards */
+.card{
+  position:relative;background:var(--card);border-radius:22px;padding:16px;
+  margin-bottom:14px;box-shadow:0 6px 18px rgba(54,41,48,.04);border:1px solid var(--line);
+}
+
+/* Barra de Humor em bolinhas pastel (igual à referência) */
+.mood-row{display:flex;justify-content:space-between;gap:8px;margin-bottom:14px}
+.mood-pill{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;
+  background:none;border:0;padding:4px 0;cursor:pointer;font:700 .74rem "Nunito",sans-serif;color:var(--soft);
+}
+.mood-circle{
+  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  font-size:1.35rem;border:2.5px solid transparent;transition:transform .15s, border-color .15s;
+}
+.mood-pill[aria-pressed="true"] .mood-circle{border-color:var(--pink-dark);transform:scale(1.08)}
+.mood-pill[aria-pressed="true"]{color:var(--ink)}
+
+/* Grade de Afirmação + Streak (igual à referência) */
+.bento-2{display:grid;grid-template-columns:1.45fr 1fr;gap:12px;margin-bottom:14px}
+.bento-aff{background:var(--lilac);border-radius:22px;padding:16px;border:0;position:relative}
+.bento-aff label{display:block;font-size:.76rem;font-weight:800;color:var(--lilac-ink);margin-bottom:6px}
+.bento-aff textarea{
+  background:transparent;border:0;padding:0;min-height:66px;resize:none;
+  font:600 .9rem/1.4 "Nunito",sans-serif;color:#4a3b7a;width:100%;
+}
+.bento-aff textarea:focus{outline:none;background:rgba(255,255,255,.45);border-radius:10px;padding:4px}
+.bento-streak{
+  background:var(--pink-soft);border-radius:22px;padding:14px;text-align:center;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+}
+.bento-streak b{font-family:"Fredoka",sans-serif;font-size:1.9rem;color:var(--pink-dark);line-height:1.1}
+.bento-streak span{font-size:.74rem;color:var(--soft);font-weight:700}
+
+/* 4 Cards coloridos "Menu de Autocuidado" (igual à referência) */
+.menu-4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.m4-btn{
+  border:0;border-radius:18px;padding:14px 6px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  font:800 .74rem/1.2 "Nunito",sans-serif;color:var(--ink);
+  transition:transform .12s;
+}
+.m4-btn:active{transform:scale(.95)}
+.m4-btn span.ic{font-size:1.4rem}
+.m4-pink{background:var(--pink-soft);color:#b04569}
+.m4-lilac{background:var(--lilac);color:var(--lilac-ink)}
+.m4-yellow{background:var(--yellow);color:var(--yellow-ink)}
+.m4-mint{background:var(--mint);color:var(--mint-ink)}
+
+/* Banner Dica / Frase editável */
+.tip-card{
+  background:var(--yellow);border-radius:22px;padding:16px;display:flex;gap:12px;align-items:center;margin-bottom:14px;
+}
+.tip-card textarea{
+  background:transparent;border:0;padding:0;min-height:42px;resize:none;
+  font:700 .88rem/1.35 "Nunito",sans-serif;color:var(--yellow-ink);width:100%;
+}
+.tip-card textarea:focus{outline:none;background:rgba(255,255,255,.5);border-radius:8px;padding:4px}
+
+/* Progresso da semana */
+.week-prog-card{
+  background:linear-gradient(135deg, var(--pink-soft), #ffffff 65%, var(--lilac));
+  border:1.5px solid var(--pink-light);
+}
+.week-pct-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.week-pct{font-family:"Fredoka",sans-serif;font-size:2.3rem;font-weight:600;color:var(--pink-dark);line-height:1}
+.week-sub{font-size:.82rem;color:var(--soft);font-weight:700}
+
+/* Lista de passos editável */
+.step-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.step-item:last-child{border-bottom:0}
+.step-num{
+  width:28px;height:28px;border-radius:50%;font:800 .78rem "Nunito",sans-serif;
+  display:grid;place-items:center;flex:none;color:#fff;
+}
+.sn-1{background:#ff9ebb}.sn-2{background:#ffd166;color:#5c4500}.sn-3{background:#a2d2ff;color:#1d4e7a}.sn-4{background:#cdb4db}.sn-5{background:#9ad9b4;color:#1f5e35}
+.step-txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.step-txt b{display:block;font-size:.93rem;color:var(--ink)}
+.step-txt span{display:block;font-size:.78rem;color:var(--soft)}
+.step-txt.done b{text-decoration:line-through;color:var(--soft)}
+.chk-btn{
+  width:28px;height:28px;border-radius:50%;border:2px solid var(--pink-light);
+  background:#fff;color:#fff;display:grid;place-items:center;
+  cursor:pointer;flex:none;font-size:.82rem;font-weight:900;padding:0;
+}
+.chk-btn.on{background:var(--pink);border-color:var(--pink)}
+.edit-inline{
+  width:100%;background:var(--pink-soft);border-radius:14px;padding:10px;margin-top:8px;
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+
+/* Segmented control */
+.seg{display:flex;background:var(--card);border-radius:999px;padding:4px;border:1px solid var(--line);margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;padding:9px 10px;border-radius:999px;font:700 .84rem "Nunito",sans-serif;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--pink);color:#fff;box-shadow:0 4px 12px rgba(255,143,179,.28)}
+
+/* Mini Calendário de Emoções */
+.mood-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;margin-top:10px}
+.mood-grid b{font-size:.72rem;color:var(--soft);font-weight:700}
+.mood-day{
+  aspect-ratio:1/1;border-radius:12px;background:var(--pink-soft);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;font-weight:700;color:var(--ink);
+}
+.mood-day.empty{background:transparent}
+.mood-day.hj{outline:2px solid var(--pink-dark);outline-offset:-1px}
+.mood-day.m-bem{background:var(--m-bem);color:#9e3c5c}
+.mood-day.m-ok{background:var(--m-ok);color:var(--lilac-ink)}
+.mood-day.m-cansado{background:var(--m-cansado);color:var(--yellow-ink)}
+.mood-day.m-cheio{background:var(--m-cheio);color:var(--blue-ink)}
+.mood-legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px;font-size:.76rem;color:var(--soft)}
+.mood-legend span{display:flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* Inputs & Botões */
+input[type=text],input[type=date],input[type=time],input[type=number],textarea,select{
+  width:100%;font:inherit;color:var(--ink);
+  background:var(--pink-soft);border:1.5px solid transparent;
+  border-radius:14px;padding:10px 13px;min-height:42px;
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pink);background:#fff}
+form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+form .grow{flex:1 1 100%}form .half{flex:1 1 115px}
+.btn{
+  background:var(--pink);color:#fff;border:0;border-radius:999px;
+  padding:11px 18px;font:800 .9rem "Nunito",sans-serif;cursor:pointer;
+  width:100%;box-shadow:0 5px 14px rgba(255,143,179,.28);
+}
+.btn-soft{background:var(--pink-soft);color:var(--pink-dark);box-shadow:none}
+.icon-x{background:none;border:0;color:var(--soft);cursor:pointer;font-size:.98rem;padding:6px;border-radius:50%}
+
+.linha{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.linha button{
+  background:var(--pink-soft);color:var(--ink);border:1.5px solid transparent;
+  border-radius:999px;padding:8px 14px;font:700 .84rem "Nunito",sans-serif;cursor:pointer;
+}
+.linha button[aria-pressed="true"]{background:var(--pink);color:#fff}
+
+.barra{height:12px;background:var(--pink-soft);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg, #ffa8c5, var(--pink-dark));border-radius:99px;transition:width .35s ease}
+
+/* Barra inferior IDÊNTICA à referência (Home, Explore, +, Journal, Profile) */
+nav{
+  position:fixed;left:0;right:0;bottom:0;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-around;
+  padding:8px 6px calc(10px + env(safe-area-inset-bottom,0px));
+  z-index:20;
+  box-shadow:0 -4px 20px rgba(255,143,179,.08);
+}
+nav button{
+  flex:1;border:0;background:none;color:#a89aa1;
+  font:700 .7rem "Nunito",sans-serif;padding:4px 2px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current="page"]{color:var(--pink-dark)}
+nav .fab{
+  flex:none;width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg, #ffa8c6, var(--pink-dark));
+  color:#fff;display:grid;place-items:center;margin-top:-18px;
+  box-shadow:0 8px 20px rgba(255,143,179,.45);border:4px solid #fff;
+}
+nav .fab svg{width:24px;height:24px;stroke:#fff;stroke-width:2.5}
+
+/* Tela de Sobrecarga */
+#alerta{
+  position:fixed;inset:0;z-index:50;overflow:auto;
+  background:linear-gradient(180deg, #fff1f5 0%, #f3efff 100%);
+  padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(32px + env(safe-area-inset-bottom,0px));
+}
+.sos-wrap{max-width:440px;margin:0 auto}
+.sos-badge{display:inline-block;background:#fff;color:var(--pink-dark);padding:6px 14px;border-radius:999px;font:800 .78rem "Nunito",sans-serif;margin-bottom:14px}
+.sos-card{background:#fff;border-radius:26px;padding:22px;box-shadow:0 12px 30px rgba(255,143,179,.16);text-align:center;margin-bottom:16px}
+#amsg{font-family:"Fredoka",system-ui,sans-serif;font-size:1.3rem;line-height:1.45;color:var(--ink);margin:0}
+.sos-breath{background:rgba(255,255,255,.8);border-radius:22px;padding:18px;text-align:center;margin-bottom:16px}
+.bola{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #fff, var(--pink));margin:14px auto;transition:transform 4s ease-in-out}
+.bola.cheia{transform:scale(1.38)}
+.sos-steps{background:#fff;border-radius:22px;padding:16px 18px;margin-bottom:16px}
+.sos-links a{display:block;text-align:center;margin-bottom:8px;padding:13px;border-radius:999px;background:var(--pink-dark);color:#fff;font:800 .92rem "Nunito",sans-serif;text-decoration:none}
+.sos-links a.sec{background:#fff;color:var(--pink-dark);border:1.5px solid var(--pink-light)}
+
+.soft{color:var(--soft);font-size:.82rem}
+.total{font-family:"Fredoka",sans-serif;font-size:1.9rem;color:var(--ink);margin:0}
+.disco{width:190px;height:190px;border-radius:50%;margin:14px auto;background:conic-gradient(var(--pink) var(--p,100%), var(--pink-soft) 0);display:grid;place-items:center}
+.disco b{width:130px;height:130px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:"Fredoka",sans-serif;font-size:1.9rem}
+
+body.has-bg::before{
+  content:"";position:fixed;inset:0;
+  background:rgba(255,248,251,.72);
+  backdrop-filter:blur(1.5px);
+  -webkit-backdrop-filter:blur(1.5px);
+  pointer-events:none;z-index:-1;
+}
+.greet-row{display:flex;align-items:center;gap:12px}
+.greet-av{
+  width:56px;height:56px;border-radius:50%;object-fit:cover;
+  border:2.5px solid var(--pink-light);background:#fff;flex:none;
+  box-shadow:0 4px 12px rgba(255,143,179,.22);cursor:pointer;
+}
+.foto-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.foto-row:last-child{border-bottom:0}
+.foto-row b{flex:1 1 100%;font-size:.86rem;color:var(--ink)}
+.foto-row input[type=file]{flex:1;min-width:0;font-size:.8rem;background:var(--pink-soft);padding:8px;border-radius:12px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <button class="topbar-btn" data-go="perfil" aria-label="Menu">☰</button>
+    <span class="soft">🎀 meu cantinho 🐰</span>
+    <button class="topbar-btn" id="sos" aria-label="Sobrecarga">💗</button>
+  </div>
+
+  <main>
+    <!-- 1. INÍCIO (HOME) -->
+    <div data-tab="hoje">
+      <div class="greet greet-row">
+        <img id="av-home" class="greet-av" alt="Minha foto" hidden>
+        <div>
+          <h1 id="oi">Olá! 💕</h1>
+          <p id="hoje">Como você está se sentindo hoje?</p>
+        </div>
+      </div>
+
+      <!-- Bolinhas de Humor -->
+      <div class="mood-row" id="mood-bar"></div>
+
+      <!-- Foto da My Melody + Streak -->
+      <div class="bento-2">
+        <div class="bento-aff" id="melody-slot" style="padding:0;overflow:hidden;border-radius:22px;background:#ffd6e4;min-height:130px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1.5px solid var(--pink-light)">
+          <img id="melody-img" src="my-melody.jpg" alt="My Melody" style="width:100%;height:100%;object-fit:cover;display:block">
+        </div>
+        <div class="bento-streak">
+          <span style="font-size:1.25rem">🔥</span>
+          <b id="streak-num">0%</b>
+          <span>da semana</span>
+        </div>
+      </div>
+
+      <!-- 4 Cards coloridos "Menu de Autocuidado" -->
+      <div class="sec-head">
+        <h2>Meu menu 🌸</h2>
+        <button class="sec-link" data-go="rotina">ver tudo</button>
+      </div>
+      <div class="menu-4">
+        <button class="m4-btn m4-pink" data-go="sos"><span class="ic">💗</span>Mente &<br>Pausa</button>
+        <button class="m4-btn m4-lilac" data-go="rotina"><span class="ic">🪷</span>Rotina &<br>Corpo</button>
+        <button class="m4-btn m4-yellow" data-go="foco"><span class="ic">⏳</span>Foco &<br>Timer</button>
+        <button class="m4-btn m4-mint" data-go="diario"><span class="ic">📔</span>Diário &<br>Notas</button>
+      </div>
+
+      <!-- Banner amarelo com frase editável -->
+      <div class="tip-card">
+        <span style="font-size:1.7rem">⭐</span>
+        <textarea id="tip-txt" placeholder="Pequenas mudanças, grandes brilhos! (toque para editar)"></textarea>
+      </div>
+
+      <!-- Próximo passo + Coelhinho fofo -->
+      <div class="sec-head"><h2>Próximo passo 🐰</h2></div>
+      <div class="card">
+        <svg class="sticker sticker-bunny" viewBox="0 0 80 80" aria-hidden="true">
+          <ellipse cx="26" cy="24" rx="8" ry="18" transform="rotate(-12 26 24)" fill="#ffd6e4" stroke="#ff8fb3" stroke-width="2.5"/>
+          <ellipse cx="54" cy="24" rx="8" ry="18" transform="rotate(12 54 24)" fill="#ffd6e4" stroke="#ff8fb3" stroke-width="2.5"/>
+          <ellipse cx="40" cy="50" rx="26" ry="22" fill="#fff" stroke="#ff8fb3" stroke-width="2.5"/>
+          <circle cx="31" cy="48" r="3" fill="#4a313a"/><circle cx="49" cy="48" r="3" fill="#4a313a"/>
+          <ellipse cx="25" cy="54" rx="4" ry="2.2" fill="#ffb3c6"/><ellipse cx="55" cy="54" rx="4" ry="2.2" fill="#ffb3c6"/>
+          <path d="M37 54q3 3 6 0" stroke="#4a313a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <b id="agora" style="font-size:1rem"></b>
+        <div class="barra"><i id="barra"></i></div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="soft" id="prog"></span>
+          <span class="soft" id="agua-mini"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. EXPLORAR / PROGRESSO DA SEMANA (0% a 100%) + EMOÇÕES -->
+    <div data-tab="progresso" hidden>
+      <div class="greet"><h1>Progresso <span>& Rotina</span> 🎀</h1><p>Tudo da semana de 0% a 100% e suas emoções.</p></div>
+
+      <div class="card week-prog-card">
+        <svg class="sticker sticker-cat" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M16 32L20 12l16 14zM64 32L60 12 44 26z" fill="#fff" stroke="#ff9ebb" stroke-width="2.5" stroke-linejoin="round"/>
+          <ellipse cx="40" cy="48" rx="26" ry="22" fill="#fff" stroke="#ff9ebb" stroke-width="2.5"/>
+          <circle cx="31" cy="46" r="3" fill="#4a313a"/><circle cx="49" cy="46" r="3" fill="#4a313a"/>
+          <path d="M38 51h4l-2 3z" fill="#ff7ca8"/>
+        </svg>
+        <b style="font-family:Fredoka,sans-serif;font-size:1.05rem;display:block">Progresso da semana</b>
+        <div class="week-pct-row">
+          <span class="week-pct" id="week-pct">0%</span>
+          <span class="week-sub" id="week-detail">0 de 0 concluídos</span>
+        </div>
+        <div class="barra" style="height:14px"><i id="week-bar"></i></div>
+        <span class="soft">Soma suas tarefas diárias e semanais (0% a 100%).</span>
+      </div>
+
+      <div class="card" style="background:linear-gradient(135deg,#fff0f5,#fff)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <b style="font-family:Fredoka,sans-serif;font-size:1.02rem">Emoções do mês 🌷</b>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button class="topbar-btn" id="m-ant" style="width:32px;height:32px">‹</button>
+            <span class="soft" id="m-nome" style="text-transform:capitalize;font-weight:700"></span>
+            <button class="topbar-btn" id="m-prox" style="width:32px;height:32px">›</button>
+          </div>
+        </div>
+        <div class="mood-grid" id="mood-cal"></div>
+        <div class="mood-legend">
+          <span><i class="dot" style="background:var(--m-bem)"></i>Feliz</span>
+          <span><i class="dot" style="background:var(--m-ok)"></i>Calma</span>
+          <span><i class="dot" style="background:var(--m-cansado)"></i>Cansaço</span>
+          <span><i class="dot" style="background:var(--m-cheio)"></i>Sobrecarga</span>
+        </div>
+      </div>
+
+      <div class="sec-head"><h2>Tarefas & Estudos 📚</h2></div>
+      <div class="card">
+        <div class="linha" id="filtro" style="margin:0 0 10px"></div>
+        <div id="tarefas-list"></div>
+        <form id="ft">
+          <input class="grow" type="text" id="tt" placeholder="Nova tarefa" required>
+          <select class="half" id="ta"><option value="estudo">📚 Estudo</option><option value="trabalho">💼 Trabalho</option></select>
+          <input class="half" type="date" id="td">
+          <button class="btn">+ Adicionar tarefa</button>
+        </form>
+      </div>
+
+      <div class="sec-head"><h2>Gastos do mês 💰</h2></div>
+      <div class="card">
+        <p class="total" id="total">R$ 0,00</p>
+        <p class="soft" id="sobra"></p>
+        <div class="barra"><i id="bg"></i></div>
+        <form id="fg">
+          <input class="grow" type="text" id="gt" placeholder="Com o quê?" required>
+          <input class="half" type="text" inputmode="decimal" id="gv" placeholder="Valor (R$)" required>
+          <select class="half" id="gc"><option>Comida</option><option>Transporte</option><option>Saúde</option><option>Casa</option><option>Lazer</option><option>Fofuras</option><option>Outros</option></select>
+          <button class="btn">Anotar gasto</button>
+        </form>
+        <div id="gastos-list" style="margin-top:10px"></div>
+      </div>
+    </div>
+
+    <!-- 3. ROTINA (EDITÁVEL) -->
+    <div data-tab="rotina" hidden>
+      <div class="greet"><h1>Minha <span>Rotina</span> 🪷</h1><p>Toque em ✎ para editar qualquer passo quando quiser.</p></div>
+      <div class="seg" id="modo"></div>
+      <div class="card"><div id="rotina-list"></div></div>
+      <div class="card">
+        <b style="display:block;margin-bottom:6px">Água de hoje 💧</b>
+        <p id="agua-txt" class="soft" style="margin-bottom:8px"></p>
+        <div class="linha" style="justify-content:flex-start">
+          <button id="menos">− 1 copo</button><button id="mais">+ 1 copo</button>
+        </div>
+      </div>
+      <div class="card">
+        <b style="display:block;margin-bottom:6px">Adicionar passo ✨</b>
+        <form id="fr">
+          <input class="half" type="time" id="rh">
+          <select class="half" id="ri"><option>⭐</option><option>🍽️</option><option>🪥</option><option>🚿</option><option>💊</option><option>📚</option><option>💼</option><option>🏃</option><option>🎮</option><option>🛏️</option></select>
+          <input class="grow" type="text" id="rt" placeholder="Ex: Skincare ou café da manhã" required>
+          <button class="btn">+ Adicionar passo</button>
+        </form>
+      </div>
+      <div class="sec-head"><h2>Remédios 💊</h2></div>
+      <div class="card">
+        <div id="rem-list"></div>
+        <form id="fm">
+          <input class="grow" type="text" id="mt" placeholder="Nome do remédio" required>
+          <input class="half" type="time" id="mh" required>
+          <button class="btn">+ Adicionar remédio</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 4. DIÁRIO & NOTAS LIVRES (EDITÁVEL) -->
+    <div data-tab="diario" hidden>
+      <div class="greet"><h1>Meu <span>Diário</span> 📔</h1><p>Escreva livremente sobre seu dia e ideias.</p></div>
+      <div class="card">
+        <b style="display:block;margin-bottom:6px">Como foi hoje? 💌</b>
+        <textarea rows="5" id="diario" placeholder="Escreva aqui tudo que quiser lembrar…"></textarea>
+      </div>
+      <div class="card">
+        <b style="display:block;margin-bottom:6px">Coisinhas boas & Gratidão 🌸</b>
+        <textarea rows="3" id="boas" placeholder="Algo fofo ou bom que aconteceu hoje…"></textarea>
+      </div>
+      <div class="card">
+        <b style="display:block;margin-bottom:6px">Notas livres & Listas 📝</b>
+        <textarea rows="5" data-i="notas" placeholder="Ideias, compras, metas, desabafos…"></textarea>
+      </div>
+    </div>
+
+    <!-- 5. TIMER -->
+    <div data-tab="foco" hidden>
+      <div class="greet"><h1>Timer <span>Visual</span> ⏳</h1><p>Concentre-se com calma.</p></div>
+      <div class="card" style="text-align:center">
+        <div class="disco" id="disco"><b id="tempo">05:00</b></div>
+        <p id="fim" class="soft"></p>
+        <div class="linha" id="mins"></div>
+        <div class="linha" style="margin-top:14px">
+          <button class="btn" id="play" style="width:auto">Começar</button>
+          <button class="btn btn-soft" id="zera" style="width:auto">Recomeçar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. PERFIL -->
+    <div data-tab="perfil" hidden>
+      <div class="greet"><h1>Meu <span>Perfil</span> 🐱</h1><p>Deixe tudo com a sua cara.</p></div>
+      <div class="card">
+        <label class="soft">Meu nome<input type="text" data-i="nome"></label>
+        <label class="soft" style="display:block;margin-top:10px">Contato de confiança (nome e telefone)<input type="text" data-i="contato"></label>
+        <label class="soft" style="display:block;margin-top:10px">Limite de gastos do mês (R$)<input type="text" inputmode="decimal" data-i="limite"></label>
+        <label class="soft" style="display:block;margin-top:10px">Meu aviso de sobrecarga<textarea rows="3" id="aedit"></textarea></label>
+        <label class="soft" style="display:block;margin-top:10px">Passos da minha pausa (um por linha)<textarea rows="4" id="pedit"></textarea></label>
+      </div>
+      <div class="card">
+        <b style="display:block;margin-bottom:8px">Minhas imagens (My Melody, fundo…) 📸</b>
+        <p class="soft" id="fmsg" style="margin-bottom:8px">Escolha uma foto da sua galeria para personalizar o app.</p>
+        <div class="foto-row">
+          <b>Foto do perfil (topo)</b>
+          <input type="file" id="f-avatar" accept="image/*">
+          <button class="icon-x" id="rm-avatar" title="Remover" hidden>✕</button>
+        </div>
+        <div class="foto-row">
+          <b>Fundo do app (papel de parede)</b>
+          <input type="file" id="f-fundo" accept="image/*">
+          <button class="icon-x" id="rm-fundo" title="Remover" hidden>✕</button>
+        </div>
+      </div>
+      <div class="card">
+        <b style="display:block;margin-bottom:8px">Cor do app 🎨</b>
+        <div class="linha" id="cores"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- BARRA INFERIOR COM OS 5 BOTÕES LINEARES + BOTÃO + ROSA CENTRAL -->
+<nav>
+  <button data-go="hoje" aria-current="page">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+    Início
+  </button>
+  <button data-go="progresso">
+    <svg viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+    Progresso
+  </button>
+  <button class="fab" id="fab-add" aria-label="Adicionar">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+  <button data-go="diario">
+    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    Diário
+  </button>
+  <button data-go="perfil">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    Perfil
+  </button>
+</nav>
+
+<!-- TELA DE SOBRECARGA -->
+<div id="alerta" role="dialog" aria-modal="true" hidden>
+  <div class="sos-wrap">
+    <div style="text-align:center"><span class="sos-badge">💗 modo pausa & acolhimento 🐰</span></div>
+    <div class="sos-card"><p id="amsg"></p></div>
+    <div class="sos-breath">
+      <b style="font-family:Fredoka,sans-serif;color:var(--ink)">Respirar devagar ☁️</b>
+      <div class="bola" id="bola"></div>
+      <p class="soft" id="resp">Toque em começar quando quiser.</p>
+      <button class="btn" id="rb" style="width:auto;margin-top:8px">Começar respiração</button>
+    </div>
+    <div class="sos-steps"><h3 style="font-family:Fredoka,sans-serif;margin:0 0 8px">Passos que me ajudam 🌸</h3><div id="apassos"></div></div>
+    <div class="sos-links" id="acont"></div>
+    <button class="btn btn-soft" id="afechar" style="margin-top:8px">Estou melhor, voltar para o app</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const dia=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const reais=c=>(c/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const centavos=t=>{let v=String(t).replace(/[^0-9.,]/g,"");if(v.includes(","))v=v.replace(/\./g,"").replace(",",".");const n=Math.round(parseFloat(v)*100);return n>0?n:0};
+
+const PAUSA="Ir para um lugar mais calmo, se der\nDiminuir o barulho e a luz\nBeber um copo de água\nSoltar o ar devagar algumas vezes";
+const AVISO="Estou em sobrecarga e falar está difícil agora. Preciso de um lugar calmo e um tempo. Por favor, não me toque sem perguntar. Se precisar, me escreva.";
+
+let S={
+  rotina:[{id:"a",h:"08:00",i:"🍽️",t:"Café da manhã"},{id:"b",h:"12:00",i:"🍽️",t:"Almoço"},{id:"c",h:"22:00",i:"🛏️",t:"Preparar para dormir"}],
+  rem:[],tarefas:[],gastos:[],humor:{},info:{aff:"Eu sou suficiente,\nestou crescendo e\nfaço no meu tempo.",tip:"Pequenas mudanças, grandes brilhos! ♡"},feito:{d:"",ids:[]},cor:"rosa",diario:{},boas:{},img:{}
+};
+let mesMood=new Date(new Date().getFullYear(),new Date().getMonth(),1),filtro="todas",editRotId="",rt=null,fase=0;
+const feitos=()=>S.feito.d===dia()?S.feito.ids:[];
+const salvar=()=>{try{localStorage.setItem("cantinho_v3",JSON.stringify(S))}catch(e){}};
+const feito=()=>{salvar();render()};
+
+function go(tab){
+  if(tab==="sos"){abreSOS();return}
+  document.querySelectorAll("[data-tab]").forEach(t=>t.hidden=t.dataset.tab!==tab);
+  document.querySelectorAll("nav button[data-go]").forEach(b=>b.removeAttribute("aria-current"));
+  const active=document.querySelector("nav [data-go='"+tab+"']");
+  if(active)active.setAttribute("aria-current","page");
+  scrollTo(0,0);
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+$("#fab-add").onclick=()=>{go("rotina");setTimeout(()=>$("#rt").focus(),120)};
+
+function botoes(alvo,ops,atual,fn){
+  $(alvo).replaceChildren(...ops.map(([v,r])=>{
+    const b=document.createElement("button");b.textContent=r;b.setAttribute("aria-pressed",v===atual);
+    b.onclick=()=>fn(v);return b;
+  }));
+}
+
+const moods=[
+  ["bem","Feliz","😊","var(--m-bem)"],
+  ["ok","Calma","😌","var(--m-ok)"],
+  ["cansado","Cansaço","🥱","var(--m-cansado)"],
+  ["cheio","Sobrecarga","🫨","var(--m-cheio)"]
+];
+
+function render(){
+  document.body.dataset.cor=S.cor||"rosa";
+  const im=S.img||{};
+  const avEl=$("#av-home");
+  if(im.avatar){avEl.src=im.avatar;avEl.hidden=false;$("#rm-avatar").hidden=false}else{avEl.hidden=true;$("#rm-avatar").hidden=true}
+  if(im.card&&$("#melody-img"))$("#melody-img").src=im.card;
+  if(im.fundo){
+    document.body.style.backgroundImage=`url("${im.fundo}")`;
+    document.body.style.backgroundSize="240px";
+    document.body.classList.add("has-bg");
+    $("#rm-fundo").hidden=false;
+  }else{
+    document.body.style.backgroundImage="";
+    document.body.style.backgroundSize="";
+    document.body.classList.remove("has-bg");
+    $("#rm-fundo").hidden=true;
+  }
+  const nome=S.info.nome||"";
+  $("#oi").innerHTML=nome?`Olá, <span>${nome}!</span> 💕`:`Olá! <span>Meu cantinho</span> 💕`;
+
+  // Bolinhas de humor
+  const hHoje=(S.humor||{})[dia()]?.h||"";
+  $("#mood-bar").replaceChildren(...moods.map(([k,lbl,em,bg])=>{
+    const b=document.createElement("button");b.className="mood-pill";b.setAttribute("aria-pressed",hHoje===k);
+    b.innerHTML=`<span class="mood-circle" style="background:${bg}">${em}</span><span>${lbl}</span>`;
+    b.onclick=()=>{S.humor=S.humor||{};S.humor[dia()]={...(S.humor[dia()]||{}),h:k};if(k==="cheio")abreSOS();feito()};
+    return b;
+  }));
+
+  if($("#aff-txt")&&document.activeElement!==$("#aff-txt"))$("#aff-txt").value=S.info.aff||"";
+  if(document.activeElement!==$("#tip-txt"))$("#tip-txt").value=S.info.tip||"";
+  if(document.activeElement!==$("#diario"))$("#diario").value=(S.diario||{})[dia()]||"";
+  if(document.activeElement!==$("#boas"))$("#boas").value=(S.boas||{})[dia()]||"";
+
+  // Rotina & Progresso da semana (0% a 100%)
+  const f=feitos();
+  S.rotina.sort((a,b)=>(a.h||"99").localeCompare(b.h||"99"));
+  const okN=S.rotina.filter(x=>f.includes(x.id)).length;
+  const falta=S.rotina.filter(x=>!f.includes(x.id));
+  $("#agora").textContent=falta.length?(falta[0].i||"⭐")+" "+falta[0].t:"Tudo feito por hoje! ♡";
+  $("#barra").style.width=(S.rotina.length?(okN/S.rotina.length)*100:0)+"%";
+  $("#prog").textContent=`${okN} de ${S.rotina.length} passos`;
+
+  const totalSemana=(S.rotina.length||0)+((S.tarefas||[]).length||0);
+  const feitosSemana=okN+((S.tarefas||[]).filter(t=>t.ok).length||0);
+  const pctSemana=totalSemana?Math.round((feitosSemana/totalSemana)*100):0;
+  $("#streak-num").textContent=pctSemana+"%";
+  $("#week-pct").textContent=pctSemana+"%";
+  $("#week-detail").textContent=`${feitosSemana} de ${totalSemana} concluídos`;
+  $("#week-bar").style.width=pctSemana+"%";
+
+  const a=S.agua&&S.agua.d===dia()?S.agua.n:0;
+  $("#agua-mini").textContent=`💧 ${a} copos`;
+  $("#agua-txt").textContent=a?`${a} ${a===1?"copo hoje":"copos hoje"}`:"Nenhum copo marcado hoje";
+
+  // Rotina com edição inline
+  const modo=S.modo||"todos";
+  botoes("#modo",[["todos","Todos"],["dia","☀️ Dia"],["noite","🌙 Noite"]],modo,v=>{S.modo=v;feito()});
+  const visRot=modo==="dia"?S.rotina.filter(x=>!x.h||x.h<"18:00"):modo==="noite"?S.rotina.filter(x=>x.h&&x.h>="18:00"):S.rotina;
+  $("#rotina-list").replaceChildren(...visRot.map((x,idx)=>{
+    const done=f.includes(x.id);
+    const wrap=document.createElement("div");
+    const row=document.createElement("div");row.className="step-item";
+    const num=document.createElement("span");num.className="step-num sn-"+((idx%5)+1);num.textContent=idx+1;
+    const txt=document.createElement("div");txt.className="step-txt"+(done?" done":"");
+    txt.innerHTML=`<b>${x.i||"⭐"} ${x.t}</b><span>${x.h||"Qualquer horário"}</span>`;
+    const chk=document.createElement("button");chk.className="chk-btn"+(done?" on":"");chk.textContent=done?"✓":"";
+    chk.onclick=()=>{const ids=feitos().filter(i=>i!==x.id);if(!done)ids.push(x.id);S.feito={d:dia(),ids};feito()};
+    const ed=document.createElement("button");ed.className="icon-x";ed.textContent="✎";
+    ed.onclick=()=>{editRotId=editRotId===x.id?"":x.id;render()};
+    const del=document.createElement("button");del.className="icon-x";del.textContent="✕";
+    del.onclick=()=>{S.rotina=S.rotina.filter(r=>r.id!==x.id);feito()};
+    row.append(num,txt,chk,ed,del);wrap.append(row);
+    if(editRotId===x.id){
+      const box=document.createElement("div");box.className="edit-inline";
+      box.innerHTML=`<input type="text" value="${x.t}" id="er-t"><input type="time" value="${x.h||""}" id="er-h" style="flex:1"><button class="btn" id="er-ok" style="width:auto">Salvar</button>`;
+      box.querySelector("#er-ok").onclick=()=>{x.t=box.querySelector("#er-t").value.trim()||x.t;x.h=box.querySelector("#er-h").value;editRotId="";feito()};
+      wrap.append(box);
+    }
+    return wrap;
+  }));
+
+  $("#rem-list").replaceChildren(...(S.rem||[]).map(x=>{
+    const done=x.ok===dia();
+    const row=document.createElement("div");row.className="step-item";
+    const txt=document.createElement("div");txt.className="step-txt"+(done?" done":"");
+    txt.innerHTML=`<b>💊 ${x.t}</b><span>${x.h}</span>`;
+    const chk=document.createElement("button");chk.className="chk-btn"+(done?" on":"");chk.textContent=done?"✓":"";
+    chk.onclick=()=>{x.ok=done?"":dia();feito()};
+    const del=document.createElement("button");del.className="icon-x";del.textContent="✕";
+    del.onclick=()=>{S.rem=S.rem.filter(r=>r.id!==x.id);feito()};
+    row.append(txt,chk,del);return row;
+  }));
+
+  // Mini Calendário de Emoções
+  const y=mesMood.getFullYear(),m=mesMood.getMonth();
+  $("#m-nome").textContent=mesMood.toLocaleDateString("pt-BR",{month:"short",year:"numeric"});
+  const cells=["D","S","T","Q","Q","S","S"].map(t=>{const b=document.createElement("b");b.textContent=t;return b});
+  for(let i=0;i<mesMood.getDay();i++){const e=document.createElement("div");e.className="mood-day empty";cells.push(e)}
+  for(let d=1;d<=new Date(y,m+1,0).getDate();d++){
+    const k=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    const mh=(S.humor||{})[k]?.h;
+    const div=document.createElement("div");div.className="mood-day"+(mh?" m-"+mh:"")+(k===dia()?" hj":"");div.textContent=d;cells.push(div);
+  }
+  $("#mood-cal").replaceChildren(...cells);
+
+  // Tarefas
+  botoes("#filtro",[["todas","Todas"],["estudo","Estudo"],["trabalho","Trabalho"]],filtro,v=>{filtro=v;render()});
+  $("#tarefas-list").replaceChildren(...(S.tarefas||[]).filter(t=>filtro==="todas"||t.a===filtro).map(x=>{
+    const row=document.createElement("div");row.className="step-item";
+    const txt=document.createElement("div");txt.className="step-txt"+(x.ok?" done":"");
+    txt.innerHTML=`<b>${x.a==="estudo"?"📚 ":"💼 "}${x.t}</b><span>${x.d?"até "+x.d.split("-").reverse().join("/"):"sem prazo"}</span>`;
+    const chk=document.createElement("button");chk.className="chk-btn"+(x.ok?" on":"");chk.textContent=x.ok?"✓":"";
+    chk.onclick=()=>{x.ok=!x.ok;feito()};
+    const del=document.createElement("button");del.className="icon-x";del.textContent="✕";
+    del.onclick=()=>{S.tarefas=S.tarefas.filter(t=>t.id!==x.id);feito()};
+    row.append(txt,chk,del);return row;
+  }));
+
+  // Gastos
+  const mesAtual=dia().slice(0,7),doMes=(S.gastos||[]).filter(g=>g.d.startsWith(mesAtual)),soma=doMes.reduce((a,g)=>a+g.v,0),lim=centavos(S.info.limite||"");
+  $("#total").textContent=reais(soma);
+  $("#sobra").textContent=lim?(soma<=lim?`Restam ${reais(lim-soma)}`:`Passou ${reais(soma-lim)}`):"Defina um limite no Perfil";
+  $("#bg").style.width=(lim?Math.min(100,(soma/lim)*100):0)+"%";
+  $("#gastos-list").replaceChildren(...[...(S.gastos||[])].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,15).map(g=>{
+    const row=document.createElement("div");row.className="step-item";
+    const txt=document.createElement("div");txt.className="step-txt";
+    txt.innerHTML=`<b>${g.t}</b><span>${g.c} · ${reais(g.v)}</span>`;
+    const del=document.createElement("button");del.className="icon-x";del.textContent="✕";
+    del.onclick=()=>{S.gastos=S.gastos.filter(x=>x.id!==g.id);feito()};
+    row.append(txt,del);return row;
+  }));
+
+  document.querySelectorAll("[data-i]").forEach(e=>{if(e!==document.activeElement)e.value=S.info[e.dataset.i]||""});
+  if(document.activeElement!==$("#aedit"))$("#aedit").value=S.info.aviso||AVISO;
+  if(document.activeElement!==$("#pedit"))$("#pedit").value=S.info.pausas||PAUSA;
+  botoes("#cores",[["rosa","Rosa"],["cereja","Cereja"],["pessego","Pêssego"],["lilas","Lilás"],["menta","Menta"],["ceu","Céu"]],S.cor||"rosa",v=>{S.cor=v;feito()});
+}
+
+// Eventos
+if($("#aff-txt"))$("#aff-txt").onchange=e=>{S.info.aff=e.target.value;salvar()};
+$("#tip-txt").onchange=e=>{S.info.tip=e.target.value;salvar()};
+$("#diario").onchange=e=>{S.diario={...S.diario,[dia()]:e.target.value};salvar()};
+$("#boas").onchange=e=>{S.boas={...S.boas,[dia()]:e.target.value};salvar()};
+$("#m-ant").onclick=()=>{mesMood=new Date(mesMood.getFullYear(),mesMood.getMonth()-1,1);render()};
+$("#m-prox").onclick=()=>{mesMood=new Date(mesMood.getFullYear(),mesMood.getMonth()+1,1);render()};
+$("#mais").onclick=()=>{const a=S.agua&&S.agua.d===dia()?S.agua.n:0;S.agua={d:dia(),n:a+1};feito()};
+$("#menos").onclick=()=>{const a=S.agua&&S.agua.d===dia()?S.agua.n:0;S.agua={d:dia(),n:Math.max(0,a-1)};feito()};
+$("#fr").onsubmit=e=>{e.preventDefault();S.rotina.push({id:id(),h:$("#rh").value,i:$("#ri").value,t:$("#rt").value.trim()});e.target.reset();feito()};
+$("#fm").onsubmit=e=>{e.preventDefault();S.rem.push({id:id(),t:$("#mt").value.trim(),h:$("#mh").value,ok:""});e.target.reset();feito()};
+$("#ft").onsubmit=e=>{e.preventDefault();S.tarefas.push({id:id(),t:$("#tt").value.trim(),a:$("#ta").value,d:$("#td").value,ok:false});e.target.reset();feito()};
+$("#fg").onsubmit=e=>{e.preventDefault();const v=centavos($("#gv").value);if(!v)return;S.gastos.push({id:id(),t:$("#gt").value.trim(),v,c:$("#gc").value,d:dia()});e.target.reset();feito()};
+document.querySelectorAll("[data-i]").forEach(el=>el.onchange=()=>{S.info[el.dataset.i]=el.value;feito()});
+$("#aedit").onchange=e=>{S.info.aviso=e.target.value;feito()};
+$("#pedit").onchange=e=>{S.info.pausas=e.target.value;feito()};
+
+function abreSOS(){
+  $("#amsg").textContent=S.info.aviso||AVISO;
+  const ps=(S.info.pausas||PAUSA).split("\n").filter(t=>t.trim());
+  $("#apassos").replaceChildren(...ps.map((t,i)=>{
+    const row=document.createElement("div");row.className="step-item";
+    const num=document.createElement("span");num.className="step-num sn-"+((i%5)+1);num.textContent=i+1;
+    const txt=document.createElement("div");txt.className="step-txt";txt.innerHTML=`<b>${t}</b>`;
+    const chk=document.createElement("button");chk.className="chk-btn";
+    chk.onclick=()=>{chk.classList.toggle("on");chk.textContent=chk.classList.contains("on")?"✓":"";txt.classList.toggle("done")};
+    row.append(num,txt,chk);return row;
+  }));
+  const c=S.info.contato||"",n=c.replace(/[^\d+]/g,""),links=[];
+  if(n.length>=8)links.push(`<a href="tel:${n}">Ligar para ${c}</a><a class="sec" href="sms:${n}">Mandar mensagem (SMS)</a>`);
+  $("#acont").innerHTML=links.join("");$("#alerta").hidden=false;
+}
+function pararResp(){clearInterval(rt);rt=null;$("#bola").classList.remove("cheia");$("#resp").textContent="Toque em começar quando quiser.";$("#rb").textContent="Começar respiração"}
+$("#rb").onclick=()=>{if(rt)return pararResp();fase=0;const p=()=>{const e=fase++%2===0;$("#bola").classList.toggle("cheia",e);$("#resp").textContent=e?"Puxe o ar devagar…":"Solte o ar devagar…"};p();rt=setInterval(p,4000);$("#rb").textContent="Parar"};
+$("#sos").onclick=abreSOS;$("#afechar").onclick=()=>{pararResp();$("#alerta").hidden=true};
+
+let total=300,resta=300,alvo=0,tic=null;
+function mostra(){const s=Math.ceil(resta);$("#tempo").textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;$("#disco").style.setProperty("--p",(resta/total)*100+"%");$("#play").textContent=tic?"Pausar":"Começar"}
+function para(){clearInterval(tic);tic=null}
+function define(m){para();total=resta=m*60;$("#fim").textContent="";botoes("#mins",[5,10,15,25].map(x=>[x,x+" min"]),m,define);mostra()}
+$("#play").onclick=()=>{if(tic){para()}else{if(resta<=0)resta=total;$("#fim").textContent="";alvo=Date.now()+resta*1000;tic=setInterval(()=>{resta=Math.max(0,(alvo-Date.now())/1000);if(!resta){para();$("#fim").textContent="Tempo terminado ♡"}mostra()},250)}mostra()};
+$("#zera").onclick=()=>define(total/60);
+define(5);
+
+async function salvarFoto(chave,file){
+  if(!file)return;
+  $("#fmsg").textContent="Salvando foto…";
+  try{
+    const bmp=await createImageBitmap(file);
+    const esc=Math.min(1,1000/Math.max(bmp.width,bmp.height));
+    const c=document.createElement("canvas");
+    c.width=Math.round(bmp.width*esc);c.height=Math.round(bmp.height*esc);
+    c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    const dataUrl=c.toDataURL("image/webp",0.82);
+    S.img={...(S.img||{}),[chave]:dataUrl};
+    feito();
+    $("#fmsg").textContent="Foto salva! ♡";
+  }catch(e){
+    const r=new FileReader();
+    r.onload=()=>{S.img={...(S.img||{}),[chave]:r.result};feito();$("#fmsg").textContent="Foto salva! ♡"};
+    r.readAsDataURL(file);
+  }
+}
+$("#f-avatar").onchange=e=>{salvarFoto("avatar",e.target.files[0]);e.target.value=""};
+$("#f-fundo").onchange=e=>{salvarFoto("fundo",e.target.files[0]);e.target.value=""};
+$("#rm-avatar").onclick=()=>{if(S.img)delete S.img.avatar;feito()};
+$("#rm-fundo").onclick=()=>{if(S.img)delete S.img.fundo;feito()};
+$("#av-home").onclick=()=>go("perfil");
+
+const melodyImg=$("#melody-img"),melodySlot=$("#melody-slot");
+if(melodyImg&&S.img&&S.img.card){melodyImg.src=S.img.card}
+if(melodySlot){
+  melodySlot.title="Toque para trocar a foto da My Melody";
+  melodySlot.onclick=()=>{
+    const inp=document.createElement("input");inp.type="file";inp.accept="image/*";
+    inp.onchange=e=>{if(e.target.files[0])salvarFoto("card",e.target.files[0])};
+    inp.click();
+  };
+}
+
+
+
+try{const saved=JSON.parse(localStorage.getItem("cantinho_v3")||localStorage.getItem("cantinho_v2")||localStorage.getItem("cantinho"));if(saved)S=Object.assign(S,saved)}catch(e){}
+render();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
