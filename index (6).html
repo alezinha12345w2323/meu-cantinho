@@ -1,0 +1,1757 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff7fa">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Meu cantinho</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#fff8fb;
+  --card:#ffffff;
+  --ink:#362930;
+  --soft:#8f7e86;
+  --pink:#ff8fb3;
+  --pink-dark:#e86b95;
+  --pink-light:#ffd6e4;
+  --pink-soft:#fff0f5;
+  --lilac:#e9e1ff;
+  --lilac-ink:#6b58a6;
+  --yellow:#fff2d6;
+  --yellow-ink:#9a6b16;
+  --mint:#e1f7eb;
+  --mint-ink:#2f7a53;
+  --blue:#e1f0ff;
+  --blue-ink:#326a9c;
+  --line:#f3e4ea;
+  --m-bem:#ffd6e4;
+  --m-ok:#e9e1ff;
+  --m-cansado:#fff2d6;
+  --m-cheio:#e1f0ff;
+}
+body[data-cor="lilas"]{--pink:#a894f5;--pink-dark:#836bd9;--pink-light:#dfd8fc;--pink-soft:#f4f1fe;--line:#ebe6fa}
+body[data-cor="menta"]{--pink:#63c798;--pink-dark:#42a375;--pink-light:#cdeee0;--pink-soft:#eef9f3;--line:#e0f1e9}
+body[data-cor="ceu"]{--pink:#6ab3e0;--pink-dark:#4790bd;--pink-light:#cfe8f7;--pink-soft:#eef7fc;--line:#e0eef7}
+body[data-cor="cereja"]{--pink:#e86b86;--pink-dark:#c94c67;--pink-light:#f9d2da;--pink-soft:#fdf0f3;--line:#f4dfe4}
+body[data-cor="pessego"]{--pink:#f59e7a;--pink-dark:#d97b54;--pink-light:#fce2d7;--pink-soft:#fef4f0;--line:#f5e5de}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;
+  padding:0;
+  background:var(--bg);
+  background-image:radial-gradient(var(--pink-light) 1px, transparent 1px);
+  background-size:26px 26px;
+  color:var(--ink);
+  font:15px/1.5 "Nunito",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+
+.wrap{
+  max-width:460px;
+  margin:0 auto;
+  padding-top:max(18px,env(safe-area-inset-top,0px));
+  padding-bottom:calc(150px + env(safe-area-inset-bottom,0px));
+  padding-left:max(18px,env(safe-area-inset-left,0px));
+  padding-right:max(18px,env(safe-area-inset-right,0px));
+}
+
+/* Topo limpo */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.topbar-btn{
+  width:42px;height:42px;border-radius:14px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:1.1rem;
+  display:grid;place-items:center;box-shadow:0 4px 12px rgba(255,143,179,.1);cursor:pointer;
+}
+.greet{margin-bottom:16px;position:relative}
+.greet h1{font-family:"Fredoka",system-ui,sans-serif;font-size:1.7rem;font-weight:600;line-height:1.15;margin:0;color:var(--ink)}
+.greet h1 span{color:var(--pink-dark)}
+.greet p{margin:3px 0 0;color:var(--soft);font-size:.88rem}
+
+/* Adesivos fofos */
+.sticker{position:absolute;pointer-events:none;user-select:none;filter:drop-shadow(0 3px 6px rgba(255,143,179,.22));z-index:2}
+.sticker-bunny{top:-26px;right:12px;width:52px;height:52px}
+.sticker-cat{top:-22px;right:14px;width:46px;height:46px}
+
+/* Seções */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}
+.sec-head h2{font-family:"Fredoka",system-ui,sans-serif;font-size:1.08rem;font-weight:600;margin:0;color:var(--ink)}
+.sec-link{background:none;border:0;color:var(--pink-dark);font:700 .84rem "Nunito",sans-serif;cursor:pointer;padding:4px}
+
+/* Cards */
+.card{
+  position:relative;background:var(--card);border-radius:22px;padding:16px;
+  margin-bottom:14px;box-shadow:0 6px 18px rgba(54,41,48,.04);border:1px solid var(--line);
+}
+
+/* Barra de Humor em bolinhas pastel (igual à referência) */
+.mood-row{display:flex;justify-content:space-between;gap:8px;margin-bottom:14px}
+.mood-pill{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;
+  background:none;border:0;padding:4px 0;cursor:pointer;font:700 .74rem "Nunito",sans-serif;color:var(--soft);
+}
+.mood-circle{
+  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  font-size:1.35rem;border:2.5px solid transparent;transition:transform .15s, border-color .15s;
+}
+.mood-pill[aria-pressed="true"] .mood-circle{border-color:var(--pink-dark);transform:scale(1.08)}
+.mood-pill[aria-pressed="true"]{color:var(--ink)}
+
+/* Grade de Afirmação + Streak (igual à referência) */
+.bento-2{display:grid;grid-template-columns:1.45fr 1fr;gap:12px;margin-bottom:14px}
+.bento-aff{background:var(--lilac);border-radius:22px;padding:16px;border:0;position:relative}
+.bento-aff label{display:block;font-size:.76rem;font-weight:800;color:var(--lilac-ink);margin-bottom:6px}
+.bento-aff textarea{
+  background:transparent;border:0;padding:0;min-height:66px;resize:none;
+  font:600 .9rem/1.4 "Nunito",sans-serif;color:#4a3b7a;width:100%;
+}
+.bento-aff textarea:focus{outline:none;background:rgba(255,255,255,.45);border-radius:10px;padding:4px}
+.bento-streak{
+  background:var(--pink-soft);border-radius:22px;padding:14px;text-align:center;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+}
+.bento-streak b{font-family:"Fredoka",sans-serif;font-size:1.9rem;color:var(--pink-dark);line-height:1.1}
+.bento-streak span{font-size:.74rem;color:var(--soft);font-weight:700}
+
+/* 4 Cards coloridos "Menu de Autocuidado" (igual à referência) */
+.menu-4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.m4-btn{
+  border:0;border-radius:18px;padding:14px 6px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  font:800 .74rem/1.2 "Nunito",sans-serif;color:var(--ink);
+  transition:transform .12s;
+}
+.m4-btn:active{transform:scale(.95)}
+.m4-btn span.ic{font-size:1.4rem}
+.m4-pink{background:var(--pink-soft);color:#b04569}
+.m4-lilac{background:var(--lilac);color:var(--lilac-ink)}
+.m4-yellow{background:var(--yellow);color:var(--yellow-ink)}
+.m4-mint{background:var(--mint);color:var(--mint-ink)}
+
+/* Banner Dica / Frase editável */
+.tip-card{
+  background:var(--yellow);border-radius:22px;padding:16px;display:flex;gap:12px;align-items:center;margin-bottom:14px;
+}
+.tip-card textarea{
+  background:transparent;border:0;padding:0;min-height:42px;resize:none;
+  font:700 .88rem/1.35 "Nunito",sans-serif;color:var(--yellow-ink);width:100%;
+}
+.tip-card textarea:focus{outline:none;background:rgba(255,255,255,.5);border-radius:8px;padding:4px}
+
+/* Progresso da semana */
+.week-prog-card{
+  background:linear-gradient(135deg, var(--pink-soft), #ffffff 65%, var(--lilac));
+  border:1.5px solid var(--pink-light);
+}
+.week-pct-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.week-pct{font-family:"Fredoka",sans-serif;font-size:2.3rem;font-weight:600;color:var(--pink-dark);line-height:1}
+.week-sub{font-size:.82rem;color:var(--soft);font-weight:700}
+
+/* Lista de passos editável */
+.step-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.step-item:last-child{border-bottom:0}
+.step-num{
+  width:28px;height:28px;border-radius:50%;font:800 .78rem "Nunito",sans-serif;
+  display:grid;place-items:center;flex:none;color:#fff;
+}
+.sn-1{background:#ff9ebb}.sn-2{background:#ffd166;color:#5c4500}.sn-3{background:#a2d2ff;color:#1d4e7a}.sn-4{background:#cdb4db}.sn-5{background:#9ad9b4;color:#1f5e35}
+.step-txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.step-txt b{display:block;font-size:.93rem;color:var(--ink)}
+.step-txt span{display:block;font-size:.78rem;color:var(--soft)}
+.step-txt.done b{text-decoration:line-through;color:var(--soft)}
+.chk-btn{
+  width:28px;height:28px;border-radius:50%;border:2px solid var(--pink-light);
+  background:#fff;color:#fff;display:grid;place-items:center;
+  cursor:pointer;flex:none;font-size:.82rem;font-weight:900;padding:0;
+}
+.chk-btn.on{background:var(--pink);border-color:var(--pink)}
+.edit-inline{
+  width:100%;background:var(--pink-soft);border-radius:14px;padding:10px;margin-top:8px;
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+
+/* Segmented control */
+.seg{display:flex;background:var(--card);border-radius:999px;padding:4px;border:1px solid var(--line);margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;padding:9px 10px;border-radius:999px;font:700 .84rem "Nunito",sans-serif;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--pink);color:#fff;box-shadow:0 4px 12px rgba(255,143,179,.28)}
+
+/* Mini Calendário de Emoções */
+.mood-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;margin-top:10px}
+.mood-grid b{font-size:.72rem;color:var(--soft);font-weight:700}
+.mood-day{
+  aspect-ratio:1/1;border-radius:12px;background:var(--pink-soft);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;font-weight:700;color:var(--ink);
+}
+.mood-day.empty{background:transparent}
+.mood-day.hj{outline:2px solid var(--pink-dark);outline-offset:-1px}
+.mood-day.m-bem{background:var(--m-bem);color:#9e3c5c}
+.mood-day.m-ok{background:var(--m-ok);color:var(--lilac-ink)}
+.mood-day.m-cansado{background:var(--m-cansado);color:var(--yellow-ink)}
+.mood-day.m-cheio{background:var(--m-cheio);color:var(--blue-ink)}
+.mood-legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px;font-size:.76rem;color:var(--soft)}
+.mood-legend span{display:flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* Inputs & Botões */
+input[type=password],input[type=text],input[type=date],input[type=time],input[type=number],textarea,select{
+  width:100%;font:inherit;color:var(--ink);
+  background:var(--pink-soft);border:1.5px solid transparent;
+  border-radius:14px;padding:10px 13px;min-height:42px;
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pink);background:#fff}
+form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+form .grow{flex:1 1 100%}form .half{flex:1 1 115px}
+.btn{
+  background:var(--pink);color:#fff;border:0;border-radius:999px;
+  padding:11px 18px;font:800 .9rem "Nunito",sans-serif;cursor:pointer;
+  width:100%;box-shadow:0 5px 14px rgba(255,143,179,.28);
+}
+.btn-soft{background:var(--pink-soft);color:var(--pink-dark);box-shadow:none}
+.ent{display:block;width:100%;text-align:left;background:var(--pink-soft);border:0;border-radius:14px;padding:10px 12px;margin-top:8px;font:inherit;color:var(--ink);cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere}
+.ent span{display:block}
+button.mood-day{border:0;cursor:pointer;font-family:inherit;position:relative;padding:0}
+.mood-day.sel{background:var(--pink);color:#fff}
+.mood-day i{position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:var(--lilac-ink)}
+#rx-abrir{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:var(--lilac);font-size:1.4rem;box-shadow:0 6px 16px rgba(107,88,166,.25);z-index:19;cursor:pointer}
+#rx-abrir.tocando{background:var(--pink-light)}
+#rx{position:fixed;inset:0;z-index:40;background:rgba(54,41,48,.25);display:flex;align-items:flex-end;justify-content:center}
+.rx-painel{width:100%;max-width:460px;max-height:92vh;overflow:auto;background:linear-gradient(#f4f0ff,#fff);border-radius:28px 28px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom,0px))}
+.rx-painel h2,.rx-painel h3{font-family:"Fredoka",sans-serif;font-weight:600;margin:0 0 6px;font-size:1.1rem}
+.rx-painel h3{margin-top:20px;font-size:1rem}
+.rx-topo{display:flex;align-items:center;gap:6px}.rx-topo h2{flex:1}
+.rx-painel input[type=range]{color-scheme:light;width:100%;accent-color:var(--pink);min-height:32px}
+.rx-som{display:flex;align-items:center;gap:10px;margin-top:6px}
+.rx-som button{flex:0 0 52%;text-align:left;background:var(--pink-soft);color:var(--ink);border:1.5px solid transparent;border-radius:14px;padding:10px 12px;font:700 .84rem "Nunito",sans-serif;cursor:pointer}
+.rx-som button[aria-pressed="true"]{background:var(--pink-light);border-color:var(--pink)}
+.rx-som input{flex:1;min-width:0}
+.cozy{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.cozy button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border:2px solid #fff;border-radius:22px;color:var(--ink);font-family:"Nunito",sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(255,143,179,.16)}
+.cozy button[aria-pressed="true"]{border-color:var(--pink-dark)}
+.cozy span{font-size:1.7rem;line-height:1.2}.cozy b{font-size:.86rem}.cozy small{font-size:.7rem;color:#77656e;line-height:1.3}
+.rx-jardim{height:200px;display:grid;place-items:center}
+#rx-flor{width:140px;height:140px;transform:scale(.7);transition:transform 4s ease-in-out}
+#rx-fase{text-align:center;font-weight:700;margin:0}
+#rx-conta{text-align:center;font:600 2rem "Fredoka",sans-serif;color:var(--lilac-ink);margin:0 0 8px;min-height:3rem}
+.rx-botoes{display:flex;gap:8px}
+#rx-instr{font-size:1.05rem}
+.rx-so-cheio{display:none}
+#rx.cheio{background:#fff8fb}
+#rx.cheio .rx-painel{max-width:none;height:100%;max-height:none;border-radius:0;background:linear-gradient(#f4f0ff,#fff8fb 55%,#ffe8f0);padding:calc(16px + env(safe-area-inset-top,0px)) max(18px,calc(50% - 220px)) calc(24px + env(safe-area-inset-bottom,0px))}
+#rx.cheio .rx-fora{display:none!important}
+#rx.cheio .rx-painel{display:flex;flex-direction:column}#rx.cheio .rx-painel>*{flex:none}#rx.cheio .rx-respira{order:-1}#rx.cheio #rx-sair{order:-2}
+#rx.cheio .rx-jardim{height:220px}
+#rx.cheio #rx-tela,#rx.cheio #rx-fechar,#rx.cheio h2,#rx.cheio .rx-som.off{display:none}
+#rx.cheio .rx-so-cheio{display:block}
+#rx.cheio #rx-vazio[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#rx-flor{transition:none!important}}
+.ic{display:inline-block;vertical-align:-.25em;line-height:1}
+.ic svg{width:1.35em;height:1.35em;display:block}
+.ic0 .ic{font-size:1.5rem}
+nav svg{flex:none}
+[data-tab=diario].trancado>:not(.greet):not(#trava){display:none!important}
+ .mes summary{cursor:pointer;padding:2px 0}
+.ent.mini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.minis button{aspect-ratio:1;padding:0;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--pink-soft);cursor:pointer}
+.minis button[aria-pressed="true"]{border-color:var(--pink-dark)}
+.minis img{width:100%;height:100%;object-fit:cover;display:block}
+.icon-x{background:none;border:0;color:var(--soft);cursor:pointer;font-size:.98rem;padding:6px;border-radius:50%}
+
+.linha{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.linha button{
+  background:var(--pink-soft);color:var(--ink);border:1.5px solid transparent;
+  border-radius:999px;padding:8px 14px;font:700 .84rem "Nunito",sans-serif;cursor:pointer;
+}
+.linha button[aria-pressed="true"]{background:var(--pink);color:#fff}
+
+.barra{height:12px;background:var(--pink-soft);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg, #ffa8c5, var(--pink-dark));border-radius:99px;transition:width .35s ease}
+
+/* Barra inferior IDÊNTICA à referência (Home, Explore, +, Journal, Profile) */
+nav{
+  position:fixed;left:0;right:0;bottom:0;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-around;
+  padding:8px 6px calc(10px + env(safe-area-inset-bottom,0px));
+  z-index:20;
+  box-shadow:0 -4px 20px rgba(255,143,179,.08);
+}
+nav button{
+  flex:1;border:0;background:none;color:#a89aa1;
+  font:700 .7rem "Nunito",sans-serif;padding:4px 2px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current="page"]{color:var(--pink-dark)}
+nav .fab{
+  flex:none;width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg, #ffa8c6, var(--pink-dark));
+  color:#fff;display:grid;place-items:center;margin-top:-18px;
+  box-shadow:0 8px 20px rgba(255,143,179,.45);border:4px solid #fff;
+}
+nav .fab svg{width:24px;height:24px;stroke:#fff;stroke-width:2.5}
+
+/* Tela de Sobrecarga */
+#alerta{
+  position:fixed;inset:0;z-index:50;overflow:auto;
+  background:linear-gradient(180deg, #fff1f5 0%, #f3efff 100%);
+  padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(32px + env(safe-area-inset-bottom,0px));
+}
+.sos-wrap{max-width:440px;margin:0 auto}
+.sos-badge{display:inline-block;background:#fff;color:var(--pink-dark);padding:6px 14px;border-radius:999px;font:800 .78rem "Nunito",sans-serif;margin-bottom:14px}
+.sos-card{background:#fff;border-radius:26px;padding:22px;box-shadow:0 12px 30px rgba(255,143,179,.16);text-align:center;margin-bottom:16px}
+#amsg{font-family:"Fredoka",system-ui,sans-serif;font-size:1.3rem;line-height:1.45;color:var(--ink);margin:0}
+.sos-breath{background:rgba(255,255,255,.8);border-radius:22px;padding:18px;text-align:center;margin-bottom:16px}
+.bola{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #fff, var(--pink));margin:14px auto;transition:transform 4s ease-in-out}
+.bola.cheia{transform:scale(1.38)}
+.sos-steps{background:#fff;border-radius:22px;padding:16px 18px;margin-bottom:16px}
+.sos-links a{display:block;text-align:center;margin-bottom:8px;padding:13px;border-radius:999px;background:var(--pink-dark);color:#fff;font:800 .92rem "Nunito",sans-serif;text-decoration:none}
+.sos-links a.sec{background:#fff;color:var(--pink-dark);border:1.5px solid var(--pink-light)}
+
+.soft{color:var(--soft);font-size:.82rem}
+.total{font-family:"Fredoka",sans-serif;font-size:1.9rem;color:var(--ink);margin:0}
+.disco{width:190px;height:190px;border-radius:50%;margin:14px auto;background:conic-gradient(var(--pink) var(--p,100%), var(--pink-soft) 0);display:grid;place-items:center}
+.disco b{width:130px;height:130px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:"Fredoka",sans-serif;font-size:1.9rem}
+
+body.has-bg::before{
+  content:"";position:fixed;inset:0;
+  background:rgba(255,248,251,.72);
+  backdrop-filter:blur(1.5px);
+  -webkit-backdrop-filter:blur(1.5px);
+  pointer-events:none;z-index:-1;
+}
+.greet-row{display:flex;align-items:center;gap:12px}
+.greet-av{
+  width:56px;height:56px;border-radius:50%;object-fit:cover;
+  border:2.5px solid var(--pink-light);background:#fff;flex:none;
+  box-shadow:0 4px 12px rgba(255,143,179,.22);cursor:pointer;
+}
+.foto-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.foto-row:last-child{border-bottom:0}
+.foto-row b{flex:1 1 100%;font-size:.86rem;color:var(--ink)}
+.foto-row input[type=file]{flex:1;min-width:0;font-size:.8rem;background:var(--pink-soft);padding:8px;border-radius:12px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="aviso" class="card" role="status" hidden><span id="aviso-txt" style="white-space:pre-line"></span> <button class="sec-link" id="aviso-ok">Ok</button></div>
+  <p id="rede" role="status" class="card" style="background:var(--lilac);color:var(--lilac-ink);font-weight:700" hidden>Sem internet. O que você fizer continua salvo neste aparelho.</p>
+  <p id="erro" role="alert" class="card" style="color:#a8324f;border-color:#e86b95" hidden></p>
+  <div class="topbar">
+    <button class="topbar-btn" data-go="perfil" aria-label="Menu">☰</button>
+    <span class="soft">🎀 meu cantinho 🐰</span>
+    <button class="topbar-btn" id="sos" aria-label="Sobrecarga">💗</button>
+  </div>
+
+  <main>
+    <!-- 1. INÍCIO (HOME) -->
+    <div data-tab="hoje">
+      <div class="greet greet-row">
+        <img id="av-home" class="greet-av" alt="Minha foto" hidden>
+        <div>
+          <h1 id="oi">Olá! 💕</h1>
+          <p id="hoje">Como você está se sentindo hoje?</p>
+        </div>
+      </div>
+
+      <button class="btn btn-soft" id="dif-btn" style="margin-bottom:14px">🌙 Hoje está difícil</button>
+      <div id="dif" hidden>
+        <div class="card"><b>Só o essencial 🌷</b><p class="soft" style="margin:4px 0">Faça o que der. Descansar também vale.</p><div id="dif-lista"></div></div>
+      </div>
+
+      <div data-bloco="enfeites">
+      <div id="enfeites" class="linha" style="margin:0 0 14px;padding:10px;border-radius:22px" hidden></div>
+      </div>
+
+      <!-- Bolinhas de Humor -->
+      <div data-bloco="humor">
+      <div class="mood-row" id="mood-bar"></div>
+      </div>
+
+      <!-- Foto da My Melody + Streak -->
+      <div data-bloco="foto">
+      <div class="bento-2">
+        <div class="bento-aff" id="melody-slot" style="padding:0;overflow:hidden;border-radius:22px;background:#ffd6e4;min-height:130px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1.5px solid var(--pink-light)">
+          <img id="melody-img" src="my-melody.jpeg" onerror="this.onerror=null;this.src='my-melody.jpg'" alt="My Melody" style="width:100%;height:100%;object-fit:cover;display:block">
+        </div>
+        <div class="bento-streak">
+          <span style="font-size:1.25rem">🔥</span>
+          <b id="streak-num">0%</b>
+          <span>da semana</span>
+        </div>
+      </div>
+      </div>
+
+      <!-- 4 Cards coloridos "Menu de Autocuidado" -->
+      <div data-bloco="atalhos">
+      <div class="sec-head">
+        <h2>Meu menu 🌸</h2>
+        <button class="sec-link" data-go="rotina">ver tudo</button>
+      </div>
+      <div class="menu-4">
+        <button class="m4-btn m4-pink" data-go="sos"><span class="ic">💗</span>Mente &<br>Pausa</button>
+        <button class="m4-btn m4-lilac" data-go="rotina"><span class="ic">🪷</span>Rotina &<br>Corpo</button>
+        <button class="m4-btn m4-yellow" data-go="foco"><span class="ic">⏳</span>Foco &<br>Timer</button>
+        <button class="m4-btn m4-mint" data-go="diario"><span class="ic">📔</span>Diário &<br>Notas</button>
+      </div>
+      </div>
+
+      <!-- Banner amarelo com frase editável -->
+      <div data-bloco="frase">
+      <div class="tip-card">
+        <span style="font-size:1.7rem">⭐</span>
+        <textarea id="tip-txt" placeholder="Pequenas mudanças, grandes brilhos! (toque para editar)"></textarea>
+      </div>
+      </div>
+
+      <div data-bloco="lembrancas">
+      <button class="btn btn-soft" id="neste-home" style="margin-bottom:14px" hidden></button>
+      </div>
+
+      <!-- Próximo passo + Coelhinho fofo -->
+      <div data-bloco="passo">
+      <div class="sec-head"><h2>Próximo passo 🐰</h2></div>
+      <div class="card">
+        <svg class="sticker sticker-bunny" viewBox="0 0 80 80" aria-hidden="true">
+          <ellipse cx="26" cy="24" rx="8" ry="18" transform="rotate(-12 26 24)" fill="#ffd6e4" stroke="#ff8fb3" stroke-width="2.5"/>
+          <ellipse cx="54" cy="24" rx="8" ry="18" transform="rotate(12 54 24)" fill="#ffd6e4" stroke="#ff8fb3" stroke-width="2.5"/>
+          <ellipse cx="40" cy="50" rx="26" ry="22" fill="#fff" stroke="#ff8fb3" stroke-width="2.5"/>
+          <circle cx="31" cy="48" r="3" fill="#4a313a"/><circle cx="49" cy="48" r="3" fill="#4a313a"/>
+          <ellipse cx="25" cy="54" rx="4" ry="2.2" fill="#ffb3c6"/><ellipse cx="55" cy="54" rx="4" ry="2.2" fill="#ffb3c6"/>
+          <path d="M37 54q3 3 6 0" stroke="#4a313a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <b id="agora" style="font-size:1rem"></b>
+        <div class="barra"><i id="barra"></i></div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="soft" id="prog"></span>
+          <span class="soft" id="agua-mini"></span>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- 2. EXPLORAR / PROGRESSO DA SEMANA (0% a 100%) + EMOÇÕES -->
+    <div data-tab="progresso" hidden>
+      <div class="greet"><h1>Progresso <span>& Rotina</span> 🎀</h1><p>Tudo da semana de 0% a 100% e suas emoções.</p></div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center"><button class="icon-x" id="ag-ant" aria-label="Mês anterior">‹</button><b id="ag-mes"></b><button class="icon-x" id="ag-prox" aria-label="Próximo mês">›</button></div>
+        <div class="mood-grid" id="ag-grade"></div>
+        <b id="ag-dia" style="display:block;margin-top:14px"></b>
+        <div id="ag-lista"></div>
+        <form id="fa">
+          <select class="half" id="at"><option value="compromisso">📌 Compromisso</option><option value="consulta">🩺 Consulta</option><option value="evento">🎉 Evento</option><option value="tarefa">✅ Tarefa</option></select>
+          <select class="half" id="ar" aria-label="Repetição"><option value="">Não repete</option><option value="d">Todo dia</option><option value="s">Toda semana</option><option value="m">Todo mês</option></select>
+          <input class="grow" type="text" id="an" placeholder="O que é?" required>
+          <input class="half" type="date" id="ad" required aria-label="Data"><input class="half" type="time" id="ah" aria-label="Horário">
+          <select class="grow" id="al" aria-label="Lembrete"><option value="">Sem lembrete</option><option value="0">Lembrar na hora</option><option value="10">10 minutos antes</option><option value="60">1 hora antes</option><option value="1440">1 dia antes</option></select>
+          <button class="btn" id="a-ok">+ Adicionar</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <b>Hábitos 🌱</b><p class="soft" style="margin:4px 0">Toque num dia: feito → descanso → limpo. Descanso não conta contra você.</p>
+        <div id="hab-lista"></div>
+        <form id="fh"><input class="grow" type="text" id="ht" placeholder="Novo hábito" required>
+          <select class="grow" id="hm" aria-label="Frequência"><option value="7">Todo dia</option><option value="1">1 vez por semana</option><option value="2">2 vezes por semana</option><option value="3">3 vezes por semana</option><option value="4">4 vezes por semana</option><option value="5">5 vezes por semana</option></select>
+          <button class="btn">+ Criar hábito</button></form>
+      </div>
+
+      <div class="card week-prog-card">
+        <svg class="sticker sticker-cat" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M16 32L20 12l16 14zM64 32L60 12 44 26z" fill="#fff" stroke="#ff9ebb" stroke-width="2.5" stroke-linejoin="round"/>
+          <ellipse cx="40" cy="48" rx="26" ry="22" fill="#fff" stroke="#ff9ebb" stroke-width="2.5"/>
+          <circle cx="31" cy="46" r="3" fill="#4a313a"/><circle cx="49" cy="46" r="3" fill="#4a313a"/>
+          <path d="M38 51h4l-2 3z" fill="#ff7ca8"/>
+        </svg>
+        <b style="font-family:Fredoka,sans-serif;font-size:1.05rem;display:block">Progresso da semana</b>
+        <div class="week-pct-row">
+          <span class="week-pct" id="week-pct">0%</span>
+          <span class="week-sub" id="week-detail">0 de 0 concluídos</span>
+        </div>
+        <div class="barra" style="height:14px"><i id="week-bar"></i></div>
+        <span class="soft">Soma suas tarefas diárias e semanais (0% a 100%).</span>
+      </div>
+
+      <div class="card" style="background:linear-gradient(135deg,#fff0f5,#fff)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <b style="font-family:Fredoka,sans-serif;font-size:1.02rem">Emoções do mês 🌷</b>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button class="topbar-btn" id="m-ant" style="width:32px;height:32px">‹</button>
+            <span class="soft" id="m-nome" style="text-transform:capitalize;font-weight:700"></span>
+            <button class="topbar-btn" id="m-prox" style="width:32px;height:32px">›</button>
+          </div>
+        </div>
+        <div class="mood-grid" id="mood-cal"></div>
+        <div class="mood-legend">
+          <span><i class="dot" style="background:var(--m-bem)"></i>Feliz</span>
+          <span><i class="dot" style="background:var(--m-ok)"></i>Calma</span>
+          <span><i class="dot" style="background:var(--m-cansado)"></i>Cansaço</span>
+          <span><i class="dot" style="background:var(--m-cheio)"></i>Sobrecarga</span>
+        </div>
+        <p class="soft" style="margin:8px 0 0">Toque num dia para registrar ou anotar.</p>
+        <div id="hum-ed" hidden>
+          <b id="hum-dia" style="display:block;margin-top:10px"></b>
+          <div class="linha" id="hum-op"></div>
+          <textarea rows="3" id="hum-obs" placeholder="Observação sobre o dia (opcional)" style="margin-top:8px"></textarea>
+        </div>
+        <b style="display:block;margin-top:12px">Evolução no mês</b>
+        <div id="hum-graf"></div>
+      </div>
+
+      <div class="sec-head"><h2>Tarefas & Estudos 📚</h2></div>
+      <div class="card">
+        <div class="linha" id="filtro" style="margin:0 0 10px"></div>
+        <div id="tarefas-list"></div>
+        <form id="ft">
+          <input class="grow" type="text" id="tt" placeholder="Nova tarefa" required>
+          <select class="half" id="ta"><option value="estudo">📚 Estudo</option><option value="trabalho">💼 Trabalho</option><option value="pessoal">🌷 Pessoal</option></select>
+          <select class="half" id="trep" aria-label="Repetição"><option value="">Não repete</option><option value="d">Todo dia</option><option value="s">Toda semana</option><option value="m">Todo mês</option></select>
+          <input class="half" type="date" id="td">
+          <button class="btn">+ Adicionar tarefa</button>
+        </form>
+      </div>
+
+      <div class="sec-head"><h2>Gastos do mês 💰</h2></div>
+      <div class="card">
+        <p class="total" id="total">R$ 0,00</p>
+        <p class="soft" id="sobra"></p>
+        <div class="barra"><i id="bg"></i></div>
+        <form id="fg">
+          <input class="grow" type="text" id="gt" placeholder="Com o quê?" required>
+          <input class="half" type="text" inputmode="decimal" id="gv" placeholder="Valor (R$)" required>
+          <select class="half" id="gc"><option>Comida</option><option>Transporte</option><option>Saúde</option><option>Casa</option><option>Lazer</option><option>Fofuras</option><option>Outros</option></select>
+          <button class="btn">Anotar gasto</button>
+        </form>
+        <div id="gastos-list" style="margin-top:10px"></div>
+      </div>
+    </div>
+
+    <!-- 3. ROTINA (EDITÁVEL) -->
+    <div data-tab="rotina" hidden>
+      <div class="greet"><h1>Minha <span>Rotina</span> 🪷</h1><p>Toque em ✎ para editar qualquer passo quando quiser.</p></div>
+      <div class="seg" id="modo"></div>
+      <div class="card"><div id="rotina-list"></div></div>
+      <div class="card">
+        <b style="display:block;margin-bottom:6px">Água de hoje 💧</b>
+        <p id="agua-txt" class="soft" style="margin-bottom:8px"></p>
+        <div class="linha" style="justify-content:flex-start">
+          <button id="menos">− 1 copo</button><button id="mais">+ 1 copo</button>
+        </div>
+      </div>
+      <div class="card">
+        <b style="display:block;margin-bottom:6px">Adicionar passo ✨</b>
+        <form id="fr">
+          <input class="half" type="time" id="rh">
+          <select class="half" id="ri"><option>⭐</option><option>🍽️</option><option>🪥</option><option>🚿</option><option>💊</option><option>📚</option><option>💼</option><option>🏃</option><option>🎮</option><option>🛏️</option></select>
+          <input class="grow" type="text" id="rt" placeholder="Ex: Skincare ou café da manhã" required>
+          <button class="btn">+ Adicionar passo</button>
+        </form>
+      </div>
+      <div class="sec-head"><h2>Remédios 💊</h2></div>
+      <div class="card">
+        <div id="rem-list"></div>
+        <form id="fm">
+          <input class="grow" type="text" id="mt" placeholder="Nome do remédio" required>
+          <input class="half" type="time" id="mh" required>
+          <button class="btn">+ Adicionar remédio</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 4. DIÁRIO & NOTAS LIVRES (EDITÁVEL) -->
+    <div data-tab="diario" hidden>
+      <div class="greet"><h1>Meu <span>Diário</span> 📔</h1><p>Cada entrada é guardada separadamente.</p></div>
+      <form class="card" id="trava" hidden style="margin-top:0">
+        <b class="grow">Diário trancado 🔒</b>
+        <input class="grow" type="password" inputmode="numeric" autocomplete="off" maxlength="8" id="tv-senha" placeholder="Sua senha" aria-label="Senha do diário">
+        <button class="btn">Abrir</button>
+        <p class="soft grow" id="tv-msg" role="status" style="margin:0"></p>
+      </form>
+      <div class="linha" style="margin:0 0 14px"><button id="nova">+ Nova entrada</button><button id="nova-boa">+ Coisinha boa 🌸</button></div>
+      <div class="card" id="editor" hidden>
+        <b id="ed-titulo" style="display:block;margin-bottom:6px"></b>
+        <textarea rows="7" id="ed-texto" placeholder="Escreva no seu tempo… é salvo automaticamente."></textarea>
+        <div class="linha"><button id="ed-fechar">Concluir</button><button id="ed-apagar">Excluir</button></div>
+      </div>
+      <input type="text" id="busca" placeholder="🔎 Buscar em entradas, notas e tarefas" aria-label="Buscar" style="margin-bottom:14px">
+      <div id="neste"></div>
+      <div id="historico"></div>
+      <button class="btn btn-soft" id="exportar" style="margin-bottom:14px">Exportar diário (.txt)</button>
+      <div class="card">
+        <b>Pequenas memórias 📷</b>
+        <form id="fme">
+          <input class="grow" type="file" id="me-foto" accept="image/*" aria-label="Foto">
+          <input class="grow" type="text" id="me-leg" placeholder="Legenda">
+          <input class="half" type="date" id="me-data" aria-label="Data"><select class="half" id="me-tipo" aria-label="Tipo"><option value="momento">💗 Momento</option><option value="conquista">🏆 Conquista</option></select>
+          <button class="btn" id="me-ok">Guardar memória</button>
+        </form>
+        <p class="soft" id="me-msg" role="status"></p>
+        <div class="linha" id="me-filtro"></div>
+        <div id="galeria"></div>
+      </div>
+      <div class="card">
+        <b style="display:block;margin-bottom:6px">Notas livres & Listas 📝</b>
+        <textarea rows="5" data-i="notas" placeholder="Ideias, compras, metas, desabafos…"></textarea>
+      </div>
+      <div class="card">
+        <b>Senha do diário 🔒</b>
+        <p class="soft" style="margin:4px 0">De 4 a 8 números. Anote em lugar seguro: não há como recuperar, só a dica ajuda.</p>
+        <form id="fs">
+          <input class="half" type="password" inputmode="numeric" autocomplete="off" maxlength="8" id="s-nova" placeholder="Nova senha" aria-label="Nova senha">
+          <input class="half" type="password" inputmode="numeric" autocomplete="off" maxlength="8" id="s-rep" placeholder="Repita" aria-label="Repita a senha">
+          <input class="grow" type="text" id="s-dica" placeholder="Dica (opcional)" aria-label="Dica">
+          <button class="btn" id="s-ok">Criar senha</button>
+        </form>
+        <div class="linha" id="s-acoes"><button id="s-trancar">Trancar agora</button><button id="s-tirar">Remover senha</button></div>
+        <p class="soft" id="s-msg" role="status"></p>
+      </div>
+    </div>
+
+    <!-- 5. TIMER -->
+    <div data-tab="foco" hidden>
+      <div class="greet"><h1>Timer <span>Visual</span> ⏳</h1><p>Concentre-se com calma.</p></div>
+      <div class="card" style="text-align:center">
+        <div class="disco" id="disco"><b id="tempo">05:00</b></div>
+        <p id="fim" class="soft"></p>
+        <div class="linha" id="mins"></div>
+        <div class="linha" style="margin-top:14px">
+          <button class="btn" id="play" style="width:auto">Começar</button>
+          <button class="btn btn-soft" id="zera" style="width:auto">Recomeçar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. PERFIL -->
+    <div data-tab="perfil" hidden>
+      <div class="greet"><h1>Meu <span>Perfil</span> 🐱</h1><p>Deixe tudo com a sua cara.</p></div>
+      <div class="card">
+        <label class="soft">Meu nome<input type="text" data-i="nome"></label>
+        <label class="soft" style="display:block;margin-top:10px">Contato de confiança (nome e telefone)<input type="text" data-i="contato"></label>
+        <label class="soft" style="display:block;margin-top:10px">Limite de gastos do mês (R$)<input type="text" inputmode="decimal" data-i="limite"></label>
+        <label class="soft" style="display:block;margin-top:10px">Meu aviso de sobrecarga<textarea rows="3" id="aedit"></textarea></label>
+        <label class="soft" style="display:block;margin-top:10px">Passos da minha pausa (um por linha)<textarea rows="4" id="pedit"></textarea></label>
+      </div>
+      <div class="card">
+        <b style="display:block;margin-bottom:8px">Minhas imagens (My Melody, fundo…) 📸</b>
+        <p class="soft" id="fmsg" style="margin-bottom:8px">Escolha uma foto da sua galeria para personalizar o app.</p>
+        <div class="foto-row">
+          <b>Foto do perfil (topo)</b>
+          <input type="file" id="f-avatar" accept="image/*">
+          <button class="icon-x" id="rm-avatar" title="Remover" hidden>✕</button>
+        </div>
+        <div class="foto-row">
+          <b>Fundo do app (papel de parede)</b>
+          <input type="file" id="f-fundo" accept="image/*">
+          <button class="icon-x" id="rm-fundo" title="Remover" hidden>✕</button>
+        </div>
+      </div>
+      <div class="card">
+        <b>Minha coleção 🎀</b><p class="soft" style="margin:4px 0">O que você ganha fica para sempre. Toque em até 4 adesivos para mostrar no Início.</p>
+        <div class="linha" id="col-ad"></div>
+        <label class="soft" style="display:block;margin-top:10px">Adicionar minha própria imagem<input type="file" id="ad-novo" accept="image/*"></label>
+        <b style="display:block;margin-top:12px">Cenário do Início</b><div class="linha" id="col-cen"></div>
+      </div>
+      <div class="card">
+        <label class="soft">Cuidados do Dia Difícil (um por linha)<textarea rows="4" data-i="essenciais" placeholder="Beber um pouco de água&#10;Comer algo simples&#10;Higiene possível&#10;Descansar"></textarea></label>
+      </div>
+      <div class="card">
+        <b style="display:block;margin-bottom:6px">Lembretes 🔔</b>
+        <p class="soft" style="margin:0 0 10px">Os avisos aparecem com o app aberto. Para avisar com ele fechado, envie ao calendário do celular.</p>
+        <label class="soft" style="display:block;margin-bottom:8px"><input type="checkbox" id="l-rem"> Lembrar dos remédios</label>
+        <button class="btn btn-soft" id="l-ativar">Ativar notificações</button>
+        <button class="btn btn-soft" id="l-ics" style="margin-top:8px">Enviar agenda ao calendário (.ics)</button>
+        <p class="soft" id="l-msg" role="status"></p>
+      </div>
+      <div class="card">
+        <b>Lixeira 🗑️</b><p class="soft" style="margin:4px 0">Nada é apagado de vez sem você pedir.</p>
+        <div id="lixo-lista"></div>
+        <button class="btn btn-soft" id="lixo-esvaziar" style="margin-top:8px">Esvaziar lixeira</button>
+      </div>
+      <div class="card">
+        <b style="display:block;margin-bottom:6px">Backup dos meus dados 💾</b>
+        <p class="soft" style="margin:0 0 10px">Guarde o arquivo em um lugar só seu: ele contém diário, saúde, gastos e fotos.</p>
+        <button class="btn" id="bk-baixar">Baixar backup</button>
+        <label class="soft" style="display:block;margin-top:10px">Restaurar um backup<input type="file" id="bk-arquivo" accept=".json,application/json"></label>
+        <button class="btn btn-soft" id="bk-desfazer" style="margin-top:8px" hidden>Desfazer restauração</button>
+        <p class="soft" id="bk-msg" role="status"></p>
+      </div>
+      <div class="card">
+        <b>Minha tela inicial 🏠</b><p class="soft" style="margin:4px 0">Marque o que aparece e use as setas para mudar a ordem.</p>
+        <b class="soft">Cartões</b><div id="cfg-blocos"></div>
+        <b class="soft">Atalhos</b><div id="cfg-atalhos"></div>
+        <div class="linha" id="cfg-col"></div>
+      </div>
+      <div class="card">
+        <b>Meus ícones ✨</b>
+        <div class="linha" id="ic-estilo"></div><div class="linha" id="ic-cor"></div>
+        <details style="margin-top:12px"><summary class="soft">Escolher um por um</summary><div id="ic-lista"></div></details>
+      </div>
+      <div class="card">
+        <b style="display:block;margin-bottom:8px">Cor do app 🎨</b>
+        <div class="linha" id="cores"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- BARRA INFERIOR COM OS 5 BOTÕES LINEARES + BOTÃO + ROSA CENTRAL -->
+<nav>
+  <button data-go="hoje" aria-current="page">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+    Início
+  </button>
+  <button data-go="progresso">
+    <svg viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+    Progresso
+  </button>
+  <button class="fab" id="fab-add" aria-label="Adicionar">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+  <button data-go="diario">
+    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    Diário
+  </button>
+  <button data-go="perfil">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    Perfil
+  </button>
+</nav>
+
+<!-- CANTINHO DE RELAXAMENTO (abre de qualquer aba) -->
+<button id="rx-abrir" aria-label="Cantinho de relaxamento">☁️</button>
+<div id="rx" role="dialog" aria-modal="true" aria-labelledby="rx-t" hidden>
+  <div class="rx-painel">
+    <div class="rx-topo"><h2 id="rx-t">Cantinho de relaxamento ☁️</h2><button class="icon-x" id="rx-tela" aria-label="Tela cheia" title="Tela cheia">⛶</button><button class="icon-x" id="rx-fechar" aria-label="Fechar">✕</button></div>
+    <button class="btn btn-soft rx-so-cheio" id="rx-sair">Sair da tela cheia</button>
+    <p class="soft rx-fora" style="margin:0">O som continua quando você fecha este painel.</p>
+
+    <section class="rx-fora">
+      <h3>Ambientes</h3>
+      <div class="cozy" id="rx-amb"></div>
+      <div class="linha" id="rx-ajuste"></div>
+    </section>
+
+    <section>
+      <h3>Sons</h3>
+      <div id="rx-sons"></div>
+      <p class="soft rx-so-cheio" id="rx-vazio">Nenhum som ligado.</p>
+      <label class="soft rx-fora" style="display:block;margin-top:10px;text-align:center"><input type="checkbox" id="rx-trovao"> ⚡ Trovões na chuva</label>
+      <label class="soft" style="display:block;margin-top:12px">Volume geral<input type="range" id="rx-vol" min="0" max="100"></label>
+      <button class="btn btn-soft" id="rx-parar">Parar o som</button>
+      <p class="soft" id="rx-msg" role="status"></p>
+    </section>
+
+    <section class="rx-fora">
+      <h3>Minhas combinações 💕</h3>
+      <div id="rx-favs"></div>
+      <button class="btn btn-soft" id="rx-salvar" style="margin-top:8px">+ Salvar o que escolhi</button>
+    </section>
+
+    <section>
+      <h3>Tempo de descanso</h3>
+      <div style="display:flex;gap:8px;align-items:center"><input type="number" id="rx-min" min="1" max="480" inputmode="numeric" aria-label="Minutos"><span class="soft">minutos</span><button class="btn" id="rx-timer" style="width:auto">Iniciar</button></div>
+      <p class="soft" id="rx-resta" role="status"></p>
+    </section>
+
+    <section class="rx-respira">
+      <h3 class="rx-fora">Respiração guiada</h3>
+      <div class="linha rx-fora" id="rx-ritmos"></div>
+      <div class="rx-jardim">
+        <svg id="rx-flor" viewBox="-60 -60 120 120" aria-hidden="true">
+          <g fill="#e9e1ff" stroke="#cdbdf5"><ellipse cy="-30" rx="14" ry="26" transform="rotate(30)"/><ellipse cy="-30" rx="14" ry="26" transform="rotate(90)"/><ellipse cy="-30" rx="14" ry="26" transform="rotate(150)"/><ellipse cy="-30" rx="14" ry="26" transform="rotate(210)"/><ellipse cy="-30" rx="14" ry="26" transform="rotate(270)"/><ellipse cy="-30" rx="14" ry="26" transform="rotate(330)"/></g>
+          <g fill="#ffd6e4" stroke="#ffadc7"><ellipse cy="-22" rx="13" ry="21"/><ellipse cy="-22" rx="13" ry="21" transform="rotate(60)"/><ellipse cy="-22" rx="13" ry="21" transform="rotate(120)"/><ellipse cy="-22" rx="13" ry="21" transform="rotate(180)"/><ellipse cy="-22" rx="13" ry="21" transform="rotate(240)"/><ellipse cy="-22" rx="13" ry="21" transform="rotate(300)"/></g>
+          <circle r="13" fill="#fff" stroke="#ffadc7"/><circle r="5" fill="#fff2d6"/>
+        </svg>
+      </div>
+      <p id="rx-fase" role="status">Comece quando quiser.</p>
+      <p id="rx-conta" aria-hidden="true"></p>
+      <div class="rx-botoes"><button class="btn" id="rx-resp">Começar respiração</button><button class="btn btn-soft" id="rx-encerrar" hidden>Encerrar</button></div>
+    </section>
+
+    <section class="rx-fora">
+      <h3>Aterramento 🌷</h3>
+      <p class="soft" style="margin:0">Opcional, no seu ritmo. Pode pular ou parar quando quiser.</p>
+      <div class="linha" id="rx-ater"></div>
+      <div id="rx-passo" class="card" style="margin:12px 0 0" hidden>
+        <b id="rx-ex"></b> <span class="soft" id="rx-n"></span>
+        <p id="rx-instr" role="status"></p>
+        <div class="rx-botoes"><button class="btn btn-soft" id="rx-volta">Voltar</button><button class="btn" id="rx-prox">Próximo</button></div>
+        <button class="sec-link" id="rx-fim">Encerrar exercício</button>
+      </div>
+    </section>
+
+    <details class="rx-fora" style="margin-top:20px"><summary class="soft">Créditos dos sons</summary>
+      <p class="soft">Todos foram cortados, nivelados e emendados para repetir.<br>
+      Chuva: <a href="https://freesound.org/people/alex36917/sounds/524605/">alex36917</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY</a>) · Mar: <a href="https://freesound.org/people/Luftrum/sounds/48412/">Luftrum</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY</a>) · Vento: <a href="https://freesound.org/people/felix.blume/sounds/217506/">felix.blume</a> (CC0) · Pássaros: <a href="https://freesound.org/people/kvgarlic/sounds/156826/">kvgarlic</a> (CC0) · Lareira: <a href="https://soundbible.com/1543-Fireplace.html">ezwa</a> (domínio público) · Ruído branco: <a href="https://commons.wikimedia.org/w/index.php?title=File%3AWhite-noise-sound-20sec-mono-44100Hz.ogg">Jorge Stolfi</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>; a versão daqui segue a mesma licença).<br>
+      Seleção das cinco primeiras acima e da lareira: <a href="https://github.com/rafaelmardojai/blanket">Blanket</a>.<br>
+      Floresta, chuva no telhado, chuva na janela, ventilador, cafeteria e trovões: coleção do <a href="https://github.com/remvze/moodist">Moodist</a> (<a href="https://pixabay.com/service/license-summary/">Pixabay Content License</a> ou CC0).</p>
+    </details>
+  </div>
+</div>
+
+<!-- TELA DE SOBRECARGA -->
+<div id="alerta" role="dialog" aria-modal="true" hidden>
+  <div class="sos-wrap">
+    <div style="text-align:center"><span class="sos-badge">💗 modo pausa & acolhimento 🐰</span></div>
+    <div class="sos-card"><p id="amsg"></p></div>
+    <div class="sos-breath">
+      <b style="font-family:Fredoka,sans-serif;color:var(--ink)">Respirar devagar ☁️</b>
+      <div class="bola" id="bola"></div>
+      <p class="soft" id="resp">Toque em começar quando quiser.</p>
+      <button class="btn" id="rb" style="width:auto;margin-top:8px">Começar respiração</button>
+    </div>
+    <div class="sos-steps"><h3 style="font-family:Fredoka,sans-serif;margin:0 0 8px">Passos que me ajudam 🌸</h3><div id="apassos"></div></div>
+    <div class="sos-links" id="acont"></div>
+    <button class="btn btn-soft" id="afechar" style="margin-top:8px">Estou melhor, voltar para o app</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const dia=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const reais=c=>(c/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const centavos=t=>{let v=String(t).replace(/[^0-9.,]/g,"");if(v.includes(","))v=v.replace(/\./g,"").replace(",",".");const n=Math.round(parseFloat(v)*100);return n>0?n:0};
+
+const PAUSA="Ir para um lugar mais calmo, se der\nDiminuir o barulho e a luz\nBeber um copo de água\nSoltar o ar devagar algumas vezes";
+const AVISO="Estou em sobrecarga e falar está difícil agora. Preciso de um lugar calmo e um tempo. Por favor, não me toque sem perguntar. Se precisar, me escreva.";
+
+let S={
+  rotina:[{id:"a",h:"08:00",i:"🍽️",t:"Café da manhã"},{id:"b",h:"12:00",i:"🍽️",t:"Almoço"},{id:"c",h:"22:00",i:"🛏️",t:"Preparar para dormir"}],
+  rem:[],tarefas:[],gastos:[],humor:{},info:{aff:"Eu sou suficiente,\nestou crescendo e\nfaço no meu tempo.",tip:"Pequenas mudanças, grandes brilhos! ♡"},feito:{d:"",ids:[]},cor:"rosa",diario:{},boas:{},img:{}
+};
+let mesMood=new Date(new Date().getFullYear(),new Date().getMonth(),1),filtro="todas",editRotId="",rt=null,fase=0;
+const feitos=()=>S.feito.d===dia()?S.feito.ids:[];
+const PADRAO=JSON.stringify(S);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+let db=null,pronto=false;
+const canal="BroadcastChannel"in window?new BroadcastChannel("cantinho"):null;
+const erro=m=>{$("#erro").textContent=m;$("#erro").hidden=false};
+const abrir=()=>new Promise((ok,no)=>{const q=indexedDB.open("cantinho",1);q.onupgradeneeded=()=>q.result.createObjectStore("kv");q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const ler=k=>new Promise((ok,no)=>{const q=db.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const gravar=(k,v)=>new Promise((ok,no)=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.commit?.();t.oncomplete=ok;t.onabort=t.onerror=()=>no(t.error)});
+const LISTAS={rotina:"Passo da rotina",rem:"Remédio",tarefas:"Tarefa",gastos:"Gasto",entradas:"Entrada do diário",eventos:"Agenda",habitos:"Hábito",memorias:"Memória",favsom:"Som favorito"};
+let antes={};
+const fotografar=()=>{for(const k in LISTAS)antes[k]=[...(S[k]||[])]};
+const recolher=()=>{for(const k in LISTAS){const ids=new Set((S[k]||[]).map(x=>x.id));for(const item of antes[k]||[])if(!ids.has(item.id))(S.lixo??=[]).push({lid:id(),lista:k,item,em:dia()})}fotografar()};
+const salvar=()=>{if(!pronto)return Promise.resolve();recolher();return gravar("estado",S).then(()=>{$("#erro").hidden=true;canal?.postMessage(1)}).catch(()=>erro("Não consegui salvar. Faça um backup no Perfil e libere espaço no aparelho."))};
+const feito=()=>{salvar();render()};
+
+function go(tab){
+  if(tab==="sos"){abreSOS();return}
+  if(tab!=="diario"&&destrancado)trancar();
+  document.querySelectorAll("[data-tab]").forEach(t=>t.hidden=t.dataset.tab!==tab);
+  document.querySelectorAll("nav button[data-go]").forEach(b=>b.removeAttribute("aria-current"));
+  const active=document.querySelector("nav [data-go='"+tab+"']");
+  if(active)active.setAttribute("aria-current","page");
+  scrollTo(0,0);
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+$("#fab-add").onclick=()=>{go("rotina");setTimeout(()=>$("#rt").focus(),120)};
+
+function botoes(alvo,ops,atual,fn){
+  $(alvo).replaceChildren(...ops.map(([v,r])=>{
+    const b=document.createElement("button");b.textContent=r;b.setAttribute("aria-pressed",v===atual);
+    b.onclick=()=>fn(v);return b;
+  }));
+}
+
+const moods=[
+  ["bem","Feliz","😊","var(--m-bem)"],
+  ["ok","Calma","😌","var(--m-ok)"],
+  ["cansado","Cansaço","🥱","var(--m-cansado)"],
+  ["cheio","Sobrecarga","🫨","var(--m-cheio)"]
+];
+
+function render(){
+  document.body.dataset.cor=S.cor||"rosa";
+  const im=S.img||{};
+  const avEl=$("#av-home");
+  if(im.avatar){avEl.src=im.avatar;avEl.hidden=false;$("#rm-avatar").hidden=false}else{avEl.hidden=true;$("#rm-avatar").hidden=true}
+  if(im.card&&$("#melody-img"))$("#melody-img").src=im.card;
+  if(im.fundo){
+    document.body.style.backgroundImage=`url("${im.fundo}")`;
+    document.body.style.backgroundSize="240px";
+    document.body.classList.add("has-bg");
+    $("#rm-fundo").hidden=false;
+  }else{
+    document.body.style.backgroundImage="";
+    document.body.style.backgroundSize="";
+    document.body.classList.remove("has-bg");
+    $("#rm-fundo").hidden=true;
+  }
+  const nome=S.info.nome||"";
+  $("#oi").innerHTML=nome?`Olá, <span>${esc(nome)}!</span> 💕`:`Olá! <span>Meu cantinho</span> 💕`;
+
+  // Bolinhas de humor
+  const hHoje=(S.humor||{})[dia()]?.h||"";
+  $("#mood-bar").replaceChildren(...moods.map(([k,lbl,em,bg])=>{
+    const b=document.createElement("button");b.className="mood-pill";b.setAttribute("aria-pressed",hHoje===k);
+    b.innerHTML=`<span class="mood-circle" style="background:${bg}">${em}</span><span>${lbl}</span>`;
+    b.onclick=()=>{S.humor=S.humor||{};S.humor[dia()]={...(S.humor[dia()]||{}),h:k};if(k==="cheio")abreSOS();feito()};
+    return b;
+  }));
+
+  if($("#aff-txt")&&document.activeElement!==$("#aff-txt"))$("#aff-txt").value=S.info.aff||"";
+  if(document.activeElement!==$("#tip-txt"))$("#tip-txt").value=S.info.tip||"";
+
+  (S.tarefas||[]).forEach(t=>{if(t.r)t.ok=(t.feitas||[]).includes(atualDe(t))});
+
+  // Rotina & Progresso da semana (0% a 100%)
+  const f=feitos();
+  S.rotina.sort((a,b)=>(a.h||"99").localeCompare(b.h||"99"));
+  const okN=S.rotina.filter(x=>f.includes(x.id)).length;
+  const falta=S.rotina.filter(x=>!f.includes(x.id));
+  $("#agora").textContent=falta.length?(falta[0].i||"⭐")+" "+falta[0].t:"Tudo feito por hoje! ♡";
+  $("#barra").style.width=(S.rotina.length?(okN/S.rotina.length)*100:0)+"%";
+  $("#prog").textContent=`${okN} de ${S.rotina.length} passos`;
+
+  const totalSemana=(S.rotina.length||0)+((S.tarefas||[]).length||0);
+  const feitosSemana=okN+((S.tarefas||[]).filter(t=>t.ok).length||0);
+  const pctSemana=totalSemana?Math.round((feitosSemana/totalSemana)*100):0;
+  $("#streak-num").textContent=pctSemana+"%";
+  $("#week-pct").textContent=pctSemana+"%";
+  $("#week-detail").textContent=`${feitosSemana} de ${totalSemana} concluídos`;
+  $("#week-bar").style.width=pctSemana+"%";
+
+  const a=S.agua&&S.agua.d===dia()?S.agua.n:0;
+  $("#agua-mini").textContent=`💧 ${a} copos`;
+  $("#agua-txt").textContent=a?`${a} ${a===1?"copo hoje":"copos hoje"}`:"Nenhum copo marcado hoje";
+
+  // Rotina com edição inline
+  const modo=S.modo||"todos";
+  botoes("#modo",[["todos","Todos"],["dia","☀️ Dia"],["noite","🌙 Noite"]],modo,v=>{S.modo=v;feito()});
+  const visRot=modo==="dia"?S.rotina.filter(x=>!x.h||x.h<"18:00"):modo==="noite"?S.rotina.filter(x=>x.h&&x.h>="18:00"):S.rotina;
+  $("#rotina-list").replaceChildren(...visRot.map((x,idx)=>{
+    const done=f.includes(x.id);
+    const wrap=document.createElement("div");
+    const row=document.createElement("div");row.className="step-item";
+    const num=document.createElement("span");num.className="step-num sn-"+((idx%5)+1);num.textContent=idx+1;
+    const txt=document.createElement("div");txt.className="step-txt"+(done?" done":"");
+    txt.innerHTML=`<b>${esc(x.i||"⭐")} ${esc(x.t)}</b><span>${esc(x.h||"Qualquer horário")}</span>`;
+    const chk=document.createElement("button");chk.className="chk-btn"+(done?" on":"");chk.textContent=done?"✓":"";
+    chk.onclick=()=>{const ids=feitos().filter(i=>i!==x.id);if(!done)ids.push(x.id);S.feito={d:dia(),ids};feito()};
+    const ed=document.createElement("button");ed.className="icon-x";ed.textContent="✎";
+    ed.onclick=()=>{editRotId=editRotId===x.id?"":x.id;render()};
+    const del=document.createElement("button");del.className="icon-x";del.textContent="✕";
+    del.onclick=()=>{S.rotina=S.rotina.filter(r=>r.id!==x.id);feito()};
+    row.append(num,txt,chk,ed,del);wrap.append(row);
+    if(editRotId===x.id){
+      const box=document.createElement("div");box.className="edit-inline";
+      box.innerHTML=`<input type="text" value="${esc(x.t)}" id="er-t"><input type="time" value="${esc(x.h)}" id="er-h" style="flex:1"><button class="btn" id="er-ok" style="width:auto">Salvar</button>`;
+      box.querySelector("#er-ok").onclick=()=>{x.t=box.querySelector("#er-t").value.trim()||x.t;x.h=box.querySelector("#er-h").value;editRotId="";feito()};
+      wrap.append(box);
+    }
+    return wrap;
+  }));
+
+  $("#rem-list").replaceChildren(...(S.rem||[]).map(x=>{
+    const done=x.ok===dia();
+    const row=document.createElement("div");row.className="step-item";
+    const txt=document.createElement("div");txt.className="step-txt"+(done?" done":"");
+    txt.innerHTML=`<b>💊 ${esc(x.t)}</b><span>${esc(x.h)}</span>`;
+    const chk=document.createElement("button");chk.className="chk-btn"+(done?" on":"");chk.textContent=done?"✓":"";
+    chk.onclick=()=>{x.ok=done?"":dia();feito()};
+    const del=document.createElement("button");del.className="icon-x";del.textContent="✕";
+    del.onclick=()=>{S.rem=S.rem.filter(r=>r.id!==x.id);feito()};
+    row.append(txt,chk,del);return row;
+  }));
+
+  // Mini Calendário de Emoções
+  const y=mesMood.getFullYear(),m=mesMood.getMonth();
+  $("#m-nome").textContent=mesMood.toLocaleDateString("pt-BR",{month:"short",year:"numeric"});
+  const cells=["D","S","T","Q","Q","S","S"].map(t=>{const b=document.createElement("b");b.textContent=t;return b});
+  for(let i=0;i<mesMood.getDay();i++){const e=document.createElement("div");e.className="mood-day empty";cells.push(e)}
+  for(let d=1;d<=new Date(y,m+1,0).getDate();d++){
+    const k=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    const mh=(S.humor||{})[k]?.h;
+    const div=document.createElement("button");div.dataset.h=k;if(k===diaH)div.style.boxShadow="inset 0 0 0 2px var(--ink)";div.className="mood-day"+(mh?" m-"+mh:"")+(k===dia()?" hj":"");div.textContent=d;cells.push(div);
+  }
+  $("#mood-cal").replaceChildren(...cells);
+
+  // Tarefas
+  botoes("#filtro",[["todas","Todas"],["estudo","Estudo"],["trabalho","Trabalho"],["pessoal","Pessoal"]],filtro,v=>{filtro=v;render()});
+  $("#tarefas-list").replaceChildren(...(S.tarefas||[]).filter(t=>filtro==="todas"||t.a===filtro).map(x=>{
+    const row=document.createElement("div");row.className="step-item";
+    const txt=document.createElement("div");txt.className="step-txt"+(x.ok?" done":"");
+    txt.innerHTML=`<b>${icone(x)} ${esc(x.t)}</b><span>${x.d?"até "+esc(x.d.split("-").reverse().join("/")):"sem prazo"}${x.r?" · repete":""}</span>`;
+    const chk=document.createElement("button");chk.className="chk-btn"+(x.ok?" on":"");chk.textContent=x.ok?"✓":"";
+    chk.onclick=()=>{marcar(x,atualDe(x));feito()};
+    const del=document.createElement("button");del.className="icon-x";del.textContent="✕";
+    del.onclick=()=>{S.tarefas=S.tarefas.filter(t=>t.id!==x.id);feito()};
+    row.append(txt,chk,del);return row;
+  }));
+
+  // Gastos
+  const mesAtual=dia().slice(0,7),doMes=(S.gastos||[]).filter(g=>g.d.startsWith(mesAtual)),soma=doMes.reduce((a,g)=>a+g.v,0),lim=centavos(S.info.limite||"");
+  $("#total").textContent=reais(soma);
+  $("#sobra").textContent=lim?(soma<=lim?`Restam ${reais(lim-soma)}`:`Passou ${reais(soma-lim)}`):"Defina um limite no Perfil";
+  $("#bg").style.width=(lim?Math.min(100,(soma/lim)*100):0)+"%";
+  $("#gastos-list").replaceChildren(...[...(S.gastos||[])].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,15).map(g=>{
+    const row=document.createElement("div");row.className="step-item";
+    const txt=document.createElement("div");txt.className="step-txt";
+    txt.innerHTML=`<b>${esc(g.t)}</b><span>${esc(g.c)} · ${reais(g.v)}</span>`;
+    const del=document.createElement("button");del.className="icon-x";del.textContent="✕";
+    del.onclick=()=>{S.gastos=S.gastos.filter(x=>x.id!==g.id);feito()};
+    row.append(txt,del);return row;
+  }));
+
+  renderTrava();
+  renderDiario();
+  renderAgenda();
+  renderBemEstar();
+  renderCarinho();
+  renderLixo();
+  renderCasa();
+  document.querySelectorAll("[data-i]").forEach(e=>{if(e!==document.activeElement)e.value=S.info[e.dataset.i]||""});
+  if(document.activeElement!==$("#aedit"))$("#aedit").value=S.info.aviso||AVISO;
+  if(document.activeElement!==$("#pedit"))$("#pedit").value=S.info.pausas||PAUSA;
+  botoes("#cores",[["rosa","Rosa"],["cereja","Cereja"],["pessego","Pêssego"],["lilas","Lilás"],["menta","Menta"],["ceu","Céu"]],S.cor||"rosa",v=>{S.cor=v;feito()});
+}
+
+// Eventos
+if($("#aff-txt"))$("#aff-txt").onchange=e=>{S.info.aff=e.target.value;salvar()};
+$("#tip-txt").oninput=e=>{S.info.tip=e.target.value;salvar()};
+$("#m-ant").onclick=()=>{mesMood=new Date(mesMood.getFullYear(),mesMood.getMonth()-1,1);render()};
+$("#m-prox").onclick=()=>{mesMood=new Date(mesMood.getFullYear(),mesMood.getMonth()+1,1);render()};
+$("#mais").onclick=()=>{const a=S.agua&&S.agua.d===dia()?S.agua.n:0;S.agua={d:dia(),n:a+1};feito()};
+$("#menos").onclick=()=>{const a=S.agua&&S.agua.d===dia()?S.agua.n:0;S.agua={d:dia(),n:Math.max(0,a-1)};feito()};
+$("#fr").onsubmit=e=>{e.preventDefault();S.rotina.push({id:id(),h:$("#rh").value,i:$("#ri").value,t:$("#rt").value.trim()});e.target.reset();feito()};
+$("#fm").onsubmit=e=>{e.preventDefault();S.rem.push({id:id(),t:$("#mt").value.trim(),h:$("#mh").value,ok:""});e.target.reset();feito()};
+$("#ft").onsubmit=e=>{e.preventDefault();S.tarefas.push({id:id(),t:$("#tt").value.trim(),a:$("#ta").value,d:$("#td").value||($("#trep").value?dia():""),r:$("#trep").value,feitas:[],ok:false});e.target.reset();feito()};
+$("#fg").onsubmit=e=>{e.preventDefault();const v=centavos($("#gv").value);if(!v)return;S.gastos.push({id:id(),t:$("#gt").value.trim(),v,c:$("#gc").value,d:dia()});e.target.reset();feito()};
+document.querySelectorAll("[data-i]").forEach(el=>{el.oninput=()=>{S.info[el.dataset.i]=el.value;salvar()};el.onchange=render});
+$("#aedit").oninput=e=>{S.info.aviso=e.target.value;salvar()};
+$("#pedit").oninput=e=>{S.info.pausas=e.target.value;salvar()};
+
+function abreSOS(){
+  $("#amsg").textContent=S.info.aviso||AVISO;
+  const ps=(S.info.pausas||PAUSA).split("\n").filter(t=>t.trim());
+  $("#apassos").replaceChildren(...ps.map((t,i)=>{
+    const row=document.createElement("div");row.className="step-item";
+    const num=document.createElement("span");num.className="step-num sn-"+((i%5)+1);num.textContent=i+1;
+    const txt=document.createElement("div");txt.className="step-txt";txt.innerHTML=`<b>${esc(t)}</b>`;
+    const chk=document.createElement("button");chk.className="chk-btn";
+    chk.onclick=()=>{chk.classList.toggle("on");chk.textContent=chk.classList.contains("on")?"✓":"";txt.classList.toggle("done")};
+    row.append(num,txt,chk);return row;
+  }));
+  const c=S.info.contato||"",n=c.replace(/[^\d+]/g,""),links=[];
+  if(n.length>=8)links.push(`<a href="tel:${n}">Ligar para ${esc(c)}</a><a class="sec" href="sms:${n}">Mandar mensagem (SMS)</a>`);
+  $("#acont").innerHTML=links.join("");$("#alerta").hidden=false;
+}
+function pararResp(){clearInterval(rt);rt=null;$("#bola").classList.remove("cheia");$("#resp").textContent="Toque em começar quando quiser.";$("#rb").textContent="Começar respiração"}
+$("#rb").onclick=()=>{if(rt)return pararResp();fase=0;const p=()=>{const e=fase++%2===0;$("#bola").classList.toggle("cheia",e);$("#resp").textContent=e?"Puxe o ar devagar…":"Solte o ar devagar…"};p();rt=setInterval(p,4000);$("#rb").textContent="Parar"};
+$("#sos").onclick=abreSOS;$("#afechar").onclick=()=>{pararResp();$("#alerta").hidden=true};
+
+let total=300,resta=300,alvo=0,tic=null;
+function mostra(){const s=Math.ceil(resta);$("#tempo").textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;$("#disco").style.setProperty("--p",(resta/total)*100+"%");$("#play").textContent=tic?"Pausar":"Começar"}
+function para(){clearInterval(tic);tic=null}
+function define(m){para();total=resta=m*60;$("#fim").textContent="";botoes("#mins",[5,10,15,25].map(x=>[x,x+" min"]),m,define);mostra()}
+$("#play").onclick=()=>{if(tic){para()}else{if(resta<=0)resta=total;$("#fim").textContent="";alvo=Date.now()+resta*1000;tic=setInterval(()=>{resta=Math.max(0,(alvo-Date.now())/1000);if(!resta){para();$("#fim").textContent="Tempo terminado ♡"}mostra()},250)}mostra()};
+$("#zera").onclick=()=>define(total/60);
+define(5);
+
+async function salvarFoto(chave,file){
+  if(!file)return;
+  $("#fmsg").textContent="Salvando foto…";
+  try{
+    const bmp=await createImageBitmap(file);
+    const esc=Math.min(1,1000/Math.max(bmp.width,bmp.height));
+    const c=document.createElement("canvas");
+    c.width=Math.round(bmp.width*esc);c.height=Math.round(bmp.height*esc);
+    c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    const dataUrl=c.toDataURL("image/webp",0.82);
+    S.img={...(S.img||{}),[chave]:dataUrl};
+    feito();
+    $("#fmsg").textContent="Foto salva! ♡";
+  }catch(e){
+    const r=new FileReader();
+    r.onload=()=>{S.img={...(S.img||{}),[chave]:r.result};feito();$("#fmsg").textContent="Foto salva! ♡"};
+    r.readAsDataURL(file);
+  }
+}
+$("#f-avatar").onchange=e=>{salvarFoto("avatar",e.target.files[0]);e.target.value=""};
+$("#f-fundo").onchange=e=>{salvarFoto("fundo",e.target.files[0]);e.target.value=""};
+$("#rm-avatar").onclick=()=>{if(S.img)delete S.img.avatar;feito()};
+$("#rm-fundo").onclick=()=>{if(S.img)delete S.img.fundo;feito()};
+$("#av-home").onclick=()=>go("perfil");
+
+const melodyImg=$("#melody-img"),melodySlot=$("#melody-slot");
+if(melodyImg&&S.img&&S.img.card){melodyImg.src=S.img.card}
+if(melodySlot){
+  melodySlot.title="Toque para trocar a foto da My Melody";
+  melodySlot.onclick=()=>{
+    const inp=document.createElement("input");inp.type="file";inp.accept="image/*";
+    inp.onchange=e=>{if(e.target.files[0])salvarFoto("card",e.target.files[0])};
+    inp.click();
+  };
+}
+
+
+
+// Diário
+let editando=null,limite=30,memTodas=false,memVer="";
+const mesAberto={};
+const br=d=>d.split("-").reverse().join("/");
+const limpo=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const ordem=()=>[...(S.entradas||[])].sort((a,b)=>(b.d+b.h).localeCompare(a.d+a.h));
+const item=x=>`<button class="ent mini" data-e="${esc(x.id)}"><span class="soft">${x.tipo==="boa"?"🌸":"💌"} ${esc(br(x.d))}${x.h?" às "+esc(x.h):""}</span><span>${esc(x.texto.slice(0,140))}${x.texto.length>140?"…":""}</span></button>`;
+const bloco=(t,h)=>`<div class="card"><b>${t}</b>${h}</div>`;
+function renderDiario(){
+  const hoje=dia(),todas=ordem(),q=limpo($("#busca").value.trim());
+  const atual=todas.find(x=>x.id===editando?.id)||editando;
+  $("#editor").hidden=!atual;
+  if(atual){
+    $("#ed-titulo").textContent=`${atual.tipo==="boa"?"Coisinha boa":"Entrada"} de ${br(atual.d)}${atual.h?" às "+atual.h:""}`;
+    if(document.activeElement!==$("#ed-texto"))$("#ed-texto").value=atual.texto;
+  }
+  const lembr=todas.filter(x=>x.d<hoje&&x.d.slice(8)===hoje.slice(8)&&x.d.slice(0,7)<hoje.slice(0,7));
+  $("#neste").innerHTML=!q&&lembr.length?bloco("Neste dia 🎀",lembr.map(item).join("")):"";
+  $("#neste-home").hidden=!lembr.length;
+  $("#neste-home").textContent="🎀 Você tem lembranças deste dia";
+  const achadas=q?todas.filter(x=>limpo(x.texto+" "+br(x.d)).includes(q)):todas;
+  // um bloco recolhível por mês; na busca, todos abertos
+  const meses={};
+  achadas.forEach(x=>(meses[x.d.slice(0,7)]??=[]).push(x));
+  let html=Object.entries(meses).map(([m,l],i)=>{
+    const nome=data(m+"-01").toLocaleDateString("pt-BR",{month:"long",year:"numeric"}),aberto=q||(mesAberto[m]??i===0);
+    return `<details class="card mes" data-mes="${esc(m)}"${aberto?" open":""}><summary><b>${esc(nome[0].toUpperCase()+nome.slice(1))}</b> <span class="soft">${l.length} ${l.length===1?"entrada":"entradas"}</span></summary>${l.map(item).join("")}</details>`}).join("");
+  if(q){
+    const ms=(S.memorias||[]).filter(m=>limpo(m.leg).includes(q));
+    if(ms.length)html+=bloco("Memórias (na galeria abaixo)",ms.map(m=>`<p class="soft">${esc(br(m.d))}: ${esc(m.leg)}</p>`).join(""));
+    const hs=Object.entries(S.humor||{}).filter(([,v])=>limpo(v.n||"").includes(q));
+    if(hs.length)html+=bloco("Observações do humor",hs.map(([k,v])=>`<p class="soft">${esc(br(k))}: ${esc(v.n)}</p>`).join(""));
+    const ts=(S.tarefas||[]).filter(t=>limpo(t.t).includes(q));
+    if(ts.length)html+=bloco("Tarefas",ts.map(t=>`<button class="ent" data-tarefas><span>${t.ok?"✓":"○"} ${esc(t.t)}</span></button>`).join(""));
+    if(limpo(S.info.notas||"").includes(q))html+=`<p class="soft">Também aparece nas Notas livres, logo abaixo.</p>`;
+  }
+  $("#historico").innerHTML=html||`<p class="soft">${q?"Nada encontrado nas entradas e tarefas.":"Sua primeira entrada vai aparecer aqui."}</p>`;
+}
+function abrirEntrada(x){editando=x;document.activeElement?.blur();render();$("#editor").scrollIntoView({block:"center"})}
+function nova(tipo){if(!pronto)return;abrirEntrada({id:id(),d:dia(),h:new Date().toTimeString().slice(0,5),tipo,texto:""});$("#ed-texto").focus()}
+$("#nova").onclick=()=>nova("diario");
+$("#nova-boa").onclick=()=>nova("boa");
+// Só entra no histórico depois que há texto; apagar tudo não exclui a entrada.
+$("#ed-texto").oninput=e=>{
+  if(!editando)return;
+  let x=S.entradas.find(v=>v.id===editando.id);
+  if(!x){if(!e.target.value.trim())return;x={...editando};S.entradas.push(x)}
+  x.texto=e.target.value;editando=x;salvar();renderDiario();
+};
+$("#ed-fechar").onclick=()=>{editando=null;render()};
+$("#ed-apagar").onclick=()=>{if(!confirm("Mover esta entrada para a lixeira?"))return;S.entradas=S.entradas.filter(v=>v.id!==editando.id);editando=null;feito()};
+$("#busca").oninput=()=>{limite=30;renderDiario()};
+document.querySelector('[data-tab="diario"]').addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.e){const x=S.entradas.find(v=>v.id===b.dataset.e);if(x)abrirEntrada(x)}
+  if("mais"in b.dataset){limite+=30;renderDiario()}
+  if("tarefas"in b.dataset){filtro="todas";render();go("progresso");$("#tarefas-list").scrollIntoView()}
+});
+$("#neste-home").onclick=()=>{$("#busca").value="";go("diario");renderDiario();$("#neste").scrollIntoView()};
+$("#exportar").onclick=()=>{
+  const txt=ordem().reverse().map(x=>`${br(x.d)} ${x.h} ${x.tipo==="boa"?"(coisinha boa)":""}\n${x.texto}`).join("\n\n---\n\n")+(Object.entries(S.humor||{}).filter(([,v])=>v.n).sort().map(([k,v])=>`\n\nHumor em ${br(k)}: ${v.n}`).join(""))+(S.info.notas?`\n\n=== Notas livres ===\n${S.info.notas}`:"");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"}));a.download=`meu-diario-${dia()}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+
+// Senha do diário: tranca a tela (os dados e o backup não são criptografados)
+let destrancado=false,saiu=0;
+const trancado=()=>!!S.trava&&!destrancado;
+async function resumo(senha,sal){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(sal+senha));return [...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,"0")).join("")}
+function renderTrava(){
+  const t=trancado();
+  $('[data-tab="diario"]').classList.toggle("trancado",t);
+  $("#trava").hidden=!t;$("#s-acoes").hidden=!S.trava;
+  $("#s-ok").textContent=S.trava?"Trocar senha":"Criar senha";
+}
+function trancar(){destrancado=false;editando=null;$("#busca").value="";$("#tv-senha").value="";$("#tv-msg").textContent="";$("#s-msg").textContent="";render()}
+$("#trava").onsubmit=async e=>{
+  e.preventDefault();if(!S.trava)return;
+  if(await resumo($("#tv-senha").value,S.trava.sal)===S.trava.h){destrancado=true;$("#tv-senha").value="";$("#tv-msg").textContent="";render()}
+  else{$("#tv-senha").value="";$("#tv-msg").textContent="Senha incorreta."+(S.trava.dica?" Dica: "+S.trava.dica:"")}
+};
+$("#fs").onsubmit=async e=>{
+  e.preventDefault();if(!pronto||trancado())return;
+  const n=$("#s-nova").value,msg=m=>$("#s-msg").textContent=m;
+  if(!/^\d{4,8}$/.test(n))return msg("Use de 4 a 8 números.");
+  if(n!==$("#s-rep").value)return msg("As duas senhas não são iguais.");
+  const sal=id();S.trava={sal,h:await resumo(n,sal),dica:$("#s-dica").value.trim()};
+  destrancado=true;e.target.reset();msg("Senha salva ♡");feito();
+};
+$("#s-trancar").onclick=trancar;
+$("#s-tirar").onclick=()=>{if(trancado()||!confirm("Remover a senha do diário?"))return;delete S.trava;$("#s-msg").textContent="Senha removida.";feito()};
+// volta a trancar se o app ficar mais de 1 minuto em segundo plano
+document.addEventListener("visibilitychange",()=>{if(document.hidden)saiu=Date.now();else if(destrancado&&Date.now()-saiu>60000)trancar()});
+
+// guarda quais meses a pessoa abriu ou fechou
+$("#historico").addEventListener("click",e=>{const r=e.target.closest("summary"),d=r?.parentElement;if(d?.dataset.mes&&!$("#busca").value.trim())mesAberto[d.dataset.mes]=!d.open});
+
+// Agenda
+const TIPOS={compromisso:"📌",consulta:"🩺",evento:"🎉"};
+let mesAg=dia().slice(0,7),diaAg=dia(),edAg="";
+const icone=x=>x.a==="estudo"?"📚":x.a==="trabalho"?"💼":"🌷";
+const data=k=>new Date(k+"T12:00:00");
+const chave=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const maisDias=(k,n)=>{const d=data(k);d.setDate(d.getDate()+n);return chave(d)};
+function ocorre(x,k){
+  if(!x.d||k<x.d)return false;
+  if(!x.r)return k===x.d;
+  if(x.r==="d")return true;
+  const a=data(x.d),b=data(k);
+  if(x.r==="s")return a.getDay()===b.getDay();
+  return b.getDate()===Math.min(a.getDate(),new Date(b.getFullYear(),b.getMonth()+1,0).getDate());
+}
+// ocorrência mais recente até hoje (ou a primeira, se ainda não começou)
+function atualDe(t){if(!t.r)return t.d;for(let k=dia(),i=0;i<32&&k>=t.d;i++,k=maisDias(k,-1))if(ocorre(t,k))return k;return t.d}
+function marcar(t,k){if(!t.r){t.ok=!t.ok;return}const f=t.feitas||[];t.feitas=f.includes(k)?f.filter(v=>v!==k):[...f,k];t.ok=t.feitas.includes(atualDe(t))}
+const tudo=()=>[...(S.eventos||[]),...(S.tarefas||[]).map(t=>({...t,tipo:"tarefa"}))];
+const doDia=k=>tudo().filter(x=>ocorre(x,k)).sort((a,b)=>(a.h||"99").localeCompare(b.h||"99"));
+function renderAgenda(){
+  const ini=data(mesAg+"-01"),n=new Date(ini.getFullYear(),ini.getMonth()+1,0).getDate();
+  $("#ag-mes").textContent=ini.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+  let h=[..."DSTQQSS"].map(l=>`<b>${l}</b>`).join("")+'<span></span>'.repeat(ini.getDay());
+  for(let i=1;i<=n;i++){const k=mesAg+"-"+String(i).padStart(2,"0");h+=`<button class="mood-day${k===dia()?" hj":""}${k===diaAg?" sel":""}" data-k="${k}" aria-label="Dia ${i}">${i}${doDia(k).length?"<i></i>":""}</button>`}
+  $("#ag-grade").innerHTML=h;
+  $("#ag-dia").textContent=data(diaAg).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+  $("#ag-lista").innerHTML=doDia(diaAg).map(x=>{
+    const t=x.tipo==="tarefa",ok=t&&(x.r?(x.feitas||[]).includes(diaAg):x.ok);
+    return `<div class="step-item" data-id="${esc(x.id)}">${t?`<button class="chk-btn${ok?" on":""}" data-a="ok" aria-label="Concluir">${ok?"✓":""}</button>`:`<span>${TIPOS[x.tipo]||"📌"}</span>`}<div class="step-txt${ok?" done":""}"><b>${esc(x.t)}</b><span>${esc(x.h||"Sem horário")}${x.r?" · repete":""}</span></div><button class="icon-x" data-a="ed" aria-label="Editar">✎</button><button class="icon-x" data-a="del" aria-label="Excluir">✕</button></div>`}).join("")||'<p class="soft">Nada marcado neste dia.</p>';
+  if(!$("#ad").value)$("#ad").value=diaAg;
+  $("#l-rem").checked=!!S.info.lembrarRem;
+}
+function limpaAg(){edAg="";$("#fa").reset();$("#ad").value=diaAg;$("#a-ok").textContent="+ Adicionar";$("#at").disabled=false}
+$("#ag-grade").onclick=e=>{const b=e.target.closest("[data-k]");if(b){diaAg=b.dataset.k;limpaAg();render()}};
+for(const [i,p] of [["#ag-ant",-1],["#ag-prox",1]])$(i).onclick=()=>{const d=data(mesAg+"-01");d.setMonth(d.getMonth()+p);mesAg=chave(d).slice(0,7);diaAg=mesAg+"-01";limpaAg();render()};
+$("#ag-lista").onclick=e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const i=b.closest("[data-id]").dataset.id,t=S.tarefas.find(v=>v.id===i),x=t||S.eventos.find(v=>v.id===i);
+  if(b.dataset.a==="ok"){marcar(t,diaAg);return feito()}
+  if(b.dataset.a==="del"){if(!confirm(x.r?"Mover todas as repetições para a lixeira?":"Mover este item para a lixeira?"))return;if(t)S.tarefas=S.tarefas.filter(v=>v.id!==i);else S.eventos=S.eventos.filter(v=>v.id!==i);limpaAg();return feito()}
+  edAg=i;$("#at").value=t?"tarefa":x.tipo;$("#at").disabled=!!t;
+  for(const [c,v] of [["#an",x.t],["#ad",x.d],["#ah",x.h],["#ar",x.r],["#al",x.lembrar]])$(c).value=v||"";
+  $("#a-ok").textContent="Salvar alteração";$("#an").focus();
+};
+$("#fa").onsubmit=e=>{
+  e.preventDefault();
+  const tipo=$("#at").value,v={t:$("#an").value.trim(),d:$("#ad").value,h:$("#ah").value,r:$("#ar").value,lembrar:$("#al").value};
+  if(!v.t)return;
+  const x=edAg&&[...S.tarefas,...(S.eventos||[])].find(a=>a.id===edAg);
+  if(x){Object.assign(x,v);if("a"in x===false)x.tipo=tipo}
+  else if(tipo==="tarefa")S.tarefas.push({id:id(),a:"pessoal",ok:false,feitas:[],...v});
+  else(S.eventos??=[]).push({id:id(),tipo,...v});
+  diaAg=v.d;mesAg=v.d.slice(0,7);limpaAg();feito();
+};
+
+// Lembretes
+async function notificar(txt){
+  $("#aviso-txt").textContent=[$("#aviso").hidden?"":$("#aviso-txt").textContent,"🔔 "+txt].filter(Boolean).join("\n");$("#aviso").hidden=false;
+  if(window.Notification?.permission==="granted")(await navigator.serviceWorker?.getRegistration())?.showNotification("Meu cantinho",{body:txt,icon:"icon-192.png"});
+}
+function verificar(){
+  if(!pronto)return;
+  const agora=Date.now(),hoje=dia(),vistos=S.avisados||[],novos=[];
+  const ver=(c,ini,fim,txt)=>{if(agora>=ini&&agora<=fim&&!vistos.includes(c)){novos.push(c);notificar(txt)}};
+  for(const k of [hoje,maisDias(hoje,1)])for(const x of doDia(k)){
+    if(!x.lembrar&&x.lembrar!=="0")continue;
+    if(x.tipo==="tarefa"&&S.dificil===hoje)continue;
+    if(x.tipo==="tarefa"&&(x.r?(x.feitas||[]).includes(k):x.ok))continue;
+    const q=new Date(`${k}T${x.h||"09:00"}`).getTime();
+    ver(`${x.id}|${k}|${x.h}|${x.lembrar}`,q-x.lembrar*6e4,q+36e5,`${x.t} · ${k===hoje?"hoje":"amanhã"} ${x.h||""}`);
+  }
+  if(S.info.lembrarRem)for(const m of S.rem||[]){const q=new Date(`${hoje}T${m.h}`).getTime();if(m.ok!==hoje)ver(`${m.id}|${hoje}`,q,q+72e5,`Remédio: ${m.t} (${m.h})`)}
+  if(novos.length){S.avisados=[...vistos,...novos].slice(-200);salvar()}
+}
+setInterval(verificar,30000);
+$("#aviso-ok").onclick=()=>$("#aviso").hidden=true;
+$("#l-rem").onchange=e=>{S.info.lembrarRem=e.target.checked;salvar();verificar()};
+$("#l-ativar").onclick=async()=>{const p=window.Notification?await Notification.requestPermission():"";$("#l-msg").textContent=p==="granted"?"Notificações ativadas ♡":"Este navegador não liberou notificações. Os avisos continuam dentro do app."};
+$("#l-ics").onclick=()=>{
+  const t=v=>String(v).replace(/[\\;,]/g,"\\$&").replace(/\n/g,"\\n"),carimbo=new Date().toISOString().replace(/[-:]|\.\d+/g,"");
+  const linhas=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Meu Cantinho//PT"];
+  for(const x of tudo().filter(x=>x.d&&(x.r||x.d>=dia()&&!x.ok))){
+    const n=+x.d.slice(8),h=(x.h||"09:00").replace(":","");
+    linhas.push("BEGIN:VEVENT",`UID:${x.id}@meu-cantinho`,`DTSTAMP:${carimbo}`,`DTSTART:${x.d.replaceAll("-","")}T${h}00`,"DURATION:PT30M",`SUMMARY:${t(x.t)}`);
+    if(x.r)linhas.push("RRULE:FREQ="+{d:"DAILY",s:"WEEKLY",m:"MONTHLY"}[x.r]+(x.r==="m"&&n>28?`;BYMONTHDAY=${[28,29,30,31].filter(v=>v<=n)};BYSETPOS=-1`:""));
+    if(x.lembrar||x.lembrar==="0")linhas.push("BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${t(x.t)}`,`TRIGGER:-PT${+x.lembrar}M`,"END:VALARM");
+    linhas.push("END:VEVENT");
+  }
+  linhas.push("END:VCALENDAR");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([linhas.join("\r\n")],{type:"text/calendar"}));a.download="meu-cantinho.ics";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+
+// Bem-estar
+let diaH="";
+const ESSENCIAIS="Beber um pouco de água\nComer algo simples\nHigiene possível\nDescansar";
+function renderBemEstar(){
+  const hoje=dia(),dif=S.dificil===hoje,casa=$('[data-tab="hoje"]');
+  [...casa.children].forEach(e=>{if(!e.matches(".greet,#dif-btn,#dif,[data-bloco=humor]"))e.style.display=dif?"none":""});
+  $(".week-prog-card").style.display=dif?"none":"";
+  $("#dif").hidden=!dif;
+  $("#dif-btn").textContent=dif?"Voltar à rotina normal":"🌙 Hoje está difícil";
+  const marc=S.difFeito?.d===hoje?S.difFeito.i:[];
+  const itens=[...(S.info.essenciais||ESSENCIAIS).split("\n").filter(t=>t.trim()).map(t=>[t,marc.includes(t),""]),...(S.rem||[]).map(m=>["💊 "+m.t+" ("+m.h+")",m.ok===hoje,m.id])];
+  $("#dif-lista").innerHTML=itens.map(([t,ok,m])=>`<div class="step-item"><div class="step-txt"><b>${esc(t)}</b></div><button class="chk-btn${ok?" on":""}" data-t="${esc(t)}" data-m="${esc(m)}" aria-label="Marcar">${ok?"✓":""}</button></div>`).join("");
+
+  const dom=maisDias(hoje,-data(hoje).getDay()),dias=Array.from({length:28},(_,i)=>maisDias(dom,i-21));
+  $("#hab-lista").innerHTML=(S.habitos||[]).map(h=>{
+    const sem=dias.slice(21),n=sem.filter(k=>h.feitos.includes(k)).length,meta=h.meta==7?7-sem.filter(k=>h.descanso.includes(k)).length:+h.meta;
+    return `<div data-id="${esc(h.id)}" style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;align-items:center"><b>${esc(h.t)}</b><button class="icon-x" data-del aria-label="Excluir">✕</button></div>
+    <span class="soft">${meta?`${n} de ${meta} nesta semana`:"Semana de descanso"}</span><div class="barra" style="height:8px"><i style="width:${meta?Math.min(100,n/meta*100):0}%"></i></div>
+    <div class="mood-grid">${dias.map(k=>{const f=h.feitos.includes(k),d=h.descanso.includes(k);return `<button class="mood-day${f?" m-bem":d?" m-ok":""}${k===hoje?" hj":""}" data-k="${k}" ${k>hoje?"disabled style=\"opacity:.35\"":""} aria-label="${br(k)}${f?": feito":d?": descanso":""}">${f?"✓":d?"☾":+k.slice(8)}</button>`}).join("")}</div></div>`}).join("");
+
+  const mes=chave(mesMood).slice(0,7);
+  if(diaH.slice(0,7)!==mes)diaH="";
+  $("#hum-ed").hidden=!diaH;
+  if(diaH){
+    const v=(S.humor||{})[diaH]||{};
+    $("#hum-dia").textContent=br(diaH);
+    botoes("#hum-op",moods.map(m=>[m[0],m[2]+" "+m[1]]),v.h,k=>{S.humor[diaH]={...S.humor[diaH],h:k};feito()});
+    if(document.activeElement!==$("#hum-obs")||$("#hum-obs").dataset.d!==diaH){$("#hum-obs").value=v.n||"";$("#hum-obs").dataset.d=diaH}
+  }
+  const nivel={bem:0,ok:1,cansado:2,cheio:3};
+  const pts=Object.entries(S.humor||{}).filter(([k,v])=>k.startsWith(mes)&&v.h in nivel).sort().map(([k,v])=>[60+(+k.slice(8)-1)*7.6,14+nivel[v.h]*24,v.h]);
+  $("#hum-graf").innerHTML=pts.length?`<svg viewBox="0 0 300 100" style="width:100%" role="img" aria-label="Humor ao longo do mês">${moods.map((m,i)=>`<text x="0" y="${18+i*24}" font-size="9" fill="currentColor">${m[1]}</text>`).join("")}<polyline fill="none" stroke="var(--pink)" stroke-width="1.5" points="${pts.map(p=>p[0]+","+p[1]).join(" ")}"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--pink-dark)"/>`).join("")}</svg><p class="soft">${moods.map(m=>[m[1],pts.filter(p=>p[2]===m[0]).length]).filter(c=>c[1]).map(c=>c.join(": ")).join(" · ")}</p>`:'<p class="soft">Sem registros neste mês.</p>';
+}
+$("#dif-btn").onclick=()=>{S.dificil=S.dificil===dia()?"":dia();feito()};
+$("#dif-lista").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const {t,m}=b.dataset;
+  if(m){const x=S.rem.find(v=>v.id===m);x.ok=x.ok===dia()?"":dia()}
+  else{const i=S.difFeito?.d===dia()?S.difFeito.i:[];S.difFeito={d:dia(),i:i.includes(t)?i.filter(v=>v!==t):[...i,t]}}
+  feito();
+};
+$("#fh").onsubmit=e=>{e.preventDefault();const t=$("#ht").value.trim();if(!t)return;(S.habitos??=[]).push({id:id(),t,meta:+$("#hm").value,feitos:[],descanso:[]});e.target.reset();feito()};
+$("#hab-lista").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const i=b.closest("[data-id]").dataset.id,h=S.habitos.find(v=>v.id===i);
+  if("del"in b.dataset){if(!confirm("Mover o hábito e o histórico para a lixeira?"))return;S.habitos=S.habitos.filter(v=>v.id!==i)}
+  else{const k=b.dataset.k;if(h.feitos.includes(k)){h.feitos=h.feitos.filter(v=>v!==k);h.descanso.push(k)}else if(h.descanso.includes(k))h.descanso=h.descanso.filter(v=>v!==k);else h.feitos.push(k)}
+  feito();
+};
+$("#mood-cal").onclick=e=>{const b=e.target.closest("[data-h]");if(b&&b.dataset.h<=dia()){document.activeElement?.blur();diaH=b.dataset.h;render()}};
+$("#hum-obs").oninput=e=>{const k=e.target.dataset.d;(S.humor??={})[k]={...S.humor[k],n:e.target.value};salvar()};
+
+// Memórias e recompensas
+const imagemOk=u=>/^data:image\/[\w+.-]+;base64,[A-Za-z0-9+\/=]+$/.test(u);
+const cache=new Map();
+let meFiltro="todas",meEd="";
+const PREMIOS=[["🎀","Seu primeiro laço",()=>true],["🌸","1ª entrada no diário",()=>(S.entradas||[]).length>0],["📚","7 entradas no diário",()=>(S.entradas||[]).length>=7],["⭐","1 tarefa concluída",()=>(S.tarefas||[]).some(t=>t.ok||t.feitas?.length)],["🪷","1 passo da rotina",()=>S.feito.ids?.length>0],["🍓","1 hábito marcado",()=>(S.habitos||[]).some(h=>h.feitos.length)],["🌷","7 marcas de hábitos",()=>(S.habitos||[]).reduce((a,h)=>a+h.feitos.length,0)>=7],["🦋","3 dias de humor",()=>Object.keys(S.humor||{}).length>=3],["☁️","Um dia de descanso",()=>!!S.dificil||(S.habitos||[]).some(h=>h.descanso.length)],["🧁","1ª memória guardada",()=>(S.memorias||[]).length>0]];
+const CENARIOS=[["","Sem cenário",null,""],["ceu","Céu rosa",0,"linear-gradient(#ffd6e4,#fff)"],["jardim","Jardim lilás",3,"linear-gradient(#e9e1ff,#fff0f5)"],["noite","Noite calma",8,"linear-gradient(135deg,#cdbdf5,#ffd6e4)"]];
+async function foto(i){if(!cache.has(i))cache.set(i,await ler("foto:"+i));return cache.get(i)}
+function preencher(raiz){raiz.querySelectorAll("img[data-f]").forEach(async im=>{const u=await foto(im.dataset.f);if(u&&imagemOk(u))im.src=u})}
+function renderCarinho(){
+  if(!pronto)return;
+  const tem=S.premios||[],novos=PREMIOS.filter(p=>!tem.includes(p[0])&&p[2]()).map(p=>p[0]);
+  if(novos.length){S.premios=[...tem,...novos];salvar();$("#aviso-txt").textContent="Novo na sua coleção: "+novos.join(" ");$("#aviso").hidden=false}
+  const meus=S.meus||[],usados=S.adesivos||[],desenho=i=>meus.includes(i)?`<img data-f="${esc(i)}" alt="Meu adesivo" style="width:42px;height:42px;object-fit:cover;border-radius:12px;display:block">`:esc(i);
+  $("#col-ad").innerHTML=[...PREMIOS.map(p=>(S.premios||[]).includes(p[0])?`<button data-ad="${p[0]}" aria-pressed="${usados.includes(p[0])}" title="${p[1]}">${p[0]}</button>`:`<button disabled style="opacity:.55">🔒 ${p[1]}</button>`),...meus.map(i=>`<button data-ad="${esc(i)}" aria-pressed="${usados.includes(i)}">${desenho(i)}</button>`)].join("");
+  $("#col-cen").innerHTML=CENARIOS.map(([k,n,p])=>{const ok=p===null||(S.premios||[]).includes(PREMIOS[p][0]);return `<button data-cen="${k}" ${ok?"":"disabled style=\"opacity:.55\""} aria-pressed="${(S.cenario||"")===k}">${ok?"":"🔒 "}${n}${ok?"":": "+PREMIOS[p][1]}</button>`}).join("");
+  const enf=$("#enfeites"),cen=CENARIOS.find(c=>c[0]===S.cenario)?.[3]||"";
+  enf.hidden=!(usados.length||cen)||S.dificil===dia();
+  enf.style.background=cen;enf.style.minHeight="56px";
+  enf.innerHTML=usados.map(i=>`<span style="font-size:2rem">${desenho(i)}</span>`).join("");
+  preencher(enf);preencher($("#col-ad"));
+  botoes("#me-filtro",[["todas","Todas"],["momento","Momentos"],["conquista","Conquistas"]],meFiltro,v=>{meFiltro=v;renderCarinho()});
+  if(!$("#me-data").value)$("#me-data").value=dia();
+  const mems=[...(S.memorias||[])].filter(m=>meFiltro==="todas"||m.tipo===meFiltro).sort((a,b)=>b.d.localeCompare(a.d));
+  const ver=mems.find(m=>m.id===memVer),visiveis=memTodas?mems:mems.slice(0,9);
+  $("#galeria").innerHTML=(ver?`<figure data-id="${esc(ver.id)}" style="margin:12px 0 0"><img data-f="${esc(ver.id)}" alt="${esc(ver.leg||"Memória")}" style="width:100%;border-radius:18px;display:block"><figcaption style="display:flex;gap:6px;align-items:center"><span style="flex:1;overflow-wrap:anywhere">${ver.tipo==="conquista"?"🏆":"💗"} ${esc(ver.leg)} <span class="soft">${esc(br(ver.d))}</span></span><button class="icon-x" data-a="ed" aria-label="Editar">✎</button><button class="icon-x" data-a="del" aria-label="Excluir">✕</button></figcaption><button class="sec-link" data-fechar>Fechar foto</button></figure>`:"")
+    +(mems.length?`<div class="minis">${visiveis.map(m=>`<button data-ver="${esc(m.id)}" aria-pressed="${m.id===memVer}" aria-label="Abrir ${esc(m.leg||"memória")} de ${esc(br(m.d))}"><img data-f="${esc(m.id)}" alt=""></button>`).join("")}</div>`:'<p class="soft">Nenhuma memória aqui ainda.</p>')
+    +(mems.length>9?`<button class="btn btn-soft" data-todas style="margin-top:8px">${memTodas?"Mostrar menos":`Ver todas (${mems.length})`}</button>`:"");
+  preencher($("#galeria"));
+}
+async function reduzir(file,max){
+  const bmp=await createImageBitmap(file),e=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");
+  c.width=Math.round(bmp.width*e);c.height=Math.round(bmp.height*e);
+  const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg",.82);
+}
+function limpaMe(){meEd="";$("#fme").reset();$("#me-data").value=dia();$("#me-ok").textContent="Guardar memória"}
+$("#fme").onsubmit=async e=>{
+  e.preventDefault();if(!pronto)return;
+  const f=$("#me-foto").files[0],v={leg:$("#me-leg").value.trim(),d:$("#me-data").value||dia(),tipo:$("#me-tipo").value};
+  if(!f&&!meEd){$("#me-msg").textContent="Escolha uma foto.";return}
+  try{
+    const i=meEd||id();
+    if(f){const u=await reduzir(f,1200);await gravar("foto:"+i,u);cache.set(i,u)}
+    const m=(S.memorias??=[]).find(x=>x.id===i);
+    if(m)Object.assign(m,v);else S.memorias.push({id:i,...v});
+    limpaMe();$("#me-msg").textContent="Memória guardada ♡";feito();
+  }catch(x){$("#me-msg").textContent="Não consegui guardar essa foto. Tente outra imagem."}
+};
+$("#galeria").onclick=async e=>{
+  const mini=e.target.closest("[data-ver]");
+  if(mini){memVer=memVer===mini.dataset.ver?"":mini.dataset.ver;renderCarinho();if(memVer)$("#galeria").scrollIntoView({block:"nearest"});return}
+  if(e.target.closest("[data-fechar]")){memVer="";renderCarinho();return}
+  if(e.target.closest("[data-todas]")){memTodas=!memTodas;renderCarinho();return}
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const i=b.closest("[data-id]").dataset.id,m=S.memorias.find(x=>x.id===i);
+  if(b.dataset.a==="ed"){meEd=i;$("#me-leg").value=m.leg;$("#me-data").value=m.d;$("#me-tipo").value=m.tipo;$("#me-ok").textContent="Salvar alteração";$("#fme").scrollIntoView();return}
+  if(!confirm("Mover esta memória para a lixeira?"))return;
+  S.memorias=S.memorias.filter(x=>x.id!==i);limpaMe();feito();
+};
+$("#col-ad").onclick=e=>{const b=e.target.closest("[data-ad]");if(!b)return;const i=b.dataset.ad,u=S.adesivos||[];S.adesivos=u.includes(i)?u.filter(x=>x!==i):[...u,i].slice(-4);feito()};
+$("#col-cen").onclick=e=>{const b=e.target.closest("[data-cen]");if(b){S.cenario=b.dataset.cen;feito()}};
+$("#ad-novo").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||!pronto)return;try{const i="ad"+id(),u=await reduzir(f,300);await gravar("foto:"+i,u);cache.set(i,u);(S.meus??=[]).push(i);feito()}catch(x){erro("Não consegui guardar essa imagem.")}};
+
+// Lixeira
+const nomeDe=x=>String(x.t||x.leg||x.texto||"Sem título").slice(0,80);
+function renderLixo(){
+  const l=S.lixo||[];
+  $("#lixo-esvaziar").hidden=!l.length;
+  $("#lixo-lista").innerHTML=[...l].reverse().map(e=>`<div class="step-item" data-l="${esc(e.lid)}" style="flex-wrap:wrap"><div class="step-txt" style="flex:1 1 100%"><b>${esc(trancado()&&["entradas","memorias"].includes(e.lista)?"Item do diário 🔒":nomeDe(e.item))}</b><span>${LISTAS[e.lista]} · apagado em ${esc(br(e.em||dia()))}</span></div><button class="sec-link" data-a="volta">Restaurar</button><button class="sec-link" data-a="fim">Apagar de vez</button></div>`).join("")||'<p class="soft">A lixeira está vazia.</p>';
+}
+// apaga de vez: também remove fotos, textos antigos do diário e a cópia usada para desfazer restauração
+async function destruir(lista){
+  S.lixo=S.lixo.filter(e=>!lista.includes(e));
+  feito();
+  const t=db.transaction("kv","readwrite").objectStore("kv");
+  for(const e of lista){
+    if(e.lista==="memorias"){t.delete("foto:"+e.item.id);cache.delete(e.item.id)}
+    const m=String(e.item.id).match(/^m-(diario|boas)-(.+)$/);if(m)delete S[m[1]]?.[m[2]];
+  }
+  t.delete("antes_restaurar");$("#bk-desfazer").hidden=true;
+  if(lista.some(e=>/^m-(diario|boas)-/.test(e.item.id)))salvar();
+}
+$("#lixo-lista").onclick=e=>{
+  const b=e.target.closest("[data-a]");if(!b||!pronto)return;
+  const x=S.lixo.find(v=>v.lid===b.closest("[data-l]").dataset.l);
+  if(b.dataset.a==="fim"){if(confirm("Apagar de vez? Não dá para desfazer."))destruir([x]);return}
+  if(!(S[x.lista]??=[]).some(v=>v.id===x.item.id))S[x.lista].push(x.item);
+  S.lixo=S.lixo.filter(v=>v!==x);feito();
+};
+$("#lixo-esvaziar").onclick=()=>{if(pronto&&confirm("Apagar de vez tudo o que está na lixeira?"))destruir([...S.lixo])};
+const rede=()=>$("#rede").hidden=navigator.onLine;
+addEventListener("online",rede);addEventListener("offline",rede);rede();
+
+// Relaxamento: gravações em loop (arquivos .mp3 ao lado do index.html), misturadas em camadas
+let ac=null,master,vol,fimT=0,ritmo="calma";
+const camadas=new Map();
+// chave: [nome, segundos do loop, volume inicial]
+const SONS={chuva:["🌧️ Chuva",40,70],mar:["🌊 Mar",60,70],floresta:["🌲 Floresta",40,70],vento:["🍃 Vento",11.4,50],trovoes:["⚡ Trovões",66,40],telhado:["☔ Chuva no telhado",8.4,60],janela:["🪟 Chuva na janela",30,60],passaros:["🐦 Pássaros",45,60],lareira:["🔥 Lareira",23.3,70],cafeteria:["☕ Cafeteria",60,60],ventilador:["🌀 Ventilador",13.4,60],branco:["🤍 Ruído branco",15,35]};
+// nome, mistura, minutos (0 = sem temporizador), enfeite, cor de fundo
+const AMBIENTES={
+  quarto:["Quarto rosa",{janela:65,lareira:30},0,"🎀","linear-gradient(#ffd6e4,#fff5f8)"],
+  confeitaria:["Cafézinho doce",{cafeteria:55,janela:35},0,"🧁","linear-gradient(#ffe3d6,#fff0f5)"],
+  pelucia:["Lareira e pelúcia",{lareira:70,vento:20},0,"🧸","linear-gradient(#ffdccf,#fff0f5)"],
+  jardim:["Jardim de flores",{passaros:55,floresta:30},0,"🌷","linear-gradient(#fbdcef,#f1ffef)"],
+  nuvem:["Nuvem de algodão",{branco:20,ventilador:40},0,"☁️","linear-gradient(#e9e1ff,#fff0f5)"],
+  telhadinho:["Telhadinho",{telhado:60,trovoes:25},0,"🏡","linear-gradient(#e2d9ff,#ffe8f0)"],
+  chuvoso:["Dia chuvoso",{chuva:70,trovoes:35},0,"☔","linear-gradient(#dfe6ff,#ffe8f0)"],
+  praia:["Praia tranquila",{mar:75,vento:35},0,"🐚","linear-gradient(#ffd9e2,#fff6e6)"],
+  bosque:["Floresta",{passaros:60,vento:35},0,"🍓","linear-gradient(#ffd6e4,#eaf8ee)"],
+  dormir:["Hora de dormir",{branco:35},30,"🌙","linear-gradient(#d9ccff,#ffe3ee)"]
+};
+const RITMOS={calma:["Calma 4–6",[["Puxe o ar…",4,1.25],["Solte devagar…",6,.7]]],quadrada:["Quadrada 4",[["Puxe o ar…",4,1.25],["Segure…",4,1.25],["Solte…",4,.7],["Espere…",4,.7]]],dormir:["4-7-8",[["Puxe o ar…",4,1.25],["Segure…",7,1.25],["Solte devagar…",8,.7]]]};
+const mistura=()=>S.relax?.mix||{};
+const guardar=v=>{S.relax={...S.relax,...v};salvar()};
+function audio(){
+  if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();vol=ac.createGain();vol.connect(master).connect(ac.destination)}
+  if(navigator.audioSession)navigator.audioSession.type="playback";
+  ac.resume();vol.gain.value=(S.relax?.vol??60)/100;agendarFim();
+}
+async function iniciarCamada(k){
+  if(camadas.has(k))return;
+  const c={};camadas.set(k,c);
+  try{
+    const r=await fetch(`${k}.mp3`);if(!r.ok)throw 0;
+    const buf=await ac.decodeAudioData(await r.arrayBuffer());
+    if(camadas.get(k)!==c)return; // desligado enquanto carregava
+    const src=ac.createBufferSource(),g=ac.createGain();
+    // o arquivo tem 1 s repetido em cada ponta, então este trecho emenda sem pausa
+    src.buffer=buf;src.loop=true;src.loopStart=.5;src.loopEnd=.5+SONS[k][1];
+    g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime((mistura()[k]??SONS[k][2])/100,ac.currentTime+.8);
+    src.connect(g).connect(vol);src.start(0,.5);c.src=src;c.g=g;
+  }catch(e){
+    if(camadas.get(k)===c)camadas.delete(k);
+    $("#rx-msg").textContent=`Não consegui carregar ${SONS[k][0]}. Confira a internet e tente de novo.`;desenharRx();
+  }
+}
+function pararCamada(k){
+  const c=camadas.get(k);if(!c)return;camadas.delete(k);
+  if(!c.src)return;
+  const t=ac.currentTime;c.g.gain.cancelScheduledValues(t);c.g.gain.setValueAtTime(c.g.gain.value,t);c.g.gain.linearRampToValueAtTime(0,t+.25);
+  c.src.onended=()=>{c.src.disconnect();c.g.disconnect()};c.src.stop(t+.3);
+}
+function parar(){[...camadas.keys()].forEach(pararCamada);desenharRx()}
+function tocarMistura(m){
+  audio();$("#rx-msg").textContent="";
+  [...camadas.keys()].forEach(k=>{if(!(k in m))pararCamada(k)});
+  for(const k in m)if(k in SONS){const c=camadas.get(k);if(c?.g){c.g.gain.cancelScheduledValues(ac.currentTime);c.g.gain.value=m[k]/100}else iniciarCamada(k)}
+  desenharRx();
+}
+function alternar(k){
+  // se está tudo parado, a escolha anterior volta junto só pelo botão "Tocar"
+  const m=camadas.size?{...mistura()}:{},ligar=!camadas.has(k),trovao=S.relax?.trovao!==false;
+  if(ligar){m[k]=mistura()[k]??SONS[k][2];if(k==="chuva"&&trovao)m.trovoes??=mistura().trovoes??SONS.trovoes[2]}
+  else{delete m[k];if(k==="chuva"&&trovao)delete m.trovoes}
+  guardar({mix:m,sel:camadas.size?S.relax?.sel:""});tocarMistura(m);
+}
+function usar(mix,sel,min){
+  guardar({mix:{...mix},sel});tocarMistura(mix);
+  if(min){$("#rx-min").value=min;iniciarTimer(min)}
+}
+const ambiente=k=>({mix:AMBIENTES[k][1],min:AMBIENTES[k][2],...S.relax?.amb?.[k]});
+function iniciarTimer(min){
+  const m=Math.min(480,Math.max(1,Math.round(+min)||15));$("#rx-min").value=m;guardar({min:m});
+  fimT=Date.now()+m*60000;contar();agendarFim();desenharRx();
+}
+// o esmaecimento usa o relógio do áudio, para funcionar com a tela em segundo plano
+function agendarFim(){if(!ac)return;const t=ac.currentTime,g=master.gain;g.cancelScheduledValues(t);g.setValueAtTime(1,t);if(fimT){const s=Math.max(0,(fimT-Date.now())/1000);g.setValueAtTime(1,t+Math.max(0,s-8));g.linearRampToValueAtTime(0,t+s+.01)}}
+function botao(txt,fn,cls){const b=document.createElement("button");b.textContent=txt;if(cls)b.className=cls;b.onclick=fn;return b}
+$("#rx-sons").replaceChildren(...Object.entries(SONS).map(([k,[nome]])=>{
+  const row=document.createElement("div");row.className="rx-som off";row.dataset.k=k;
+  const r=document.createElement("input");r.type="range";r.min=0;r.max=100;r.setAttribute("aria-label","Volume: "+nome.replace(/^\S+ /,""));
+  r.oninput=()=>{const c=camadas.get(k);if(c?.g){c.g.gain.cancelScheduledValues(ac.currentTime);c.g.gain.value=r.value/100}guardar({mix:{...mistura(),[k]:+r.value}});desenharAjuste()};
+  row.append(botao(nome,()=>alternar(k)),r);return row;
+}));
+function desenharAjuste(){
+  const sel=S.relax?.sel,a=$("#rx-ajuste");a.replaceChildren();
+  if(!AMBIENTES[sel])return;
+  const atual=JSON.stringify(mistura()),mudou=atual!==JSON.stringify(ambiente(sel).mix)||AMBIENTES[sel][2]&&+$("#rx-min").value!==ambiente(sel).min;
+  if(mudou)a.append(botao(`Salvar ajustes em “${AMBIENTES[sel][0]}”`,()=>{guardar({amb:{...S.relax?.amb,[sel]:{mix:{...mistura()},...(AMBIENTES[sel][2]&&{min:+$("#rx-min").value||30})}}});desenharRx()}));
+  if(S.relax?.amb?.[sel])a.append(botao("Voltar ao original",()=>{const amb={...S.relax.amb};delete amb[sel];guardar({amb});usar(ambiente(sel).mix,sel);desenharRx()}));
+}
+function desenharRx(){
+  const m=mistura(),tocando=camadas.size>0,sel=S.relax?.sel;
+  for(const row of $("#rx-sons").children){
+    const k=row.dataset.k,on=camadas.has(k),r=row.lastElementChild;
+    row.classList.toggle("off",!on);row.firstElementChild.setAttribute("aria-pressed",on);
+    r.style.visibility=on?"":"hidden";r.value=m[k]??SONS[k][2];
+  }
+  $("#rx-vazio").hidden=tocando;
+  $("#rx-amb").replaceChildren(...Object.entries(AMBIENTES).map(([k,v])=>{
+    const b=botao("",()=>usar(ambiente(k).mix,k,ambiente(k).min));b.setAttribute("aria-pressed",tocando&&sel===k);b.style.background=v[4];
+    b.innerHTML=`<span>${v[3]}</span><b>${v[0]}</b><small>${Object.keys(ambiente(k).mix).map(n=>SONS[n][0].replace(/^\S+ /,"")).join(" + ")}</small>`;return b}));
+  // o painel ganha a cor do ambiente que está tocando
+  $(".rx-painel").style.background=tocando&&AMBIENTES[sel]?AMBIENTES[sel][4]:"";
+  desenharAjuste();
+  const favs=S.favsom||[];
+  $("#rx-favs").replaceChildren(...favs.map(f=>{
+    const row=document.createElement("div");row.className="step-item";
+    const ouvir=botao("▶ "+f.t,()=>usar(f.mix,f.id),"ent step-txt");ouvir.style.marginTop="0";ouvir.setAttribute("aria-pressed",tocando&&sel===f.id);
+    const ed=botao("✎",()=>{const t=prompt("Novo nome:",f.t)?.trim();if(t){f.t=t.slice(0,60);salvar();desenharRx()}},"icon-x");ed.setAttribute("aria-label","Renomear "+f.t);
+    const del=botao("✕",()=>{if(!confirm(`Mover “${f.t}” para a lixeira?`))return;S.favsom=S.favsom.filter(x=>x.id!==f.id);feito();desenharRx()},"icon-x");del.setAttribute("aria-label","Excluir "+f.t);
+    row.append(ouvir,ed,del);return row;
+  }));
+  if(!favs.length)$("#rx-favs").innerHTML='<p class="soft" style="margin:0">Ligue os sons que gosta e salve aqui.</p>';
+  botoes("#rx-ritmos",Object.entries(RITMOS).map(([k,v])=>[k,v[0]]),ritmo,k=>{ritmo=k;guardar({ritmo:k});if(resp)respirar();desenharRx()});
+  $("#rx-abrir").classList.toggle("tocando",tocando);$("#rx-abrir").textContent=tocando?"🎵":"☁️";
+  const p=$("#rx-parar");p.textContent=tocando?"Parar o som":"▶ Tocar a última escolha";p.hidden=!tocando&&!Object.keys(m).length;
+  $("#rx-timer").textContent=fimT?"Cancelar":"Iniciar";
+}
+$("#rx-salvar").onclick=()=>{
+  if(!pronto)return;
+  if(!Object.keys(mistura()).length){$("#rx-msg").textContent="Ligue pelo menos um som antes de salvar.";return}
+  const t=prompt("Nome da combinação:","Meu momento")?.trim();if(!t)return;
+  const f={id:id(),t:t.slice(0,60),mix:{...mistura()}};(S.favsom??=[]).push(f);guardar({sel:f.id});desenharRx();
+};
+function contar(){
+  if(!fimT)return;const s=Math.ceil((fimT-Date.now())/1000);
+  if(s<=0){fimT=0;parar();pararResp2();$("#rx-resta").textContent="Descanso terminado ♡";return}
+  $("#rx-resta").textContent=`Faltam ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+}
+setInterval(contar,500);
+
+// Respiração: resp guarda a etapa e quanto falta, para pausar e continuar
+let resp=null,respT=null;
+function etapa(){
+  const [txt,seg]=RITMOS[ritmo][1][resp.i%RITMOS[ritmo][1].length];
+  resp.resta=seg*1000;$("#rx-fase").textContent=txt;andar();
+}
+function andar(){
+  clearInterval(respT);const [,,escala]=RITMOS[ritmo][1][resp.i%RITMOS[ritmo][1].length],c=$("#rx-flor");
+  c.style.transitionDuration=resp.resta/1000+"s";c.style.transform=`scale(${escala})`;
+  resp.fim=Date.now()+resp.resta;resp.pausa=false;
+  const tique=()=>{const r=resp.fim-Date.now();if(r<=0){resp.i++;etapa();return}$("#rx-conta").textContent=Math.ceil(r/1000)};
+  respT=setInterval(tique,100);tique();
+  $("#rx-resp").textContent="Pausar";$("#rx-encerrar").hidden=false;
+}
+function pausar(){
+  clearInterval(respT);resp.resta=Math.max(1,resp.fim-Date.now());resp.pausa=true;
+  const c=$("#rx-flor"),agora=getComputedStyle(c).transform;c.style.transitionDuration="0s";c.style.transform=agora;
+  $("#rx-fase").textContent="Em pausa.";$("#rx-resp").textContent="Continuar";
+}
+function respirar(){resp={i:0};etapa()}
+function pararResp2(){clearInterval(respT);resp=null;const c=$("#rx-flor");c.style.transitionDuration="1s";c.style.transform="";$("#rx-fase").textContent="Comece quando quiser.";$("#rx-conta").textContent="";$("#rx-resp").textContent="Começar respiração";$("#rx-encerrar").hidden=true}
+$("#rx-resp").onclick=()=>{if(!resp)return respirar();if(resp.pausa){$("#rx-fase").textContent=RITMOS[ritmo][1][resp.i%RITMOS[ritmo][1].length][0];andar()}else pausar()};
+$("#rx-encerrar").onclick=pararResp2;
+
+// Aterramento
+const ATER={
+  cinco:["5-4-3-2-1",["Olhe ao redor e note 5 coisas que você vê.","Perceba 4 coisas que você pode tocar.","Escute 3 sons ao seu redor.","Note 2 cheiros, ou lembre de dois que você gosta.","Perceba 1 gosto na boca."]],
+  objetos:["Objetos ao redor",["Ache um objeto cor-de-rosa, branco ou de qualquer cor que você goste.","Ache um objeto redondo.","Ache algo macio. Se puder, toque.","Ache algo que faz você se sentir em casa.","Escolha um deles e descreva a cor, a forma e o tamanho."]],
+  musculos:["Relaxamento muscular",["Aperte as mãos de leve por 5 segundos. Depois solte.","Levante os ombros por 5 segundos. Depois deixe cair.","Aperte os olhos e a testa por 5 segundos. Depois solte.","Contraia a barriga por 5 segundos. Depois solte.","Estique as pernas e os pés por 5 segundos. Depois descanse.","Note como o corpo está agora. Não precisa mudar nada."]],
+  sensorial:["Pausa sensorial",["Se puder, diminua a luz e o barulho.","Feche os olhos ou olhe para um ponto parado.","Apoie os pés no chão e sinta o apoio.","Coloque uma mão sobre algo macio.","Fique assim o tempo que quiser. Toque em Concluir quando estiver pronta ou pronto."]]
+};
+let ex="",passo=0;
+function desenharAter(){
+  botoes("#rx-ater",Object.entries(ATER).map(([k,v])=>[k,v[0]]),ex,k=>{ex=k;passo=0;desenharAter();$("#rx-passo").scrollIntoView({block:"nearest"})});
+  $("#rx-passo").hidden=!ex;if(!ex)return;
+  const [nome,ps]=ATER[ex];$("#rx-ex").textContent=nome;$("#rx-n").textContent=`${passo+1} de ${ps.length}`;$("#rx-instr").textContent=ps[passo];
+  $("#rx-volta").disabled=!passo;$("#rx-prox").textContent=passo===ps.length-1?"Concluir":"Próximo";
+}
+$("#rx-volta").onclick=()=>{passo--;desenharAter()};
+$("#rx-prox").onclick=()=>{if(++passo>=ATER[ex][1].length)ex="";desenharAter()};
+$("#rx-fim").onclick=()=>{ex="";desenharAter()};
+
+// Tela cheia (o iPhone não permite tela cheia do navegador; o painel ocupa a tela toda)
+let trava=null;
+async function telaCheia(on){
+  $("#rx").classList.toggle("cheio",on);$(".rx-painel").scrollTop=0;
+  try{
+    if(on){await document.documentElement.requestFullscreen?.();trava=await navigator.wakeLock?.request("screen")}
+    else{await trava?.release();trava=null;if(document.fullscreenElement)await document.exitFullscreen()}
+  }catch(e){}
+}
+$("#rx-tela").onclick=()=>telaCheia(true);
+$("#rx-sair").onclick=()=>telaCheia(false);
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&$("#rx").classList.contains("cheio"))telaCheia(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#rx").hidden){$("#rx").classList.contains("cheio")?telaCheia(false):fecharRx()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&camadas.size)ac.resume()});
+
+$("#rx-trovao").onchange=e=>{
+  guardar({trovao:e.target.checked});
+  if(!camadas.has("chuva"))return;
+  const m={...mistura()};if(e.target.checked)m.trovoes??=SONS.trovoes[2];else delete m.trovoes;
+  guardar({mix:m});tocarMistura(m);
+};
+$("#rx-abrir").onclick=()=>{ritmo=S.relax?.ritmo||ritmo;$("#rx-trovao").checked=S.relax?.trovao!==false;$("#rx-vol").value=S.relax?.vol??60;$("#rx-min").value=S.relax?.min??15;desenharRx();desenharAter();$("#rx").hidden=false};
+const fecharRx=()=>{pararResp2();ex="";telaCheia(false);$("#rx").hidden=true};
+$("#rx-fechar").onclick=fecharRx;
+$("#rx").onclick=e=>{if(e.target.id==="rx")fecharRx()};
+$("#rx-parar").onclick=()=>camadas.size?parar():tocarMistura(mistura());
+$("#rx-vol").oninput=e=>{guardar({vol:+e.target.value});if(vol)vol.gain.value=e.target.value/100};
+$("#rx-min").oninput=desenharAjuste;
+$("#rx-timer").onclick=()=>{
+  if(fimT){fimT=0;$("#rx-resta").textContent="";agendarFim();desenharRx()}
+  else iniciarTimer($("#rx-min").value);
+};
+
+// Tela inicial
+const BLOCOS={enfeites:"Meus adesivos",humor:"Como estou",foto:"Foto e progresso",atalhos:"Atalhos",frase:"Frase",lembrancas:"Neste dia",passo:"Próximo passo"};
+const ATALHOS={sos:["💗","Mente &<br>Pausa","pink"],rotina:["🪷","Rotina &<br>Corpo","lilac"],foco:["⏳","Foco &<br>Timer","yellow"],diario:["📔","Diário &<br>Notas","mint"],agenda:["📌","Minha<br>agenda","pink"],habitos:["🌱","Meus<br>hábitos","mint"],memorias:["📷","Minhas<br>memórias","lilac"],relax:["☁️","Relaxar","yellow"]};
+function lista(chave,todos,padrao){
+  const c=S.casa?.[chave];if(!c)return Object.keys(todos).map(k=>[k,padrao.includes(k)]);
+  const v=c.filter(x=>x[0]in todos);return [...v,...Object.keys(todos).filter(k=>!v.some(x=>x[0]===k)).map(k=>[k,false])];
+}
+function irPara(k){
+  if(k==="relax")return $("#rx-abrir").click();
+  const alvo={agenda:["progresso","#ag-grade"],habitos:["progresso","#hab-lista"],memorias:["diario","#galeria"]}[k];
+  if(!alvo)return go(k);go(alvo[0]);$(alvo[1]).closest(".card").scrollIntoView();
+}
+function renderCasa(){
+  const casa=$('[data-tab="hoje"]'),bl=lista("blocos",BLOCOS,Object.keys(BLOCOS)),at=lista("atalhos",ATALHOS,["sos","rotina","foco","diario"]);
+  for(const [k,v] of bl){const e=casa.querySelector(`[data-bloco=${k}]`);e.hidden=!v;casa.append(e)}
+  const menu=$(".menu-4");menu.style.gridTemplateColumns=`repeat(${S.casa?.col||4},1fr)`;
+  menu.innerHTML=at.filter(x=>x[1]).map(([k])=>`<button class="m4-btn m4-${ATALHOS[k][2]}" data-at="${k}"><span class="ic0">${ATALHOS[k][0]}</span><span>${ATALHOS[k][1]}</span></button>`).join("");
+  for(const [id,chave,todos,l] of [["#cfg-blocos","blocos",BLOCOS,bl],["#cfg-atalhos","atalhos",ATALHOS,at]])
+    $(id).innerHTML=l.map(([k,v],i)=>`<div class="step-item" style="padding:4px 0" data-c="${chave}" data-i="x" data-n="${i}"><label class="step-txt"><input type="checkbox" ${v?"checked":""}> ${chave==="blocos"?todos[k]:todos[k][1].replace("<br>"," ")}</label><button class="icon-x" data-m="-1" aria-label="Subir" ${i?"":"disabled"}>↑</button><button class="icon-x" data-m="1" aria-label="Descer" ${i<l.length-1?"":"disabled"}>↓</button></div>`).join("").replaceAll(' data-i="x"','');
+  botoes("#cfg-col",[[4,"4 atalhos por linha"],[2,"2 por linha"]],S.casa?.col||4,v=>{S.casa={...S.casa,col:v};feito()});
+  renderIcones();
+}
+function mudarCasa(e,mover){
+  const linha=e.target.closest("[data-c]");if(!linha)return;
+  const chave=linha.dataset.c,n=+linha.dataset.n,l=chave==="blocos"?lista(chave,BLOCOS,Object.keys(BLOCOS)):lista(chave,ATALHOS,["sos","rotina","foco","diario"]);
+  if(mover){const j=n+mover;[l[n],l[j]]=[l[j],l[n]]}else l[n]=[l[n][0],e.target.checked];
+  S.casa={...S.casa,[chave]:l};feito();
+}
+for(const i of ["#cfg-blocos","#cfg-atalhos"]){$(i).onclick=e=>{const b=e.target.closest("[data-m]");if(b)mudarCasa(e,+b.dataset.m)};$(i).onchange=e=>mudarCasa(e,0)}
+$(".menu-4").onclick=e=>{const b=e.target.closest("[data-at]");if(b)irPara(b.dataset.at)};
+
+// Ícones: biblioteca própria em SVG (funciona sem internet)
+const FORMAS={coracao:"M12 20S3 14.5 3 8.8C3 4.5 9 3 12 7c3-4 9-2.500 9 1.800C21 14.500 12 20 12 20z",flor:"M12 8c-1-7 8-4 3 1 7-1 4 8-1 3 1 7-8 7-4 0-5 4-10-4-2-3-5-5 3-9 4-1z",estrela:"M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2-5.6-3.2L6.400 20l1.300-6.200L3 9.500l6.300-.7z",lua:"M19 15.500A8.500 8.500 0 0 1 9 4a8.500 8.500 0 1 0 10 11.500z",nuvem:"M7 18a4.500 4.500 0 0 1 0-9 5.500 5.500 0 0 1 10.500 1A4 4 0 0 1 17 18z",gota:"M12 3s7 7 7 11.500a7 7 0 0 1-14 0C5 10 12 3 12 3z",laco:"M10 12L4 7v10zM14 12l6-5v10zM10 10h4v4h-4z",folha:"M5 19C3 8 11 4 20 4c0 10-5 17-15 15zM5 19l8-8",livro:"M4 5q4-2 8 1 4-3 8-1v14q-4-2-8 1-4-3-8-1zM12 6v14",relogio:"M12 3a9 9 0 1 0 .1 0zM12 7v5l3 2",pasta:"M3 8h18v12H3zM9 8V5h6v3",pin:"M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 8v4M10 10h4",camera:"M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.500 3.500 0 1 0 .1 0z",lapis:"M4 20l1-5L16 4l4 4L9 19zM14 6l4 4",sino:"M6 17v-6a6 6 0 0 1 12 0v6l2 1H4zM10 21h4",sol:"M12 8a4 4 0 1 0 .1 0zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2",onda:"M2 9q3-4 6 0t6 0 8 0M2 16q3-4 6 0t6 0 8 0",raio:"M13 3L5 14h6l-1 7 9-12h-6z",feliz:"M12 3a9 9 0 1 0 .1 0zM8.500 9v1M15.500 9v1M8 14q4 4 8 0",calma:"M12 3a9 9 0 1 0 .1 0zM7 10q1.500 1.500 3 0M14 10q1.500 1.500 3 0M9 15q3 2 6 0",cansado:"M12 3a9 9 0 1 0 .1 0zM7 10h3M14 10h3M10 16h4",cheio:"M12 3a9 9 0 1 0 .1 0zM7 8l3 2-3 1M17 8l-3 2 3 1M8 16l2-2 2 2 2-2 2 2"};
+const PADROES={"💗":["Pausa","coracao"],"🪷":["Rotina","flor"],"⏳":["Foco","relogio"],"📔":["Diário","livro"],"🌸":["Seções","flor"],"🌷":["Pessoal","flor"],"🎀":["Laço","laco"],"🐰":["Coelhinho","laco"],"🐱":["Perfil","coracao"],"⭐":["Destaque","estrela"],"📚":["Estudo","livro"],"💼":["Trabalho","pasta"],"📌":["Compromisso","pin"],"🩺":["Consulta","coracao"],"🎉":["Evento","estrela"],"💊":["Remédio","coracao"],"🌙":["Noite","lua"],"☀":["Dia","sol"],"💧":["Água","gota"],"🌱":["Hábitos","folha"],"📷":["Memórias","camera"],"💰":["Gastos","pasta"],"☁":["Relaxar","nuvem"],"🌧":["Chuva","gota"],"🌊":["Mar","onda"],"🌲":["Floresta","folha"],"🍃":["Vento","folha"],"⚡":["Trovão","raio"],"🔔":["Lembretes","sino"],"💾":["Backup","pasta"],"🗑":["Lixeira","pasta"],"🎨":["Cores","flor"],"📝":["Notas","lapis"],"💌":["Entrada","coracao"],"📸":["Imagens","camera"],"✨":["Brilho","estrela"],"🏠":["Início","coracao"],"🔥":["Progresso","estrela"],"💕":["Carinho","coracao"],"😊":["Feliz","feliz"],"😌":["Calma","calma"],"🥱":["Cansaço","cansado"],"🫨":["Sobrecarga","cheio"]};
+const CORES={rosa:["#c94f7c","#ffd6e4"],lilas:["#6b58a6","#e2d9ff"],menta:["#2f7a53","#d5f3e4"],ceu:["#326a9c","#d8ecff"],mel:["#9a6b16","#ffedc2"]};
+const RE=new RegExp(`(${Object.keys(PADROES).join("|")})\uFE0F?`,"u");
+function desenho(e){
+  const c=S.icones||{},um=c.um?.[e]||{},nome=um.f||PADROES[e][1],estilo=c.estilo||"pastel";
+  if(nome==="emoji"||estilo==="emoji"&&!um.f)return e+"\uFE0F";
+  const [tra,fundo]=CORES[um.c||c.cor||"rosa"],k=estilo==="kawaii";
+  return `<svg viewBox="0 0 24 24" aria-hidden="true">${estilo==="pastel"?`<circle cx="12" cy="12" r="12" fill="${fundo}"/>`:""}<path transform="${estilo==="pastel"?"translate(3.6 3.6) scale(.7)":""}" d="${FORMAS[nome]||FORMAS.coracao}" fill="${k?fundo:"none"}" stroke="${tra}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>${k&&!["feliz","calma","cansado","cheio"].includes(nome)?`<path d="M10 11.5v.1M14 11.5v.1M10.8 13.6q1.2 1 2.4 0" fill="none" stroke="${tra}" stroke-width="1.5" stroke-linecap="round"/>`:""}</svg>`;
+}
+// Troca os emojis da interface por ícones; no texto escrito pela pessoa, só o marcador do começo.
+function vestir(raiz){
+  const w=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT),nos=[];
+  for(let n=raiz.nodeType===3?raiz:w.nextNode();n;n=w.nextNode())nos.push(n);
+  for(let n of nos){
+    const p=n.parentElement;if(!p||p.closest("script,style,textarea,select,option,.ic,figcaption span,#aviso"))continue;
+    const usuario=p.closest(".step-txt,.ent span:not(.soft),#amsg");
+    for(let m;(m=RE.exec(n.data));){
+      if(usuario&&(m.index>0||n!==p.firstChild))break;
+      const resto=n.splitText(m.index);resto.data=resto.data.slice(m[0].length);
+      const ic=document.createElement("span");ic.className="ic";ic.dataset.e=m[1];ic.innerHTML=desenho(m[1]);p.insertBefore(ic,resto);n=resto;
+    }
+  }
+}
+function renderIcones(){
+  const c=S.icones||{},muda=v=>{S.icones={...c,...v};document.querySelectorAll(".ic").forEach(i=>i.innerHTML=desenho(i.dataset.e));feito()};
+  botoes("#ic-estilo",[["pastel","Pastel"],["kawaii","Kawaii"],["minimo","Minimalista"],["emoji","Emojis"]],c.estilo||"pastel",v=>muda({estilo:v}));
+  botoes("#ic-cor",[["rosa","Rosa"],["lilas","Lilás"],["menta","Menta"],["ceu","Céu"],["mel","Mel"]],c.cor||"rosa",v=>muda({cor:v}));
+  const op=(o,v)=>o.map(([a,b])=>`<option value="${a}"${a===v?" selected":""}>${b}</option>`).join("");
+  $("#ic-lista").innerHTML=Object.entries(PADROES).map(([e,[nome]])=>`<div class="step-item" data-ic="${e}"><span>${e}</span><span style="flex:1">${nome}</span><select data-p="f" aria-label="Ícone de ${nome}" style="width:105px">${op([["","padrão"],...Object.keys(FORMAS).map(f=>[f,f]),["emoji","emoji"]],c.um?.[e]?.f||"")}</select><select data-p="c" aria-label="Cor de ${nome}" style="width:85px">${op([["","cor geral"],...Object.keys(CORES).map(k=>[k,k])],c.um?.[e]?.c||"")}</select></div>`).join("");
+  document.querySelectorAll(".ic").forEach(i=>{const h=desenho(i.dataset.e);if(i.dataset.h!==h){i.innerHTML=h;i.dataset.h=h}});
+}
+$("#ic-lista").onchange=e=>{const l=e.target.closest("[data-ic]"),k=l.dataset.ic,um={...S.icones?.um};um[k]={...um[k],[e.target.dataset.p]:e.target.value};S.icones={...S.icones,um};feito()};
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.isConnected)vestir(n)}).observe(document.body,{childList:true,subtree:true});
+vestir(document.body);
+
+// Backup e restauração
+const obj=v=>v&&typeof v==="object"&&!Array.isArray(v);
+const montar=d=>{const p=JSON.parse(PADRAO),n=Object.assign({},p,d);n.info=Object.assign(p.info,d.info);return migrar(n)};
+function migrar(n){
+  if(n.entradas)return n;
+  n.entradas=[];
+  for(const [campo,tipo] of [["diario","diario"],["boas","boa"]])
+    for(const [d,texto] of Object.entries(n[campo]||{}))
+      if(String(texto).trim())n.entradas.push({id:`m-${campo}-${d}`,d,h:"",tipo,texto:String(texto)});
+  return n;
+}
+const valido=d=>obj(d)&&["rotina","rem","tarefas","gastos"].every(k=>d[k]===undefined||Array.isArray(d[k])&&d[k].every(obj))&&["humor","info","diario","boas","img","feito"].every(k=>d[k]===undefined||obj(d[k]))&&Object.values(d.img||{}).every(u=>/^data:image\/[\w+.-]+;base64,[A-Za-z0-9+\/=]+$/.test(u))&&(d.entradas===undefined||Array.isArray(d.entradas)&&d.entradas.every(x=>obj(x)&&typeof x.d==="string"&&typeof x.texto==="string"))&&(d.eventos===undefined||Array.isArray(d.eventos)&&d.eventos.every(x=>obj(x)&&typeof x.d==="string"))&&(d.tarefas||[]).every(t=>t.feitas===undefined||Array.isArray(t.feitas))&&(d.habitos===undefined||Array.isArray(d.habitos)&&d.habitos.every(x=>obj(x)&&Array.isArray(x.feitos)&&Array.isArray(x.descanso)))&&(d.memorias===undefined||Array.isArray(d.memorias)&&d.memorias.every(x=>obj(x)&&typeof x.d==="string"))&&["premios","adesivos","meus"].every(k=>d[k]===undefined||Array.isArray(d[k]))&&(d.lixo===undefined||Array.isArray(d.lixo)&&d.lixo.every(l=>obj(l)&&obj(l.item)&&l.lista in LISTAS))&&(d.favsom===undefined||Array.isArray(d.favsom)&&d.favsom.every(x=>obj(x)&&typeof x.t==="string"&&obj(x.mix)))&&(d.gastos||[]).every(g=>typeof g.d==="string");
+$("#bk-baixar").onclick=async()=>{const fotos={};for(const i of [...(S.memorias||[]).map(m=>m.id),...(S.lixo||[]).filter(l=>l.lista==="memorias").map(l=>l.item.id),...(S.meus||[])]){const f=await ler("foto:"+i);if(f)fotos[i]=f}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"meu-cantinho",versao:1,dados:S,fotos})],{type:"application/json"}));a.download=`meu-cantinho-backup-${dia()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)};
+async function trocar(novo){await gravar("antes_restaurar",S);await gravar("estado",novo);S=novo;fotografar();editando=null;document.activeElement?.blur();canal?.postMessage(1);$("#bk-desfazer").hidden=false;render()}
+$("#bk-arquivo").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||!pronto)return;
+  try{const j=JSON.parse(await f.text());if(j.app!=="meu-cantinho"||!valido(j.dados)||!Object.values(j.fotos||{}).every(imagemOk))throw 0;
+    if(!confirm("Restaurar este backup? Ele substitui os dados atuais deste aparelho."))return;
+    for(const [i,f] of Object.entries(j.fotos||{}))await gravar("foto:"+i,f);
+    cache.clear();await trocar(montar(j.dados));$("#bk-msg").textContent="Backup restaurado ♡"}
+  catch(x){$("#bk-msg").textContent="Não consegui restaurar. Confira se é um backup do Meu Cantinho."}};
+$("#bk-desfazer").onclick=async()=>{await trocar(await ler("antes_restaurar"));$("#bk-msg").textContent="Restauração desfeita."};
+
+async function iniciar(){
+  document.body.inert=true;
+  try{
+    db=await abrir();
+    let d=await ler("estado");
+    if(!d){
+      const bruto=localStorage.getItem("cantinho_v3")||localStorage.getItem("cantinho_v2")||localStorage.getItem("cantinho");
+      d=bruto?JSON.parse(bruto):{};
+      S=montar(d);await gravar("estado",S);
+    }else{S=montar(d);if(!d.entradas)await gravar("estado",S)}
+    pronto=true;fotografar();
+    $("#bk-desfazer").hidden=!(await ler("antes_restaurar"));
+    navigator.storage?.persist?.();
+    if(canal)canal.onmessage=async()=>{S=montar(await ler("estado"));fotografar();render()};
+  }catch(e){erro("Não consegui abrir seus dados. Nada será alterado nem salvo. Feche o app e tente de novo.")}
+  render();document.body.inert=false;verificar();
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&pronto)render()});
+iniciar();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
