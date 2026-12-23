@@ -296,7 +296,6 @@ body.has-bg::before{
 </head>
 <body>
 <div class="wrap">
-  <p id="erro" role="alert" class="card" style="color:#a8324f;border-color:#e86b95" hidden></p>
   <div class="topbar">
     <button class="topbar-btn" data-go="perfil" aria-label="Menu">☰</button>
     <span class="soft">🎀 meu cantinho 🐰</span>
@@ -320,7 +319,7 @@ body.has-bg::before{
       <!-- Foto da My Melody + Streak -->
       <div class="bento-2">
         <div class="bento-aff" id="melody-slot" style="padding:0;overflow:hidden;border-radius:22px;background:#ffd6e4;min-height:130px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1.5px solid var(--pink-light)">
-          <img id="melody-img" src="my-melody.jpeg" onerror="this.onerror=null;this.src='my-melody.jpg'" alt="My Melody" style="width:100%;height:100%;object-fit:cover;display:block">
+          <img id="melody-img" src="my-melody.jpg" alt="My Melody" style="width:100%;height:100%;object-fit:cover;display:block">
         </div>
         <div class="bento-streak">
           <span style="font-size:1.25rem">🔥</span>
@@ -520,14 +519,6 @@ body.has-bg::before{
         </div>
       </div>
       <div class="card">
-        <b style="display:block;margin-bottom:6px">Backup dos meus dados 💾</b>
-        <p class="soft" style="margin:0 0 10px">Guarde o arquivo em um lugar só seu: ele contém diário, saúde, gastos e fotos.</p>
-        <button class="btn" id="bk-baixar">Baixar backup</button>
-        <label class="soft" style="display:block;margin-top:10px">Restaurar um backup<input type="file" id="bk-arquivo" accept=".json,application/json"></label>
-        <button class="btn btn-soft" id="bk-desfazer" style="margin-top:8px" hidden>Desfazer restauração</button>
-        <p class="soft" id="bk-msg" role="status"></p>
-      </div>
-      <div class="card">
         <b style="display:block;margin-bottom:8px">Cor do app 🎨</b>
         <div class="linha" id="cores"></div>
       </div>
@@ -591,15 +582,7 @@ let S={
 };
 let mesMood=new Date(new Date().getFullYear(),new Date().getMonth(),1),filtro="todas",editRotId="",rt=null,fase=0;
 const feitos=()=>S.feito.d===dia()?S.feito.ids:[];
-const PADRAO=JSON.stringify(S);
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-let db=null,pronto=false;
-const canal="BroadcastChannel"in window?new BroadcastChannel("cantinho"):null;
-const erro=m=>{$("#erro").textContent=m;$("#erro").hidden=false};
-const abrir=()=>new Promise((ok,no)=>{const q=indexedDB.open("cantinho",1);q.onupgradeneeded=()=>q.result.createObjectStore("kv");q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
-const ler=k=>new Promise((ok,no)=>{const q=db.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
-const gravar=(k,v)=>new Promise((ok,no)=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=ok;t.onabort=t.onerror=()=>no(t.error)});
-const salvar=()=>{if(!pronto)return Promise.resolve();return gravar("estado",S).then(()=>{$("#erro").hidden=true;canal?.postMessage(1)}).catch(()=>erro("Não consegui salvar. Faça um backup no Perfil e libere espaço no aparelho."))};
+const salvar=()=>{try{localStorage.setItem("cantinho_v3",JSON.stringify(S))}catch(e){}};
 const feito=()=>{salvar();render()};
 
 function go(tab){
@@ -645,7 +628,7 @@ function render(){
     $("#rm-fundo").hidden=true;
   }
   const nome=S.info.nome||"";
-  $("#oi").innerHTML=nome?`Olá, <span>${esc(nome)}!</span> 💕`:`Olá! <span>Meu cantinho</span> 💕`;
+  $("#oi").innerHTML=nome?`Olá, <span>${nome}!</span> 💕`:`Olá! <span>Meu cantinho</span> 💕`;
 
   // Bolinhas de humor
   const hHoje=(S.humor||{})[dia()]?.h||"";
@@ -658,8 +641,8 @@ function render(){
 
   if($("#aff-txt")&&document.activeElement!==$("#aff-txt"))$("#aff-txt").value=S.info.aff||"";
   if(document.activeElement!==$("#tip-txt"))$("#tip-txt").value=S.info.tip||"";
-  if(document.activeElement!==$("#diario")){$("#diario").value=(S.diario||{})[dia()]||"";$("#diario").dataset.d=dia()}
-  if(document.activeElement!==$("#boas")){$("#boas").value=(S.boas||{})[dia()]||"";$("#boas").dataset.d=dia()}
+  if(document.activeElement!==$("#diario"))$("#diario").value=(S.diario||{})[dia()]||"";
+  if(document.activeElement!==$("#boas"))$("#boas").value=(S.boas||{})[dia()]||"";
 
   // Rotina & Progresso da semana (0% a 100%)
   const f=feitos();
@@ -692,7 +675,7 @@ function render(){
     const row=document.createElement("div");row.className="step-item";
     const num=document.createElement("span");num.className="step-num sn-"+((idx%5)+1);num.textContent=idx+1;
     const txt=document.createElement("div");txt.className="step-txt"+(done?" done":"");
-    txt.innerHTML=`<b>${esc(x.i||"⭐")} ${esc(x.t)}</b><span>${esc(x.h||"Qualquer horário")}</span>`;
+    txt.innerHTML=`<b>${x.i||"⭐"} ${x.t}</b><span>${x.h||"Qualquer horário"}</span>`;
     const chk=document.createElement("button");chk.className="chk-btn"+(done?" on":"");chk.textContent=done?"✓":"";
     chk.onclick=()=>{const ids=feitos().filter(i=>i!==x.id);if(!done)ids.push(x.id);S.feito={d:dia(),ids};feito()};
     const ed=document.createElement("button");ed.className="icon-x";ed.textContent="✎";
@@ -702,7 +685,7 @@ function render(){
     row.append(num,txt,chk,ed,del);wrap.append(row);
     if(editRotId===x.id){
       const box=document.createElement("div");box.className="edit-inline";
-      box.innerHTML=`<input type="text" value="${esc(x.t)}" id="er-t"><input type="time" value="${esc(x.h)}" id="er-h" style="flex:1"><button class="btn" id="er-ok" style="width:auto">Salvar</button>`;
+      box.innerHTML=`<input type="text" value="${x.t}" id="er-t"><input type="time" value="${x.h||""}" id="er-h" style="flex:1"><button class="btn" id="er-ok" style="width:auto">Salvar</button>`;
       box.querySelector("#er-ok").onclick=()=>{x.t=box.querySelector("#er-t").value.trim()||x.t;x.h=box.querySelector("#er-h").value;editRotId="";feito()};
       wrap.append(box);
     }
@@ -713,7 +696,7 @@ function render(){
     const done=x.ok===dia();
     const row=document.createElement("div");row.className="step-item";
     const txt=document.createElement("div");txt.className="step-txt"+(done?" done":"");
-    txt.innerHTML=`<b>💊 ${esc(x.t)}</b><span>${esc(x.h)}</span>`;
+    txt.innerHTML=`<b>💊 ${x.t}</b><span>${x.h}</span>`;
     const chk=document.createElement("button");chk.className="chk-btn"+(done?" on":"");chk.textContent=done?"✓":"";
     chk.onclick=()=>{x.ok=done?"":dia();feito()};
     const del=document.createElement("button");del.className="icon-x";del.textContent="✕";
@@ -738,7 +721,7 @@ function render(){
   $("#tarefas-list").replaceChildren(...(S.tarefas||[]).filter(t=>filtro==="todas"||t.a===filtro).map(x=>{
     const row=document.createElement("div");row.className="step-item";
     const txt=document.createElement("div");txt.className="step-txt"+(x.ok?" done":"");
-    txt.innerHTML=`<b>${x.a==="estudo"?"📚 ":"💼 "}${esc(x.t)}</b><span>${x.d?"até "+esc(x.d.split("-").reverse().join("/")):"sem prazo"}</span>`;
+    txt.innerHTML=`<b>${x.a==="estudo"?"📚 ":"💼 "}${x.t}</b><span>${x.d?"até "+x.d.split("-").reverse().join("/"):"sem prazo"}</span>`;
     const chk=document.createElement("button");chk.className="chk-btn"+(x.ok?" on":"");chk.textContent=x.ok?"✓":"";
     chk.onclick=()=>{x.ok=!x.ok;feito()};
     const del=document.createElement("button");del.className="icon-x";del.textContent="✕";
@@ -754,7 +737,7 @@ function render(){
   $("#gastos-list").replaceChildren(...[...(S.gastos||[])].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,15).map(g=>{
     const row=document.createElement("div");row.className="step-item";
     const txt=document.createElement("div");txt.className="step-txt";
-    txt.innerHTML=`<b>${esc(g.t)}</b><span>${esc(g.c)} · ${reais(g.v)}</span>`;
+    txt.innerHTML=`<b>${g.t}</b><span>${g.c} · ${reais(g.v)}</span>`;
     const del=document.createElement("button");del.className="icon-x";del.textContent="✕";
     del.onclick=()=>{S.gastos=S.gastos.filter(x=>x.id!==g.id);feito()};
     row.append(txt,del);return row;
@@ -768,9 +751,9 @@ function render(){
 
 // Eventos
 if($("#aff-txt"))$("#aff-txt").onchange=e=>{S.info.aff=e.target.value;salvar()};
-$("#tip-txt").oninput=e=>{S.info.tip=e.target.value;salvar()};
-$("#diario").oninput=e=>{S.diario={...S.diario,[e.target.dataset.d]:e.target.value};salvar()};
-$("#boas").oninput=e=>{S.boas={...S.boas,[e.target.dataset.d]:e.target.value};salvar()};
+$("#tip-txt").onchange=e=>{S.info.tip=e.target.value;salvar()};
+$("#diario").onchange=e=>{S.diario={...S.diario,[dia()]:e.target.value};salvar()};
+$("#boas").onchange=e=>{S.boas={...S.boas,[dia()]:e.target.value};salvar()};
 $("#m-ant").onclick=()=>{mesMood=new Date(mesMood.getFullYear(),mesMood.getMonth()-1,1);render()};
 $("#m-prox").onclick=()=>{mesMood=new Date(mesMood.getFullYear(),mesMood.getMonth()+1,1);render()};
 $("#mais").onclick=()=>{const a=S.agua&&S.agua.d===dia()?S.agua.n:0;S.agua={d:dia(),n:a+1};feito()};
@@ -779,9 +762,9 @@ $("#fr").onsubmit=e=>{e.preventDefault();S.rotina.push({id:id(),h:$("#rh").value
 $("#fm").onsubmit=e=>{e.preventDefault();S.rem.push({id:id(),t:$("#mt").value.trim(),h:$("#mh").value,ok:""});e.target.reset();feito()};
 $("#ft").onsubmit=e=>{e.preventDefault();S.tarefas.push({id:id(),t:$("#tt").value.trim(),a:$("#ta").value,d:$("#td").value,ok:false});e.target.reset();feito()};
 $("#fg").onsubmit=e=>{e.preventDefault();const v=centavos($("#gv").value);if(!v)return;S.gastos.push({id:id(),t:$("#gt").value.trim(),v,c:$("#gc").value,d:dia()});e.target.reset();feito()};
-document.querySelectorAll("[data-i]").forEach(el=>{el.oninput=()=>{S.info[el.dataset.i]=el.value;salvar()};el.onchange=render});
-$("#aedit").oninput=e=>{S.info.aviso=e.target.value;salvar()};
-$("#pedit").oninput=e=>{S.info.pausas=e.target.value;salvar()};
+document.querySelectorAll("[data-i]").forEach(el=>el.onchange=()=>{S.info[el.dataset.i]=el.value;feito()});
+$("#aedit").onchange=e=>{S.info.aviso=e.target.value;feito()};
+$("#pedit").onchange=e=>{S.info.pausas=e.target.value;feito()};
 
 function abreSOS(){
   $("#amsg").textContent=S.info.aviso||AVISO;
@@ -789,13 +772,13 @@ function abreSOS(){
   $("#apassos").replaceChildren(...ps.map((t,i)=>{
     const row=document.createElement("div");row.className="step-item";
     const num=document.createElement("span");num.className="step-num sn-"+((i%5)+1);num.textContent=i+1;
-    const txt=document.createElement("div");txt.className="step-txt";txt.innerHTML=`<b>${esc(t)}</b>`;
+    const txt=document.createElement("div");txt.className="step-txt";txt.innerHTML=`<b>${t}</b>`;
     const chk=document.createElement("button");chk.className="chk-btn";
     chk.onclick=()=>{chk.classList.toggle("on");chk.textContent=chk.classList.contains("on")?"✓":"";txt.classList.toggle("done")};
     row.append(num,txt,chk);return row;
   }));
   const c=S.info.contato||"",n=c.replace(/[^\d+]/g,""),links=[];
-  if(n.length>=8)links.push(`<a href="tel:${n}">Ligar para ${esc(c)}</a><a class="sec" href="sms:${n}">Mandar mensagem (SMS)</a>`);
+  if(n.length>=8)links.push(`<a href="tel:${n}">Ligar para ${c}</a><a class="sec" href="sms:${n}">Mandar mensagem (SMS)</a>`);
   $("#acont").innerHTML=links.join("");$("#alerta").hidden=false;
 }
 function pararResp(){clearInterval(rt);rt=null;$("#bola").classList.remove("cheia");$("#resp").textContent="Toque em começar quando quiser.";$("#rb").textContent="Começar respiração"}
@@ -848,38 +831,8 @@ if(melodySlot){
 
 
 
-// Backup e restauração
-const obj=v=>v&&typeof v==="object"&&!Array.isArray(v);
-const montar=d=>{const p=JSON.parse(PADRAO),n=Object.assign({},p,d);n.info=Object.assign(p.info,d.info);return n};
-const valido=d=>obj(d)&&["rotina","rem","tarefas","gastos"].every(k=>d[k]===undefined||Array.isArray(d[k])&&d[k].every(obj))&&["humor","info","diario","boas","img","feito"].every(k=>d[k]===undefined||obj(d[k]))&&Object.values(d.img||{}).every(u=>/^data:image\/[\w+.-]+;base64,[A-Za-z0-9+\/=]+$/.test(u))&&(d.gastos||[]).every(g=>typeof g.d==="string");
-$("#bk-baixar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"meu-cantinho",versao:1,dados:S})],{type:"application/json"}));a.download=`meu-cantinho-backup-${dia()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)};
-async function trocar(novo){await gravar("antes_restaurar",S);await gravar("estado",novo);S=novo;document.activeElement?.blur();canal?.postMessage(1);$("#bk-desfazer").hidden=false;render()}
-$("#bk-arquivo").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||!pronto)return;
-  try{const j=JSON.parse(await f.text());if(j.app!=="meu-cantinho"||!valido(j.dados))throw 0;
-    if(!confirm("Restaurar este backup? Ele substitui os dados atuais deste aparelho."))return;
-    await trocar(montar(j.dados));$("#bk-msg").textContent="Backup restaurado ♡"}
-  catch(x){$("#bk-msg").textContent="Não consegui restaurar. Confira se é um backup do Meu Cantinho."}};
-$("#bk-desfazer").onclick=async()=>{await trocar(await ler("antes_restaurar"));$("#bk-msg").textContent="Restauração desfeita."};
-
-async function iniciar(){
-  document.body.inert=true;
-  try{
-    db=await abrir();
-    let d=await ler("estado");
-    if(!d){
-      const bruto=localStorage.getItem("cantinho_v3")||localStorage.getItem("cantinho_v2")||localStorage.getItem("cantinho");
-      d=bruto?JSON.parse(bruto):{};
-      S=montar(d);await gravar("estado",S);
-    }else S=montar(d);
-    pronto=true;
-    $("#bk-desfazer").hidden=!(await ler("antes_restaurar"));
-    navigator.storage?.persist?.();
-    if(canal)canal.onmessage=async()=>{S=montar(await ler("estado"));render()};
-  }catch(e){erro("Não consegui abrir seus dados. Nada será alterado nem salvo. Feche o app e tente de novo.")}
-  render();document.body.inert=false;
-}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&pronto)render()});
-iniciar();
+try{const saved=JSON.parse(localStorage.getItem("cantinho_v3")||localStorage.getItem("cantinho_v2")||localStorage.getItem("cantinho"));if(saved)S=Object.assign(S,saved)}catch(e){}
+render();
 </script>
 <script>
 if ('serviceWorker' in navigator) {
