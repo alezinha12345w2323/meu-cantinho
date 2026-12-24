@@ -722,3 +722,72 @@ for(const [id,nome] of [["fa","Adicionar na agenda"],["fh","Novo hábito"],["ft"
 aba.addEventListener("click",e=>{const b=e.target.closest("[data-a=ed]");if(b)fechos.fa?.(true)},true);
 mostrar("agenda");
 })();
+
+// ── Diário: três partes (Escrever, Memórias, Ajustes) e pergunta do dia ──
+(()=>{
+const trava=document.querySelector("#trava"),aba=trava?.parentElement;if(!aba)return;
+const filhos=[...aba.children],bloco=id=>filhos.find(c=>c.id===id||c.querySelector("#"+id));
+const notas=filhos.find(c=>c.querySelector('[data-i="notas"]'));
+const memoria=bloco("fme"),senha=bloco("fs"),linha=bloco("nova");
+const partes={escrever:[linha,bloco("editor"),bloco("busca"),bloco("neste"),bloco("historico"),notas],memorias:[memoria],ajustes:[senha,bloco("exportar")]};
+if(Object.values(partes).flat().some(x=>!x))return;
+document.head.insertAdjacentHTML("beforeend",`<style>.dg .fora,.dg form.fechado{display:none!important}#dg-abas{display:flex;gap:8px;margin:0 0 14px}#dg-abas button{flex:1}#trava:not([hidden])~#dg-abas,#trava:not([hidden])~#dg-pergunta{display:none}#dg-pergunta{text-align:center;margin:0 0 12px}</style>`);
+aba.classList.add("dg");
+const barra=document.createElement("div");barra.id="dg-abas";barra.className="linha";linha.before(barra);
+const PERGUNTAS=["O que você desenharia sobre hoje?","Qual foi a parte mais tranquila do dia?","Que som você gostou de ouvir?","O que te deixou curiosa?","Se hoje tivesse uma cor, qual seria?","Que bicho combina com o seu dia, e por quê?","O que você quer lembrar daqui a um mês?","Qual foi uma coisa pequena que deu certo?","O que ocupou mais a sua cabeça hoje?","O que te deu conforto?","Do que você precisou e não teve?","Que assunto você passaria horas explicando?","Qual cena você gostaria de animar?","O que foi barulhento demais hoje?","O que você faria de novo?","Que cheiro ou sabor marcou o dia?","Alguém foi gentil com você? Como foi?","Em que você foi gentil com você?","O que pode ficar para amanhã?","Qual foi a coisa mais bonita que você viu?","O que você aprendeu sem querer?","Como está o seu corpo agora?","Qual personagem teria entendido o seu dia?","O que te faria sorrir amanhã?","Que lugar você visitaria na imaginação?","O que você criou ou quer criar?","Qual foi o momento mais difícil, e o que ajudou?","Do que você está com saudade?","O que você diria para você de manhã?","Se pudesse repetir um minuto de hoje, qual seria?"];
+const p=document.createElement("p");p.id="dg-pergunta";p.className="soft";
+const d=new Date(),diaDoAno=Math.floor((d-new Date(d.getFullYear(),0,1))/864e5);
+let i=diaDoAno%PERGUNTAS.length;
+const texto=document.createElement("button");texto.type="button";texto.className="sec-link";
+const outra=document.createElement("button");outra.type="button";outra.className="sec-link";outra.textContent="↻ outra";
+const escreve=()=>texto.textContent="💭 "+PERGUNTAS[i];
+outra.onclick=()=>{i=(i+1)%PERGUNTAS.length;escreve()};
+// tocar na pergunta abre uma entrada nova, com ela como dica no campo
+texto.onclick=()=>{document.querySelector("#nova").click();const c=document.querySelector("#ed-texto");if(c&&!c.value)c.placeholder=PERGUNTAS[i]};
+escreve();p.append(texto,outra);linha.before(p);
+const mostrar=k=>{for(const [n,l] of Object.entries(partes))l.forEach(c=>c.classList.toggle("fora",n!==k));p.classList.toggle("fora",k!=="escrever");[...barra.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k))};
+for(const [k,n] of [["escrever","Escrever"],["memorias","Memórias"],["ajustes","Ajustes"]]){
+  const b=document.createElement("button");b.type="button";b.dataset.k=k;b.textContent=n;b.onclick=()=>mostrar(k);barra.append(b);
+}
+const f=document.querySelector("#fme"),novo=document.createElement("button");novo.type="button";novo.className="btn btn-soft";novo.style.cssText="width:100%;margin-top:10px";
+const abrir=sim=>{f.classList.toggle("fechado",!sim);novo.textContent=sim?"✕ Fechar":"+ Nova memória";novo.setAttribute("aria-expanded",sim)};
+novo.onclick=()=>abrir(f.classList.contains("fechado"));f.before(novo);abrir(false);
+// se uma entrada for aberta de outro lugar do app, mostra a parte de escrever
+const editor=document.querySelector("#editor");
+new MutationObserver(()=>{if(!editor.hidden)mostrar("escrever")}).observe(editor,{attributes:true,attributeFilter:["hidden"]});
+mostrar("escrever");
+})();
+
+// ── Rotina: mais contraste, botões grandes e atalho no Início ──
+(()=>{
+const aba=document.querySelector('[data-tab="rotina"]');if(!aba)return;
+const r='[data-tab="rotina"]';
+document.head.insertAdjacentHTML("beforeend",`<style>
+${r} .card{border:2px solid var(--pink-light);box-shadow:0 6px 18px rgba(94,59,55,.12)}
+${r} #rotina-list .step-item,${r} #rem-list .step-item{padding:14px 0;gap:12px}
+${r} .step-txt b{font-size:1.05rem;color:var(--ink)}
+${r} .step-txt span{font-size:.88rem;font-weight:800;color:var(--ink)}
+${r} .step-txt.done b{text-decoration:none;opacity:1}
+${r} .step-txt.done span::after{content:" · feito ✓";color:var(--mint-ink)}
+${r} .step-num{width:34px;height:34px;font-size:.9rem}
+${r} .step-item{gap:6px!important}
+${r} .step-item button{min-width:40px;min-height:44px;color:var(--ink);font-size:1.15rem}
+${r} .chk-btn{border:2px solid var(--cacau,#5e3b37);border-radius:50%;flex:none;width:44px;height:44px}
+${r} .chk-btn.on{background:var(--cacau,#5e3b37);border-color:var(--cacau,#5e3b37);color:#fff}
+${r} #menos,${r} #mais{flex:1;min-height:46px;font-size:.95rem;border:2px solid var(--pink-light);color:var(--ink)}
+${r} #agua-txt{color:var(--ink);font-weight:800}
+${r} form.fechado{display:none!important}
+#rt-atalho{width:100%;margin:0 0 14px;background:var(--cacau,#5e3b37);color:#fff;padding:15px;font-size:1rem}
+</style>`);
+for(const [id,nome] of [["fr","Adicionar passo"],["fm","Adicionar remédio"]]){
+  const f=aba.querySelector("#"+id);if(!f)continue;
+  const b=document.createElement("button");b.type="button";b.className="btn btn-soft";b.style.width="100%";
+  const abrir=sim=>{f.classList.toggle("fechado",!sim);b.textContent=sim?"✕ Fechar":"+ "+nome;b.setAttribute("aria-expanded",sim)};
+  b.onclick=()=>abrir(f.classList.contains("fechado"));f.before(b);abrir(false);
+  f.addEventListener("submit",()=>setTimeout(()=>abrir(false),100));
+}
+// o título do cartão repetia o botão
+aba.querySelector("#fr")?.closest(".card").querySelector(":scope>b")?.remove();
+const bicho=document.querySelector("#bicho");
+if(bicho){const a=document.createElement("button");a.type="button";a.id="rt-atalho";a.className="btn";a.textContent="🌷 Minha rotina";a.onclick=()=>go("rotina");(bicho.closest("[data-bloco]")||bicho).after(a)}
+})();
