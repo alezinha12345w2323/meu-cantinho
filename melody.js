@@ -591,3 +591,23 @@ Solte a mão e os ombros; se doer, pare.`);
 const botao=(txt,k,l,i)=>{const b=document.createElement("button");b.type="button";b.textContent=txt;b.onclick=()=>reagir("feliz","💡 "+proxima(k,l),i,"pula");box.append(b)};
 botao("🎨 Arte","arte",ARTE,"🎨");botao("✏️ Dica de arte","aula",AULA,"✏️");
 })();
+
+// ── Menu enxuto: três botões à vista, o resto dentro de "Mais" ──
+(()=>{
+const box=document.querySelector("#bi-mais");if(!box)return;
+const achar=ini=>[...box.querySelectorAll("button")].find(b=>b.textContent.startsWith(ini));
+const curio=document.querySelector("#bi-curio"),conversa=achar("🎀"),arte=achar("🎨");
+if(!curio||!conversa)return;
+conversa.textContent="💬 Conversar";
+// as curiosidades de arte entram no mesmo botão
+if(arte){const antes=curio.onclick;let n=0;curio.onclick=e=>n++%4===3?arte.onclick(e):antes(e);arte.hidden=true}
+const gaveta=document.createElement("div");gaveta.className="linha";gaveta.hidden=true;
+gaveta.style.cssText="flex-wrap:wrap;width:100%;margin-top:0";
+for(const ini of ["🌷","🎁","✂","❓","🍳","💭","✏"]){const b=achar(ini);if(b)gaveta.append(b)}
+const mais=document.createElement("button");mais.type="button";
+const abrir=sim=>{gaveta.hidden=!sim;mais.textContent=sim?"✕ Fechar":"✨ Mais";mais.setAttribute("aria-expanded",sim)};
+mais.onclick=()=>abrir(gaveta.hidden);abrir(false);
+gaveta.addEventListener("click",e=>{if(e.target.closest("button"))abrir(false)});
+box.prepend(conversa,curio,mais);box.append(gaveta);
+document.head.insertAdjacentHTML("beforeend","<style>#bi-mais [hidden]{display:none!important}</style>");
+})();
