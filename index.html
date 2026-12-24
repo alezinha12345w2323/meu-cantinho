@@ -410,6 +410,18 @@ body.noite.has-bg::before{background:rgba(15,12,17,.93)}
 #clima[hidden]{display:none}
 #cl-ic{font-size:2.2rem;line-height:1}
 #clima b,#cl-txt{display:block}
+/* Marrom para quebrar o rosa */
+:root{--cacau:#5e3b37}
+html body{--ink:#4a302c;--soft:#8d716b}
+html body.noite{--ink:#f4e9ee;--soft:#b9a7a3;--cacau:#7d564d}
+.btn:not(.btn-soft),nav .fab,.seg button[aria-pressed="true"],.linha button[aria-pressed="true"]{background:var(--cacau);color:#fff;box-shadow:none}
+.btn-soft{color:var(--ink)}
+nav button:not(.fab)[aria-current="page"]{background:var(--cacau);color:#fff;border-radius:18px}
+.greet h1,.sec-head h2,#qt-data b{color:var(--cacau)}
+.noite .greet h1,.noite .sec-head h2,.noite #qt-data b{color:var(--ink)}
+.rs-t{display:block;margin-top:12px;color:var(--cacau);font-family:"Fredoka",sans-serif;font-weight:600}
+.rs-t:first-child{margin-top:0}.noite .rs-t{color:var(--pink)}
+#resumo p{margin:4px 0}
 </style>
 </head>
 <body>
@@ -507,17 +519,12 @@ body.noite.has-bg::before{background:rgba(15,12,17,.93)}
 
       <!-- Próximo passo + Coelhinho fofo -->
       <div data-bloco="passo">
-      <div class="sec-head"><h2>Próximo passo 🐰</h2></div>
-      <div class="card">
-        <svg class="sticker sticker-bunny" viewBox="0 0 80 80" aria-hidden="true">
-          <ellipse cx="26" cy="24" rx="8" ry="18" transform="rotate(-12 26 24)" fill="#ffd6e4" stroke="#ff8fb3" stroke-width="2.5"/>
-          <ellipse cx="54" cy="24" rx="8" ry="18" transform="rotate(12 54 24)" fill="#ffd6e4" stroke="#ff8fb3" stroke-width="2.5"/>
-          <ellipse cx="40" cy="50" rx="26" ry="22" fill="#fff" stroke="#ff8fb3" stroke-width="2.5"/>
-          <circle cx="31" cy="48" r="3" fill="#4a313a"/><circle cx="49" cy="48" r="3" fill="#4a313a"/>
-          <ellipse cx="25" cy="54" rx="4" ry="2.2" fill="#ffb3c6"/><ellipse cx="55" cy="54" rx="4" ry="2.2" fill="#ffb3c6"/>
-          <path d="M37 54q3 3 6 0" stroke="#4a313a" stroke-width="2" fill="none" stroke-linecap="round"/>
-        </svg>
-        <b id="agora" style="font-size:1rem"></b>
+      <div class="sec-head"><h2>Resumo do dia 🐰</h2></div>
+      <div class="card" id="resumo">
+        <b class="rs-t">Compromissos</b><div id="rs-ag"></div>
+        <b class="rs-t">Remédios</b><div id="rs-rem"></div>
+        <b class="rs-t">Próximo passo</b>
+        <div style="display:flex;align-items:center;gap:10px"><b id="agora" style="flex:1;font-size:1rem"></b><button class="chk-btn" id="rs-passo" aria-label="Concluir próximo passo"></button></div>
         <div class="barra"><i id="barra"></i></div>
         <div style="display:flex;justify-content:space-between;align-items:center">
           <span class="soft" id="prog"></span>
@@ -1126,6 +1133,7 @@ function render(){
   renderBicho();
   renderDiario();
   renderAgenda();
+  renderResumo();
   renderBemEstar();
   renderCarinho();
   renderLixo();
@@ -1480,6 +1488,22 @@ async function buscarClima(){
 buscarClima();setInterval(buscarClima,18e5);
 addEventListener("online",buscarClima);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)buscarClima()});
+
+// Resumo do dia no Início
+function renderResumo(){
+  const h=dia(),linha=(ic,titulo,sub,ok,tipo,i)=>`<div class="step-item"><span>${ic}</span><div class="step-txt${ok?" done":""}"><b>${esc(titulo)}</b><span>${esc(sub)}</span></div>${tipo?`<button class="chk-btn${ok?" on":""}" data-rs="${tipo}" data-id="${esc(i)}" aria-label="Concluir">${ok?"✓":""}</button>`:""}</div>`;
+  $("#rs-ag").innerHTML=doDia(h).map(x=>{const t=x.tipo==="tarefa";return linha(t?"✅":TIPOS[x.tipo]||"📌",x.t,x.h||"Sem horário",t&&(x.r?(x.feitas||[]).includes(h):x.ok),t?"tarefa":"",x.id)}).join("")||'<p class="soft">Nada marcado para hoje ♡</p>';
+  $("#rs-rem").innerHTML=[...(S.rem||[])].sort((a,b)=>a.h.localeCompare(b.h)).map(m=>linha("💊",m.t,m.h,m.ok===h,"rem",m.id)).join("")||'<p class="soft">Nenhum remédio cadastrado.</p>';
+  $("#rs-passo").hidden=!S.rotina.some(x=>!feitos().includes(x.id));
+}
+$("#resumo").onclick=e=>{
+  const b=e.target.closest("button");if(!b||!pronto)return;
+  if(b.id==="rs-passo"){const x=S.rotina.find(v=>!feitos().includes(v.id));if(x)S.feito={d:dia(),ids:[...feitos(),x.id]}}
+  else if(b.dataset.rs==="tarefa")marcar(S.tarefas.find(v=>v.id===b.dataset.id),dia());
+  else if(b.dataset.rs==="rem"){const m=S.rem.find(v=>v.id===b.dataset.id);m.ok=m.ok===dia()?"":dia()}
+  else return;
+  feito();
+};
 
 // Lembretes
 async function notificar(txt){
@@ -1868,7 +1892,7 @@ $("#rx-timer").onclick=()=>{
 };
 
 // Tela inicial
-const BLOCOS={enfeites:"Meus adesivos",humor:"Como estou",foto:"Foto e progresso",atalhos:"Atalhos",frase:"Frase",lembrancas:"Neste dia",passo:"Próximo passo"};
+const BLOCOS={passo:"Resumo do dia",enfeites:"Meus adesivos",humor:"Como estou",foto:"Foto e progresso",atalhos:"Atalhos",frase:"Frase",lembrancas:"Neste dia"};
 const ATALHOS={sos:["💗","Mente &<br>Pausa","pink"],rotina:["🪷","Rotina &<br>Corpo","lilac"],foco:["⏳","Foco &<br>Timer","yellow"],diario:["📔","Diário &<br>Notas","mint"],agenda:["📌","Minha<br>agenda","pink"],habitos:["🌱","Meus<br>hábitos","mint"],memorias:["📷","Minhas<br>memórias","lilac"],relax:["☁️","Relaxar","yellow"]};
 function lista(chave,todos,padrao){
   const c=S.casa?.[chave];if(!c)return Object.keys(todos).map(k=>[k,padrao.includes(k)]);

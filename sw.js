@@ -1,4 +1,4 @@
-const CACHE = 'meu-cantinho-v17';
+const CACHE = 'meu-cantinho-v18';
 const SONS_CACHE = 'meu-cantinho-sons-v1'; // mude o número só se trocar algum áudio
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './my-melody.jpeg'];
 const SONS = ['chuva','mar','floresta','vento','trovoes','telhado','janela','passaros','lareira','cafeteria','ventilador','branco'].map(n => `./${n}.mp3`);
