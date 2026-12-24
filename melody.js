@@ -611,3 +611,54 @@ gaveta.addEventListener("click",e=>{if(e.target.closest("button"))abrir(false)})
 box.prepend(conversa,curio,mais);box.append(gaveta);
 document.head.insertAdjacentHTML("beforeend","<style>#bi-mais [hidden]{display:none!important}</style>");
 })();
+
+// ── Chuva na janela e enfeites de data ──
+(()=>{
+const svg=document.querySelector("#qt"),card=document.querySelector("#bicho");if(!svg||!card)return;
+const NS="http://www.w3.org/2000/svg";
+const grupo=(pai,html,antes=null)=>{const g=document.createElementNS(NS,"g");g.innerHTML=html;g.style.pointerEvents="none";pai.insertBefore(g,antes);return g};
+document.head.insertAdjacentHTML("beforeend",`<style>
+#qt .gota{animation:cai .8s linear infinite}@keyframes cai{from{transform:translateY(-24px)}to{transform:translateY(24px)}}
+#qt .pisca{animation:pisca 2.4s ease-in-out infinite}@keyframes pisca{50%{opacity:.35}}
+#bicho.chovendo .ceu:not(circle){fill:#9aa9c4}#bicho.chovendo[data-ceu=noite] .ceu{fill:#343257}#bicho.chovendo .sol,#bicho.chovendo .lua{display:none}
+@media(prefers-reduced-motion:reduce){#qt .gota,#qt .pisca{animation:none}}
+</style>`);
+
+// chuva: desenhada por dentro do vidro, atrás da moldura
+const janela=svg.querySelector(".janela"),moldura=janela?.querySelector("path");
+let chuva=null;
+if(moldura){
+  let gotas="";for(let i=0;i<30;i++){const x=44+(i*23)%62,y=(i*17)%72-4;gotas+=`<path class="gota" style="animation-delay:-${(i%8)/10}s" d="M${x} ${y}l-2 8" stroke="#eef6ff" stroke-width="1.6" stroke-linecap="round" fill="none"/>`}
+  chuva=grupo(moldura.parentNode,`<clipPath id="vidro"><rect x="40" y="20" width="68" height="48" rx="4"/></clipPath><g clip-path="url(#vidro)">${gotas}</g>`,moldura);
+}
+
+// enfeites
+const L='stroke="#8a5a62" stroke-width="1.2" stroke-linejoin="round"';
+const lampadas=[[55,84],[80,73],[105,62],[130,49],[155,35],[180,23],[205,36],[230,49],[255,62],[280,74],[305,86]].map(([x,y],i)=>`<circle class="pisca" style="animation-delay:-${(i%3)*.8}s" cx="${x}" cy="${y+9}" r="4" fill="${["#ff6b6b","#ffd66b","#6fcf97"][i%3]}" ${L}/>`).join("");
+const balao=(x,y,c)=>`<path d="M${x} ${y+14}q-6 16 2 34" fill="none" ${L}/><ellipse cx="${x}" cy="${y}" rx="11" ry="14" fill="${c}" ${L}/>`;
+const abobora=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.8}" fill="#ff9a3d" ${L}/><ellipse cx="${x}" cy="${y}" rx="${r*.45}" ry="${r*.8}" fill="none" ${L}/><path d="M${x} ${y-r*.8}q0-6 5-7" fill="none" stroke="#5d8a4a" stroke-width="3" stroke-linecap="round"/><path d="M${x-r*.5} ${y-r*.2}l3-4 3 4zM${x+r*.2} ${y-r*.2}l3-4 3 4zM${x-r*.45} ${y+r*.25}q${r*.45} ${r*.35} ${r*.9} 0z" fill="#5a3320"/>`;
+const morcego=(x,y)=>`<path d="M${x} ${y}q-7-8-18-2q6 1 6 7q6-4 12 2q6-6 12-2q0-6 6-7q-11-6-18 2z" fill="#4b3a5c"/>`;
+const FESTAS={
+  natal:{fala:"Feliz Natal! Enfeitei o nosso cantinho 🎄",desenho:lampadas+
+    `<rect x="287" y="212" width="8" height="12" fill="#9b6b4a" ${L}/><path d="M291 140l-17 28h8l-20 25h11l-22 23h80l-22-23h11l-20-25h8z" fill="#5fae7a" ${L}/><path d="M291 128l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#ffd66b" ${L}/>`+
+    [[283,166,"#ff6b6b"],[299,182,"#ffd66b"],[276,194,"#fff"],[305,205,"#ff9ebb"],[268,210,"#ffd66b"]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="4" fill="${c}" ${L}/>`).join("")+
+    `<rect x="247" y="218" width="20" height="16" fill="#e86b7f" ${L}/><path d="M257 218v16M247 226h20" stroke="#fff" stroke-width="3"/>`},
+  halloween:{fala:"Buu! Hoje o cantinho está de Halloween 🎃",desenho:morcego(95,48)+morcego(226,26)+morcego(303,66)+abobora(292,206,20)+abobora(262,224,13)+abobora(70,208,15)},
+  niver:{fala:"Feliz aniversário! Hoje o dia é seu 🎂",desenho:balao(52,100,"#ff9ebb")+balao(72,80,"#c3b0f2")+balao(308,104,"#ffd66b")+balao(290,86,"#9fd8c0")+
+    `<ellipse cx="284" cy="230" rx="32" ry="8" fill="#fff" ${L}/><path d="M258 207v22q26 10 52 0v-22z" fill="#ffc7da" ${L}/><ellipse cx="284" cy="207" rx="26" ry="8" fill="#fff0f5" ${L}/><path d="M284 205v-17" stroke="#7fb8ff" stroke-width="4"/><path class="pisca" d="M284 174q7 9 0 13q-7-4 0-13z" fill="#ffb23d"/>`}
+};
+const festaDeHoje=()=>{const a=new Date(),m=a.getMonth()+1,d=a.getDate();return m===12&&d<=26?"natal":m===10&&d>=25?"halloween":m===9&&d===13?"niver":""};
+let enfeite=null,atual=null,avisouChuva=false,avisouFesta="";
+function atualizar(){
+  const f=festaDeHoje();
+  if(f!==atual){enfeite?.remove();enfeite=f?grupo(svg,FESTAS[f].desenho):null;atual=f}
+  let c=null;try{c=JSON.parse(localStorage.getItem("clima"))}catch(e){}
+  const chove=!!c&&Date.now()-c.em<72e5&&(c.cod>=51&&c.cod<=67||c.cod>=80&&c.cod<=82||c.cod>=95);
+  card.classList.toggle("chovendo",chove);if(chuva)chuva.style.display=chove?"":"none";
+  if(!chove)avisouChuva=false;
+  if(!pronto||document.hidden)return;
+  if(f&&avisouFesta!==f){avisouFesta=f;reagir("feliz",FESTAS[f].fala,"✨","pula")}
+  else if(chove&&!avisouChuva){avisouChuva=true;reagir("calma","Está chovendo em BH. Se for sair, leva o guarda-chuva ☔","☔","pula")}
+}
+setTimeout(atualizar,2500);setInterval(atualizar,10000);
+})();
