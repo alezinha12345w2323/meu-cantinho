@@ -471,3 +471,172 @@ const tudo=[...Object.values(PAPOS).flatMap((l,i)=>l===PAPOS.papo?[]:l),...cap.m
 document.querySelector("#bi-curio").onclick=()=>reagir("feliz","💡 "+proxima("tudo2",tudo),"💡","pula");
 
 })();
+
+// Coelhinha mais falante: curiosidades novas, falas e respostas ao que é escrito.
+(()=>{
+const q=s=>s.trim().split("\n");
+const novas=q(`Um dia em Vênus é mais longo que um ano de Vênus.
+Saturno é menos denso que a água.
+A luz do Sol leva cerca de 8 minutos para chegar à Terra.
+A Lua se afasta da Terra cerca de 4 centímetros por ano.
+Marte tem o Monte Olimpo, o maior vulcão conhecido do Sistema Solar.
+Netuno foi previsto por cálculos antes de ser observado.
+Lontras-marinhas às vezes dormem de patas dadas para não se separar.
+Polvos têm três corações e sangue azul.
+Coelhos pulam e giram no ar quando estão felizes.
+Os dentes dos coelhos crescem a vida inteira.
+Coelhos conseguem dormir de olhos abertos.
+As abelhas dançam para contar onde há flores.
+Vacas costumam ter companheiras preferidas.
+Cavalos-marinhos machos carregam os filhotes.
+Flamingos ficam rosados por causa dos pigmentos do que comem.
+Pinguins-gentoo oferecem pedrinhas na hora de formar ninho.
+Os corvos conseguem reconhecer rostos humanos.
+Botanicamente, a banana é uma baga e o morango não.
+Os pontinhos do morango são os verdadeiros frutos.
+Girassóis jovens acompanham o Sol ao longo do dia.
+O bambu está entre as plantas que crescem mais rápido.
+O ipê costuma florir na estação seca, muitas vezes sem folhas.
+A cerejeira é um símbolo da passagem do tempo no Japão.
+O mel bem guardado pode durar muitíssimo tempo.
+A baunilha vem de uma orquídea.
+O chocolate é feito das sementes do cacau.
+O chá verde e o chá preto vêm da mesma planta.
+O pão de queijo leva polvilho, que vem da mandioca.
+Belo Horizonte foi inaugurada em 1897, já planejada para ser capital.
+A Pampulha, em BH, é Patrimônio Mundial da UNESCO.
+Machado de Assis foi o primeiro presidente da Academia Brasileira de Letras.
+Carolina Maria de Jesus escreveu Quarto de Despejo a partir de seus diários.
+Frankenstein foi publicado quando Mary Shelley tinha 20 anos.
+Agatha Christie trabalhou com remédios e venenos durante a guerra.
+A escrita em braille usa combinações de até seis pontos.
+Os primeiros filmes de cinema não tinham som gravado.
+No anime, muitas cenas repetem desenhos para dar ritmo e poupar trabalho.
+Mangá japonês costuma ser lido da direita para a esquerda.
+My Melody é uma personagem da Sanrio, criada nos anos 1970.
+A Kuromi ficou conhecida como a rival travessa da My Melody.
+O cérebro continua ativo durante o sono e ajuda a fixar memórias.
+Cheiros podem despertar lembranças muito vívidas.
+Dar nome a um sentimento pode ajudar a lidar com ele.
+Pausas curtas ajudam a manter a atenção.
+Explicar algo com suas palavras ajuda a aprender.
+Revisar em dias espaçados costuma funcionar melhor que estudar tudo de uma vez.
+O cheiro de chuva na terra tem nome: petricor.
+Um arco-íris completo é um círculo; do chão vemos só parte.
+Cada floco de neve costuma ter seis lados.
+O oceano guarda a maior parte da água da Terra.`);
+const ini=q(`Oi, oi!
+Psiu!
+Com um lacinho:
+Ajeitando o capuz:
+Do meu cantinho:
+Bem quietinha:
+Com carinho:
+Entre uma mordida de bolo e outra:
+Pulando até aqui:
+Segurando uma florzinha:
+Na minha almofada:
+Olhando as nuvens:
+Fazendo um chá:
+Balançando as orelhas:
+Com voz baixinha:
+Abrindo meu diário:
+Dobrando um bilhetinho:
+Perto da janela:
+Sorrindo:
+Antes de cochilar:
+Arrumando a estante:
+Regando as plantinhas:
+Com um morango na pata:
+Só um recadinho:
+De mansinho:
+Sem pressa:
+Debaixo da cobertinha:
+Colando um adesivo:
+Amarrando uma fita:
+Do tapete:
+Toda rosinha:
+Guardando um segredo bom:
+Acenando:`);
+const fim=q(`gostei de te ver.
+pode ficar em silêncio comigo.
+uma coisa de cada vez.
+já bebeu água?
+seu ritmo é o seu ritmo.
+o que te deixou curiosa hoje?
+quer me contar algo bom?
+pequeno também conta.
+você pode descansar.
+que tal soltar os ombros?
+não precisa responder agora.
+escolhe a tarefa mais levinha.
+um som de chuva cairia bem?
+pode pedir um tempo.
+o barulho está incomodando? dá para diminuir.
+já comeu alguma coisa?
+quer plantar uma árvore comigo?
+tudo bem mudar de plano.
+a luz está confortável para você?
+seu interesse favorito é bem-vindo aqui.
+não precisa ser perfeito.
+escrever ajuda a organizar as ideias.
+dá para dividir em passinhos.
+respira no seu tempo.
+descansar não precisa ser merecido.
+seu cantinho te espera.
+que livro ou anime anda te fazendo companhia?
+pode dizer não com gentileza.
+uma pausa também é um plano.
+roupa confortável faz diferença.
+hoje dá para ir devagarinho.
+sou toda orelhas.`);
+PAPOS.papo.push(...ini.flatMap(a=>fim.map(b=>a+" "+(/:$/.test(a)?b:b[0].toUpperCase()+b.slice(1)))));
+
+const TEMAS=[
+ ["sobrecarga","sobrecarreg|sobrecarga|barulh|crise|muita gente|shutdown|meltdown",["Parece muita coisa de uma vez. Menos luz e menos som podem ajudar.","Não precisa conversar agora. O botão do coração no topo abre sua pausa."]],
+ ["social","vergonha|ligacao|telefonar|apresentacao|falar com|pessoas|festa",["Situações com gente podem cansar muito. Vale planejar uma saída tranquila.","Se ajudar, escreva antes o que quer dizer. Mensagem também vale."]],
+ ["ansiedade","ansios|ansiedade|nervos|preocupad|medo",["Vamos olhar só o próximo passinho?","Quer soltar o ar devagar comigo? Só se for confortável."]],
+ ["tristeza","triste|chorei|chorar|sozinha|saudade",["Sinto muito que esteja pesado. Pode escrever no seu tempo.","Se quiser companhia, dá para mandar um recadinho a alguém de confiança."]],
+ ["cansaco","cansad|exaust|sono|dormi mal",["Seu corpo está pedindo calma. O que pode ficar para depois?","Hoje o essencial já é bastante."]],
+ ["raiva","raiva|irritad|injust",["Isso irritou mesmo. Uma pausa antes de responder pode ajudar."]],
+ ["estudo","estud|prova|faculdade|escola|aula|trabalho",["Que tal um bloco de 5 minutinhos no ipê?","Comece pela parte mais fácil. Ela abre caminho."]],
+ ["conquista","consegui|terminei|passei|venci|orgulh",["Você conseguiu! Vale guardar nas suas conquistas. 🏆","Que notícia boa! Estou batendo palminhas."]],
+ ["alegria","feliz|amei|ameii|alegr|animad",["Que gostoso ler isso! 🎀","Quer guardar isso como coisinha boa?"]],
+ ["historias","livro|li |anime|manga|serie|filme",["Quero saber: qual personagem você mais gostou?","Coloca na estante para a gente lembrar onde parou."]],
+ ["comida","comi|bolo|cafe|almoc|jantar",["Hum! Espero que tenha sido gostoso.","Comidinha favorita deixa o dia mais macio."]]];
+const limpa=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const RISCO=/suicid|me matar|quero morrer|queria morrer|me cortar|me machucar|tirar (a )?minha (propria )?vida|nao (aguento|quero) mais viver|sumir do mundo/;
+function ler(texto){
+  const t=limpa(texto);
+  if(RISCO.test(t))return {risco:true};
+  const tema=TEMAS.find(([n,r])=>{const m=t.match(new RegExp("\\b("+r+")"));return m&&!(/alegria|conquista/.test(n)&&/\b(nao|nunca|nem)\b[^.!?]{0,15}$/.test(t.slice(0,m.index)))});
+  return tema?{fala:proxima("tema"+tema[0],tema[2])}:null;
+}
+function apoio(){
+  const c=S.info?.contato;
+  document.querySelector("#aviso-txt").textContent="Sinto muito que esteja tão difícil. Você merece ajuda de uma pessoa agora.\nCVV: ligue 188 ou use o chat em cvv.org.br. Em perigo imediato, ligue 192 (SAMU)."+(c?"\nSeu contato de confiança: "+c:"")+"\nSe falar for difícil, mande a alguém: “Não estou bem, fica comigo?”";
+  document.querySelector("#aviso").hidden=false;scrollTo(0,0);
+}
+
+const card=document.querySelector("#bicho");if(!card)return;
+const area=document.createElement("div");
+area.innerHTML=`<form style="margin-top:10px"><input class="grow" type="text" placeholder="Me conta alguma coisa…" aria-label="Contar para a coelhinha"><button class="btn">Contar</button></form><label class="soft"><input type="checkbox"> Reagir ao meu diário e notas</label>`;
+card.append(area);
+const form=area.querySelector("form"),campo=form.querySelector("input"),chk=area.querySelector("[type=checkbox]");
+const diz=f=>reagir("feliz",f,"💗","pula");
+form.onsubmit=e=>{e.preventDefault();if(!campo.value.trim())return;const r=ler(campo.value);campo.value="";
+  if(r?.risco){diz("Estou levando a sério. Veja o recado no topo.");apoio()}else diz(r?.fala||proxima("ouvi",["Estou ouvindo. Quer contar mais?","Obrigada por me contar.","Entendi. Posso ficar aqui com você."]))};
+const liga=()=>pronto&&S.coelhaLe!==false;
+chk.checked=true;setTimeout(()=>{chk.checked=S.coelhaLe!==false},1500);
+chk.onchange=()=>{if(!pronto)return;S.coelhaLe=chk.checked;pendente="";salvar()};
+// O que vem do diário não é copiado nem guardado: fica só o tema, até voltar ao Início.
+let pendente="";
+document.addEventListener("change",e=>{
+  if(!e.target.matches('#ed-texto,[data-i="notas"],#hum-obs')||!liga())return;
+  const r=ler(e.target.value);if(r?.risco)apoio();else if(r)pendente=r.fala;
+});
+document.addEventListener("click",e=>{if(pendente&&e.target.closest('[data-go="hoje"]')){diz(pendente);pendente=""}});
+
+const antes=document.querySelector("#bi-curio").onclick;let vez=0;
+document.querySelector("#bi-curio").onclick=e=>{vez++%2?antes(e):reagir("feliz","💡 "+proxima("novas",novas),"💡","pula")};
+})();
