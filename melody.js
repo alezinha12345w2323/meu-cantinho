@@ -1,4 +1,10 @@
 // Falas, curiosidades e receitas. Carregar depois de curiosidades.js.
+// ── Falas, curiosidades e adivinhas extras ──
+PAPOS.papo.push(...['Oi de novo! Meu capuz e eu estávamos esperando ♡', 'Arrumei a almofada do seu lado. Pode vir.', 'Hoje eu escolhi ficar fofinha e tranquila. Quer também?', 'Se o dia foi barulhento, aqui pode ser baixinho.', 'Guardei a parte mais macia do cobertor pra você.', 'Você chegou e o quartinho ficou mais alegre!', 'Vamos inventar uma nuvem em formato de coelho?', 'Eu contei as estrelinhas e perdi a conta, hihi.', 'Seu desenho torto também merece moldura 🎨', 'Posso ser sua plateia enquanto você desenha?', 'Deixei um morango imaginário na sua mesa 🍓', 'Se quiser só olhar o quarto, eu fico quietinha.', 'Hoje vale comemorar até copo de água!', 'Ai, que vontade de um chazinho com você.', 'Seu jeito de gostar das coisas é tão bonito.', 'Pode falar do seu assunto favorito quantas vezes quiser ♡', 'Fiz um lacinho no dia de hoje pra ele ficar mais doce.', 'Tem dia de correr e dia de ficar de meinha.', 'Eu gosto quando você volta, mesmo que rapidinho.', 'Um abraço apertado ou bem levinho? Você escolhe.', 'Se cansou, encosta aqui um pouquinho ☁️', 'Vamos alongar as patinhas? Digo, os braços!', 'Olhos cansados? Olha pra bem longe comigo.', 'Que tal separar uma roupa bem confortável?', 'Uma gaveta arrumada já é uma vitória.', 'Não sei fazer tudo, mas sei fazer companhia.', 'Hoje você pode ser gentil com o seu ritmo.', 'Ouvi dizer que rabisco espanta o tédio.', 'Se mudar o plano, a gente faz um plano novo.', 'Cinco minutinhos de capricho e pronto!', 'Seu cantinho não exige nada de você.', 'Psiu… você fez bem em parar um pouco.', 'Que cheirinho te lembra um dia bom?', 'Vou guardar essa tarde no meu potinho de memórias.', 'A noite pede luz baixa e coração calminho 🌙', 'Bom descanso combina com cobertinha.', 'Quer dar um nome pra plantinha do quarto?', 'Eu voto em um lanche gostoso agora.', 'Hoje o marrom do chocolate e o meu rosa combinaram!', 'Sem pressa: até bolo precisa de tempo no forno.', 'Um pouquinho por dia vira um montão.', 'Se travar, comece pelo passo mais bobinho.', 'Você não precisa sorrir pra ficar aqui.', 'Gostei de te ver. Só isso mesmo ♡', 'Vamos ver aquele episódio confortinho de novo?', 'Cuidado com o degrau e com a autocrítica, hihi.', 'Separei um adesivo imaginário: nota mil pra sua tentativa!', 'Lembra de piscar enquanto olha a telinha ✨', 'Seu silêncio também é bem-vindo aqui.', 'Toc toc! Entrega de carinho para você 💗']);
+PAPOS.animacao=['Na animação, um segundo de cinema pode pedir até 24 desenhos diferentes.', 'Animadores costumam gravar a si mesmos para estudar um movimento.', 'Uma paleta de cores própria ajuda cada personagem a ser reconhecido.', 'O arco é um princípio da animação: muitos movimentos naturais fazem curvas.', 'A ação secundária, como o balanço de um laço, enriquece o movimento principal.', 'Exagerar um pouco a pose deixa a emoção mais clara na tela.', 'No 3D, o rig é o esqueleto digital que permite mover o personagem.', 'Color script é um mapa das cores e do clima de um filme inteiro.', 'O timing muda a sensação de peso: algo pesado costuma demorar a arrancar e a parar.', 'Cenários de animação são muitas vezes pintados por artistas especializados.'];
+PAPOS.animais_extra=['Os gatos ronronam em várias situações, não só quando estão contentes.', 'Cães costumam se espreguiçar com o bumbum para cima como convite para brincar.', 'As vacas passam muitas horas do dia ruminando.', 'Os cavalos mexem as orelhas na direção do que chama a atenção deles.', 'Corujas engolem presas pequenas e depois regurgitam pelotas com ossos e pelos.', 'Os pinguins se amontoam para se aquecer no frio intenso.', 'Os polvos conseguem passar por aberturas bem pequenas, pois não têm ossos.', 'As tartarugas não têm dentes, têm um bico.', 'Os coelhos esfregam o queixo em objetos para deixar seu cheiro.', 'As girafas dormem pouco, muitas vezes em cochilos curtos.', 'Os esquilos usam a cauda como cobertor.', 'As baleias-jubarte às vezes fazem cortinas de bolhas para cercar o alimento.'];
+PAPOS.psicologia_extra=['Dividir a atenção entre muitas telas pode deixar o cansaço maior.', 'Ter previsibilidade ajuda muita gente a se sentir segura.', 'Um objeto de conforto pode ajudar adultos também, não só crianças.', 'Anotar uma preocupação pode tirar um pouco do peso de lembrar dela.', 'Celebrar pequenos avanços ajuda a manter a motivação.', 'Fome, sono e dor mexem com o humor mais do que a gente nota.'];
+PAPOS.arte_extra=['Um desenho pode começar pelo que você acha mais divertido, não há regra única.', 'Papel com textura muda bastante o efeito do lápis de cor.', 'Na aquarela, um pouco de sal no papel molhado cria manchas parecidas com estrelas.', 'A borracha macia, tipo limpa-tipos, ajuda a clarear o grafite sem ferir o papel.', 'Repetir o mesmo personagem várias vezes ensina muito sobre proporção.', 'Um fundo simples ajuda o personagem a aparecer.'];
 (()=>{
 const box=document.querySelector("#bi-mais");if(!box)return;
 document.head.insertAdjacentHTML("beforeend","<style>#bi-fala{white-space:pre-line}#bi-mais{flex-wrap:wrap}</style>");
@@ -485,10 +491,10 @@ function respirar(){
 }
 
 const presente=()=>pergunta("Um presente? Pra mim?! O que é?",[
-  ["🍰 Bolo",["Bolo de amêndoas?! Vou dividir: metade é sua.","Nham! Ficou uma delícia, hihi."]],
-  ["🌷 Flor",["Que flor linda! Vou colocar num copinho.","Vou prender no meu capuz!"]],
-  ["🎀 Laço",["Ficou bom em mim? Diz que sim!","Vou usar hoje o dia inteiro."]],
-  ["💌 Cartinha",["Vou guardar na minha caixinha especial.","Li com o coração quentinho."]]
+  ["🍰 Bolo",["Bolo de amêndoas?! Vou dividir: metade é sua.","Nham! Ficou uma delícia, hihi.","Guardei um pedacinho para mais tarde 🍰"]],
+  ["🌷 Flor",["Que flor linda! Vou colocar num copinho.","Vou prender no meu capuz!","Cheirosa! Igual dia de jardim 🌷"]],
+  ["🎀 Laço",["Ficou bom em mim? Diz que sim!","Vou usar hoje o dia inteiro.","Agora estou toda arrumadinha 🎀"]],
+  ["💌 Cartinha",["Vou guardar na minha caixinha especial.","Li com o coração quentinho.","Vou ler de novo antes de dormir 💌"]]
 ].map(([n,l])=>[n,()=>fala(um(n,l),n.split(" ")[0],"carinho")]));
 
 let eu=0,ela=0;
@@ -509,7 +515,15 @@ Qual rio nasce na Serra da Canastra?|São Francisco|Tietê|Doce
 Quantos lados costuma ter um floco de neve?|6|5|8
 Qual ave voa para trás?|Beija-flor|Tucano|Coruja
 Em que ano BH foi inaugurada?|1897|1922|1960
-Qual é o menor país do mundo?|Vaticano|Mônaco|Malta`.split("\n").map(l=>l.split("|"));
+Qual é o menor país do mundo?|Vaticano|Mônaco|Malta
+Quantas patas tem uma aranha?|8|6|10
+Qual mamífero voa de verdade?|Morcego|Esquilo|Pinguim
+Que animal tem o sangue azulado?|Polvo|Golfinho|Coelho
+Quantos quadros por segundo são padrão no cinema?|24|10|60
+Que cor surge ao misturar tinta azul e amarela?|Verde|Roxo|Laranja
+O que a lagarta vira?|Borboleta ou mariposa|Libélula|Joaninha
+Qual ave não voa e nada muito bem?|Pinguim|Gaivota|Pato
+De que é feito o chifre do rinoceronte?|Queratina|Marfim|Pedra`.split("\n").map(l=>l.split("|"));
 const adivinha=()=>{const [p,c,...e]=um("adv",ADV);
   pergunta(p,[c,...e].sort(()=>Math.random()-.5).map(o=>[o,()=>pergunta(o===c?"Acertou! Que orgulho! ✨":`Quase! Era ${c}.`,[["Outra",adivinha],["Chega",()=>fala("Foi divertido aprender com você ♡")]])]));
 };
@@ -661,4 +675,13 @@ function atualizar(){
   else if(chove&&!avisouChuva){avisouChuva=true;reagir("calma","Está chovendo em BH. Se for sair, leva o guarda-chuva ☔","☔","pula")}
 }
 setTimeout(atualizar,2500);setInterval(atualizar,10000);
+})();
+
+// ── Clima como etiqueta no quarto ──
+(()=>{
+const card=document.querySelector("#bicho"),clima=document.querySelector("#clima");if(!card||!clima)return;
+document.head.insertAdjacentHTML("beforeend","<style>#clima{display:none!important}#cl-chip{position:absolute;top:56px;left:10px;display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:var(--card);color:var(--ink);font-size:.8rem;font-weight:800;box-shadow:0 3px 10px rgba(94,59,55,.12);pointer-events:none}#cl-chip svg{width:1.1em;height:1.1em}</style>");
+const chip=document.createElement("div");chip.id="cl-chip";card.append(chip);
+const copiar=()=>{const t=(document.querySelector("#cl-temp")?.textContent||"").replace("·","").trim();chip.hidden=!t;const html=(document.querySelector("#cl-ic")?.innerHTML||"")+"<span>"+t.replace(/[<>&]/g,"")+"</span>";if(chip.innerHTML!==html)chip.innerHTML=html};
+new MutationObserver(copiar).observe(clima,{subtree:true,childList:true,characterData:true});copiar();
 })();
