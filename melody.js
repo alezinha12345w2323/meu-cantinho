@@ -613,11 +613,14 @@ const achar=ini=>[...box.querySelectorAll("button")].find(b=>b.textContent.start
 const curio=document.querySelector("#bi-curio"),conversa=achar("🎀"),arte=achar("🎨");
 if(!curio||!conversa)return;
 conversa.textContent="💬 Conversar";
-// as curiosidades de arte entram no mesmo botão
-if(arte){const antes=curio.onclick;let n=0;curio.onclick=e=>n++%4===3?arte.onclick(e):antes(e);arte.hidden=true}
+// curiosidades, arte, receitas, ideias de prato e dicas de arte saem do mesmo botão, alternando
+const extras=["🍳","🎨","💭","✏"].map(achar).filter(Boolean);
+const antes=curio.onclick;let n=0;
+curio.onclick=e=>{const i=n++;return i%2&&extras.length?extras[((i-1)/2)%extras.length].onclick(e):antes(e)};
+extras.forEach(b=>b.hidden=true);
 const gaveta=document.createElement("div");gaveta.className="linha";gaveta.hidden=true;
 gaveta.style.cssText="flex-wrap:wrap;width:100%;margin-top:0";
-for(const ini of ["🌷","🎁","✂","❓","🍳","💭","✏"]){const b=achar(ini);if(b)gaveta.append(b)}
+for(const ini of ["🌷","🎁","✂","❓"]){const b=achar(ini);if(b)gaveta.append(b)}
 const mais=document.createElement("button");mais.type="button";
 const abrir=sim=>{gaveta.hidden=!sim;mais.textContent=sim?"✕ Fechar":"✨ Mais";mais.setAttribute("aria-expanded",sim)};
 mais.onclick=()=>abrir(gaveta.hidden);abrir(false);
@@ -644,6 +647,7 @@ let chuva=null;
 if(moldura){
   let gotas="";for(let i=0;i<30;i++){const x=44+(i*23)%62,y=(i*17)%72-4;gotas+=`<path class="gota" style="animation-delay:-${(i%8)/10}s" d="M${x} ${y}l-2 8" stroke="#eef6ff" stroke-width="1.6" stroke-linecap="round" fill="none"/>`}
   chuva=grupo(moldura.parentNode,`<clipPath id="vidro"><rect x="40" y="20" width="68" height="48" rx="4"/></clipPath><g clip-path="url(#vidro)">${gotas}</g>`,moldura);
+  chuva.style.display="none";
 }
 
 // enfeites
@@ -674,7 +678,7 @@ function atualizar(){
   if(f&&avisouFesta!==f){avisouFesta=f;reagir("feliz",FESTAS[f].fala,"✨","pula")}
   else if(chove&&!avisouChuva){avisouChuva=true;reagir("calma","Está chovendo em BH. Se for sair, leva o guarda-chuva ☔","☔","pula")}
 }
-setTimeout(atualizar,2500);setInterval(atualizar,10000);
+atualizar();setTimeout(atualizar,2500);setInterval(atualizar,10000);
 })();
 
 // ── Clima como etiqueta no quarto ──
