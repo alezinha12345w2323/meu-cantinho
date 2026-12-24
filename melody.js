@@ -791,3 +791,31 @@ aba.querySelector("#fr")?.closest(".card").querySelector(":scope>b")?.remove();
 const bicho=document.querySelector("#bicho");
 if(bicho){const a=document.createElement("button");a.type="button";a.id="rt-atalho";a.className="btn";a.textContent="🌷 Minha rotina";a.onclick=()=>go("rotina");(bicho.closest("[data-bloco]")||bicho).after(a)}
 })();
+
+// ── Bem-estar mais fofo: carinhas simples por emoção e resumo do mês ──
+(()=>{
+const cal=document.querySelector("#mood-cal"),graf=document.querySelector("#hum-graf");if(!cal||!graf)return;
+const boca={bem:"<path d='M13 22q7 9 14 0z' fill='#5e3b37'/>",ok:"<path d='M14 23q6 5 12 0' fill='none'/>",cansado:"<ellipse cx='20' cy='25' rx='3' ry='3.500' fill='#5e3b37'/>",cheio:"<path d='M13 26q3.500-5 7 0t7 0' fill='none'/>"};
+const olhos={bem:"<path d='M10 17q3-5 6 0M24 17q3-5 6 0' fill='none'/>",ok:"<circle cx='13' cy='16' r='2.200' fill='#5e3b37'/><circle cx='27' cy='16' r='2.200' fill='#5e3b37'/>",cansado:"<path d='M10 16h6M24 16h6' fill='none'/>",cheio:"<path d='M10 13l6 3-6 3M30 13l-6 3 6 3' fill='none'/>"};
+const cor={bem:"#ffc2d4",ok:"#d8ccff",cansado:"#ffe3a8",cheio:"#bfe0fb"};
+const nome={bem:"Feliz",ok:"Calma",cansado:"Cansaço",cheio:"Sobrecarga"};
+const face=k=>"url(\"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' stroke='#5e3b37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='20' cy='20' r='18' fill='${cor[k]}'/><circle cx='9' cy='23' r='3' fill='#ff8fb0' opacity='.6' stroke='none'/><circle cx='31' cy='23' r='3' fill='#ff8fb0' opacity='.6' stroke='none'/>${olhos[k]}${boca[k]}</svg>`)+"\")";
+let css=`#mood-cal .mood-day{border-radius:50%;aspect-ratio:1;position:relative;border:2px dashed var(--pink-light);background-color:transparent}
+#mood-cal .mood-day:empty{border:0}
+#hum-graf,#hum-graf+*{display:none!important}
+#hum-bolhas{display:flex;justify-content:space-between;gap:6px;text-align:center;margin-top:8px}
+#hum-bolhas div{flex:1;font-size:.74rem;font-weight:800;color:var(--soft)}
+#hum-bolhas i{display:block;width:48px;height:48px;margin:0 auto 4px;background-size:contain;background-repeat:no-repeat}
+#hum-bolhas b{display:block;font-size:1.1rem;color:var(--ink)}
+[data-tab=progresso] .week-prog-card,[data-tab=progresso] #pg-abas~.card{border:2px solid var(--pink-light);border-radius:28px}
+#week-bar{background:repeating-linear-gradient(45deg,#ff9ebb 0 10px,#ffc2d4 10px 20px)!important}
+.mood-legend{display:none!important}`;
+for(const k in cor)css+=`#mood-cal .mood-day.m-${k}{border:0;color:transparent;background:${face(k)} center/100% no-repeat!important}`;
+document.head.insertAdjacentHTML("beforeend",`<style>${css}</style>`);
+const bolhas=document.createElement("div");bolhas.id="hum-bolhas";
+graf.before(bolhas);
+const contar=()=>{const html=Object.keys(cor).map(k=>{const n=cal.querySelectorAll(".m-"+k).length;return `<div><i></i><b>${n}</b>${nome[k]}</div>`}).join("");
+  if(bolhas.dataset.v===html)return;bolhas.dataset.v=html;bolhas.innerHTML=html;
+  [...bolhas.querySelectorAll("i")].forEach((i,x)=>i.style.backgroundImage=face(Object.keys(cor)[x]))};
+new MutationObserver(contar).observe(cal,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});contar();
+})();
