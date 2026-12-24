@@ -523,3 +523,71 @@ setInterval(()=>{
   pergunta(um("puxa",["Psiu… quer brincar um pouquinho?","Ei, lembrei de você! O que vamos fazer?","Minhas orelhinhas querem companhia."]),[["✂️ Jokenpô",jokenpo],["❓ Adivinha",adivinha],["🌷 Contar como estou",humor],["Agora não",()=>fala("Tudo bem, fico quietinha aqui ♡")]]);
 },15000);
 })();
+
+// ── Cantinho de arte ──
+(()=>{
+const box=document.querySelector("#bi-mais");if(!box)return;
+const q=s=>s.trim().split("\n");
+const ARTE=q(`As pinturas de Lascaux, na França, têm cerca de 17 mil anos.
+O azul ultramar era feito de lápis-lazúli e custava muito caro.
+O carmim pode ser feito de um inseto, a cochonilha.
+A tinta a óleo em tubo facilitou pintar ao ar livre.
+O nome “impressionismo” veio de um quadro de Monet, “Impressão, nascer do sol”.
+Van Gogh criou centenas de pinturas em cerca de dez anos de carreira.
+Hokusai fez “A Grande Onda” já com mais de 70 anos.
+O ukiyo-e é a gravura japonesa que encantou muitos pintores europeus.
+Michelangelo pintou o teto da Capela Sistina em cerca de quatro anos.
+A Mona Lisa foi roubada em 1911 e recuperada dois anos depois.
+O sfumato cria passagens suaves, sem contornos duros.
+O chiaroscuro usa contraste forte entre luz e sombra.
+Artemisia Gentileschi foi uma grande pintora do barroco italiano.
+Hilma af Klint fazia pinturas abstratas já em 1906.
+Frida Kahlo fez muitos autorretratos.
+Tarsila do Amaral pintou o “Abaporu” em 1928.
+A Semana de Arte Moderna aconteceu em São Paulo em 1922.
+Candido Portinari pintou os painéis “Guerra e Paz”.
+Aleijadinho é um grande nome do barroco mineiro.
+Os azulejos da Igreja da Pampulha são de Portinari.
+Inhotim, em Brumadinho, une arte contemporânea e jardim botânico.
+O pontilhismo forma imagens com pequenos pontos de cor.
+A palavra mangá já aparecia no Japão nos tempos de Hokusai.
+O Sketchpad, de 1963, foi um pioneiro do desenho no computador.
+Vera Molnár foi pioneira da arte feita com algoritmos.
+Em 1985, Andy Warhol fez um retrato digital num computador Amiga.
+Toy Story, de 1995, foi o primeiro longa todo animado por computador.
+O Photoshop foi lançado em 1990.
+Na tela, as cores se somam: vermelho, verde e azul juntos dão branco.
+Na impressão usa-se ciano, magenta, amarelo e preto.`);
+const AULA=q(`Comece pelas formas grandes; deixe os detalhes para o fim.
+Teste a silhueta pintando tudo de preto: ela ainda se lê?
+Espelhe a tela de vez em quando para achar tortices.
+Afaste o zoom: o desenho precisa funcionar pequeno.
+Confira os valores com uma camada cinza em modo de cor por cima.
+Poucos valores bem separados deixam a imagem mais clara.
+Sombras com um toque de outra cor ficam mais vivas que só preto.
+Luz quente costuma pedir sombra mais fria, e vice-versa.
+Guarde o maior contraste para o ponto de interesse.
+Varie bordas duras, suaves e perdidas.
+Use máscara de recorte para pintar sombras sem vazar.
+Prefira máscara a apagar: dá para voltar atrás.
+Dê nomes às camadas antes que virem um labirinto.
+Trace com o braço para linhas longas, não só com o pulso.
+Gire a tela para o ângulo confortável do traço.
+Faça miniaturas antes de escolher a composição.
+A regra dos terços é um bom ponto de partida, não uma lei.
+Deixe espaço vazio para o olho descansar.
+Limite a paleta a poucas cores e veja a harmonia aparecer.
+Estude referências observando o porquê, não só copiando.
+Se publicar um estudo de cópia, credite o original.
+Para imprimir, trabalhe em 300 ppi no tamanho final.
+Salve o arquivo com camadas e exporte uma cópia.
+Mantenha backup em dois lugares diferentes.
+Desafio: 10 gestos de 30 segundos, sem apagar.
+Desafio: pinte um objeto usando só três valores.
+Desafio: desenhe um personagem a partir de círculo, quadrado ou triângulo.
+Desafio: refaça um desenho antigo e compare com carinho.
+A cada meia hora, descanse os olhos olhando para longe.
+Solte a mão e os ombros; se doer, pare.`);
+const botao=(txt,k,l,i)=>{const b=document.createElement("button");b.type="button";b.textContent=txt;b.onclick=()=>reagir("feliz","💡 "+proxima(k,l),i,"pula");box.append(b)};
+botao("🎨 Arte","arte",ARTE,"🎨");botao("✏️ Dica de arte","aula",AULA,"✏️");
+})();
