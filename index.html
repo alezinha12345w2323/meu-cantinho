@@ -380,6 +380,36 @@ body.has-bg::before{
 .foto-row b{flex:1 1 100%;font-size:.86rem;color:var(--ink)}
 .foto-row input[type=file]{flex:1;min-width:0;font-size:.8rem;background:var(--pink-soft);padding:8px;border-radius:12px}
 
+
+/* Tema noturno: das 21h às 6h */
+html body.noite{
+  color-scheme:dark;background-color:#0f0c11;background-image:none!important;
+  --bg:#0f0c11;--card:#1c171f;--ink:#f4e9ee;--soft:#b3a2ab;--line:#302731;
+  --pink-soft:#2b1f29;--pink-light:#4d3040;--lilac:#29233d;--lilac-ink:#cbbcff;
+  --yellow:#332a1a;--yellow-ink:#f2cf85;--mint:#18302a;--mint-ink:#97dfbd;--blue:#18283a;--blue-ink:#a5d2f7;
+  --m-bem:#4d2b3b;--m-ok:#322b4d;--m-cansado:#453820;--m-cheio:#203a4f;
+}
+body.noite.has-bg::before{background:rgba(15,12,17,.93)}
+.noite nav{background:rgba(28,23,31,.97)}
+.noite nav .fab,.noite .cozy button,.noite #rx-abrir{border-color:var(--line)}
+.noite .chk-btn:not(.on),.noite .disco b,.noite #bi-fala,.noite .sos-card,.noite .sos-steps,.noite .sos-breath,.noite .sos-badge,.noite .sos-links a.sec{background:var(--card)}
+.noite input:focus,.noite textarea:focus,.noite select:focus,.noite .bento-aff textarea:focus,.noite .tip-card textarea:focus{background:#35262f}
+.noite .week-prog-card,.noite [data-tab=progresso] .card[style*=gradient]{background:var(--card)!important;border-color:var(--line)}
+.noite .bento-aff textarea{color:var(--lilac-ink)}
+.noite .m4-pink{color:#ffafc8}
+.noite .mood-day.m-bem{color:#ffc4d6}
+.noite #alerta{background:var(--bg)}
+.noite #rx .rx-painel,.noite #rx.cheio{background:#17131b!important}
+.noite .cozy button{filter:brightness(.62) saturate(.9);color:#2b1d24}
+.noite #melody-slot,.noite #melody-slot img{filter:brightness(.75)}
+.noite #bicho{background:var(--card)}
+.noite #qt-data,.noite #qt-hora{background:rgba(28,23,31,.92)}
+.noite #bicho:not(.apagado) #qt{filter:brightness(.82)}
+.noite #bicho:not(.apagado) #qt .luz{r:78px}
+#clima{display:flex;align-items:center;gap:12px}
+#clima[hidden]{display:none}
+#cl-ic{font-size:2.2rem;line-height:1}
+#clima b,#cl-txt{display:block}
 </style>
 </head>
 <body>
@@ -419,6 +449,11 @@ body.has-bg::before{
         <p id="bi-fala" role="status"></p>
         <div class="linha" id="bi-acoes"><button data-p="tapete">Tapete</button><button data-p="cama">Cama</button><button data-p="mesa">Ler</button><button data-p="janela">Janela</button><button id="bi-brincar">Brincar</button></div>
         <b id="bi-nome"></b>
+      </div>
+
+      <div id="clima" class="card" role="status">
+        <span id="cl-ic" aria-hidden="true">⛅</span>
+        <div><b>Belo Horizonte <span id="cl-temp"></span></b><span class="soft" id="cl-txt">Buscando o clima…</span></div>
       </div>
 
       <div data-bloco="enfeites">
@@ -762,6 +797,8 @@ body.has-bg::before{
         <details style="margin-top:12px"><summary class="soft">Escolher um por um</summary><div id="ic-lista"></div></details>
       </div>
       <div class="card">
+        <b style="display:block">Modo noturno 🌙</b>
+        <div class="linha" id="temas" style="justify-content:flex-start;margin-bottom:16px"></div>
         <b style="display:block;margin-bottom:8px">Cor do app 🎨</b>
         <div class="linha" id="cores"></div>
       </div>
@@ -938,7 +975,21 @@ const moods=[
   ["cheio","Sobrecarga","🫨","var(--m-cheio)"]
 ];
 
+// Tema noturno automático; ao anoitecer o abajur acende
+let eraNoite=false;
+function temaNoite(){
+  const h=new Date().getHours(),n=S.tema==="noite"||(S.tema!=="dia"&&(h>=21||h<6));
+  document.body.classList.toggle("noite",n);
+  document.querySelector("meta[name=theme-color]").content=n?"#0f0c11":"#fff7fa";
+  if(n&&!eraNoite)$("#bicho").classList.remove("apagado");
+  if(n!==eraNoite&&pronto){eraNoite=n;renderBicho()}
+  eraNoite=n;
+}
+setInterval(temaNoite,30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)temaNoite()});
+
 function render(){
+  temaNoite();
   document.body.dataset.cor=S.cor||"rosa";
   const im=S.img||{};
   const avEl=$("#av-home");
@@ -1082,6 +1133,7 @@ function render(){
   document.querySelectorAll("[data-i]").forEach(e=>{if(e!==document.activeElement)e.value=S.info[e.dataset.i]||""});
   if(document.activeElement!==$("#aedit"))$("#aedit").value=S.info.aviso||AVISO;
   if(document.activeElement!==$("#pedit"))$("#pedit").value=S.info.pausas||PAUSA;
+  botoes("#temas",[["auto","Automático (21h)"],["noite","Sempre escuro"],["dia","Sempre claro"]],S.tema||"auto",v=>{S.tema=v;feito()});
   botoes("#cores",[["rosa","Rosa"],["cereja","Cereja"],["pessego","Pêssego"],["lilas","Lilás"],["menta","Menta"],["ceu","Céu"]],S.cor||"rosa",v=>{S.cor=v;feito()});
 }
 
@@ -1248,7 +1300,7 @@ function desenharBicho(){
   b.dataset.e=e;b.dataset.pose=poseAtual();
   const agora=new Date(),h=agora.getHours(),oi=h>=5&&h<12?"Bom dia":h>=12&&h<18?"Boa tarde":"Boa noite";
   $("#bi-fala").textContent=`${oi}${S.info.nome?", "+S.info.nome:""}! ${biFala||(biFala=sorteia(FALAS[e]))}`;
-  b.dataset.ceu=h>=6&&h<17?"dia":h>=17&&h<19?"tarde":"noite";
+  b.dataset.ceu=S.tema==="noite"?"noite":h>=6&&h<17?"dia":h>=17&&h<19?"tarde":"noite";
   $("#qt-data b").textContent=agora.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
   $("#qt-data span").textContent=agora.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","");
   $("#qt-hora").textContent={dia:"☀️ de dia",tarde:"🌇 fim de tarde",noite:"🌙 de noite"}[b.dataset.ceu];
@@ -1397,6 +1449,37 @@ $("#fa").onsubmit=e=>{
   else(S.eventos??=[]).push({id:id(),tipo,...v});
   diaAg=v.d;mesAg=v.d.slice(0,7);limpaAg();feito();
 };
+
+// Clima de Belo Horizonte (Open-Meteo, sem cadastro); guarda o último resultado para quando estiver sem internet
+const CLIMA="https://api.open-meteo.com/v1/forecast?latitude=-19.92&longitude=-43.94&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FSao_Paulo&forecast_days=1";
+function tipoClima(c,dia){
+  if(c===0)return [dia?"☀️":"🌙","Céu limpo"];
+  if(c<=2)return [dia?"⛅":"☁️","Parcialmente nublado"];
+  if(c===3)return ["☁️","Nublado"];
+  if(c<=48)return ["🌫️","Neblina"];
+  if(c<=57)return ["🌦️","Garoa"];
+  if(c<=67||c>=80&&c<=82)return ["🌧️","Chuva"];
+  if(c>=95)return ["⛈️","Temporal"];
+  return ["☁️","Tempo fechado"];
+}
+function mostrarClima(c){
+  const [ic,nome]=tipoClima(c.cod,c.dia);
+  $("#cl-ic").textContent=ic;$("#cl-temp").textContent=`· ${c.t}°`;
+  $("#cl-txt").textContent=`${nome} · mín ${c.min}° · máx ${c.max}° · chuva ${c.chuva}%`+(Date.now()-c.em>36e5?" (última atualização "+new Date(c.em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+")":"");
+}
+async function buscarClima(){
+  let salvo=null;try{salvo=JSON.parse(localStorage.getItem("clima"))}catch(e){}
+  if(salvo)mostrarClima(salvo);
+  try{
+    const r=await fetch(CLIMA);if(!r.ok)throw 0;const j=await r.json();
+    const c={t:Math.round(j.current.temperature_2m),cod:j.current.weather_code,dia:j.current.is_day,min:Math.round(j.daily.temperature_2m_min[0]),max:Math.round(j.daily.temperature_2m_max[0]),chuva:j.daily.precipitation_probability_max[0]??0,em:Date.now()};
+    try{localStorage.setItem("clima",JSON.stringify(c))}catch(e){}
+    mostrarClima(c);
+  }catch(e){if(!salvo)$("#cl-txt").textContent="Não consegui ver o clima agora."}
+}
+buscarClima();setInterval(buscarClima,18e5);
+addEventListener("online",buscarClima);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)buscarClima()});
 
 // Lembretes
 async function notificar(txt){
