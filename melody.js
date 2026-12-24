@@ -1,11 +1,9 @@
-// Falas e curiosidades extras + respostas ao que você escreve. Carregar depois de curiosidades.js.
+// Falas, curiosidades e receitas. Carregar depois de curiosidades.js.
 (()=>{
-const form=document.querySelector("#bicho form");if(!form)return;
-const campo=form.querySelector("input"),original=form.onsubmit;
+const box=document.querySelector("#bi-mais");if(!box)return;
+document.head.insertAdjacentHTML("beforeend","<style>#bi-fala{white-space:pre-line}#bi-mais{flex-wrap:wrap}</style>");
 const q=s=>s.trim().split("\n");
 const limpa=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-
-// 12 × 14 × 10 = 1680 falas diferentes (falas originais, no jeitinho dela)
 const A=q(`Ai, que bom te ver!
 Hihi!
 Sabe de uma coisa?
@@ -42,7 +40,242 @@ Vamos beber uma aguinha? 💧
 Me conta uma coisa boa?
 Fico aqui do ladinho.
 Que tal uma música suave? 🎵`);
-
+const INI=q(`Hihi, você veio!
+Ai, que alegria te ver!
+Psiu, chega mais pertinho.
+Ajeitei meu capuz pra te receber.
+Acabei de assar biscoitinhos.
+Mamãe me ensinou uma coisa: carinho se divide.
+A Piano mandou um abraço fofinho.
+Colhi uma florzinha no caminho.
+Arrumei duas xícaras de chá.
+Estava dobrando meus lacinhos.
+O Flat passou aqui correndo.
+A Kuromi aprontou de novo, ai ai.
+Senti cheirinho de bolo de amêndoas!
+Olha, guardei um adesivo pra você.
+Dei uma voltinha no jardim.
+O Rhythm finalmente tirou uma soneca.
+Fiz um desenho de nós duas pessoinhas fofas.
+Que bom, seu lugarzinho estava esperando.
+Com licencinha, posso te contar?
+Escolhi o lacinho mais bonito hoje.`);
+const FIM=q(`Você já tomou água? 💧
+Vamos respirar bem devagar juntas? ☁️
+Seu esforço merece um lacinho 🎀
+Que tal esticar os braços agora? 🌷
+Eu torço muito por você ♡
+Vai no seu ritmo, tá bem?
+Guarde um tempinho pra descansar 🌙
+Seja gentil com você hoje, combinado?
+Um passinho de cada vez já é lindo ✨
+Que tal comer alguma coisinha gostosa? 🍓
+Abra a janela e dê um oi pro céu 🌤️
+Toque uma música que te faça bem 🎵
+Pense numa coisa boa de hoje 💗
+Se precisar, peça colinho a alguém querido.
+Estou aqui do seu ladinho 🐰`);
+const PSI=q(`A curva do esquecimento, de Ebbinghaus, mostra que perdemos muito logo após aprender.
+Revisar em dias espaçados ajuda mais que estudar tudo de uma vez.
+Tentar lembrar fixa mais do que só reler.
+A memória é reconstruída a cada lembrança.
+A memória de trabalho guarda poucos itens por vez.
+Agrupar números em blocos facilita decorá-los.
+Lembramos melhor o começo e o fim de uma lista.
+O efeito Zeigarnik propõe que tarefas inacabadas ficam mais na cabeça.
+Dormir ajuda a consolidar memórias.
+Cheiros podem despertar lembranças muito vivas.
+Quase ninguém se lembra dos primeiros anos de vida.
+A memória procedural guarda habilidades, como andar de bicicleta.
+A memória semântica guarda fatos e significados.
+A memória episódica guarda acontecimentos vividos.
+Explicar para alguém ajuda a perceber o que você ainda não entendeu.
+Intercalar tipos de exercício pode melhorar o aprendizado.
+Palavras ligadas a imagens costumam ser mais lembradas.
+Informações sobre nós mesmos tendem a ser mais lembradas.
+Podemos ter falsas lembranças com muita convicção.
+Perguntas sugestivas podem alterar o relato de uma testemunha.
+O efeito Stroop: é difícil dizer a cor de uma palavra que nomeia outra cor.
+Na cegueira por desatenção, deixamos de ver algo bem à nossa frente.
+Cegueira à mudança é não notar alterações numa cena.
+Alternar tarefas costuma custar tempo e atenção.
+No efeito coquetel, ouvimos nosso nome mesmo numa sala barulhenta.
+A pareidolia nos faz ver rostos em tomadas e nuvens.
+O cérebro completa o ponto cego dos olhos.
+O que esperamos influencia o que percebemos.
+No efeito McGurk, a boca que vemos muda o som que ouvimos.
+Nos acostumamos a estímulos constantes: é a habituação.
+O viés de confirmação nos faz buscar o que já acreditamos.
+Na ancoragem, o primeiro número influencia a estimativa.
+Julgamos como mais comum o que lembramos com facilidade.
+Perdas costumam pesar mais que ganhos do mesmo tamanho.
+O efeito halo: uma qualidade colore a impressão do resto.
+Tendemos a explicar o erro alheio pelo jeito da pessoa, ignorando a situação.
+Depois que algo acontece, parece que já sabíamos.
+No custo afundado, insistimos porque já investimos muito.
+Valorizamos mais uma coisa só porque ela é nossa.
+Repetição pode fazer uma informação falsa parecer verdadeira.
+Gostamos mais do que nos é familiar.
+O jeito de apresentar uma escolha muda a decisão.
+Costumamos subestimar o tempo que uma tarefa vai levar.
+Achamos que os outros reparam em nós mais do que reparam.
+Opções demais podem dificultar a escolha, dependendo do contexto.
+Tendemos a manter a opção padrão.
+Muita gente se avalia como melhor motorista que a média.
+Notamos mais aquilo que acabamos de aprender.
+Coincidências parecem maiores porque esquecemos as que não aconteceram.
+Vemos padrões até no puro acaso.
+Pavlov estudou o condicionamento clássico com cães.
+Skinner estudou como consequências mudam comportamentos.
+Recompensas imprevisíveis mantêm um hábito com muita força.
+Reforço é o que aumenta a chance de um comportamento.
+Bandura mostrou que crianças aprendem observando.
+Hábitos se ligam a pistas do ambiente.
+Planos do tipo “se acontecer X, farei Y” ajudam a agir.
+Formar um hábito pode levar semanas ou meses, e varia muito.
+Dividir uma meta em passos pequenos facilita começar.
+Recompensas externas às vezes reduzem o gosto por uma atividade.
+Autonomia, competência e vínculo alimentam a motivação.
+Flow é a imersão em um desafio na medida da habilidade.
+Acreditar que dá para melhorar pode ajudar a persistir, com efeito modesto.
+A procrastinação tem muito a ver com fugir de desconforto.
+Nomear uma emoção pode ajudar a regulá-la.
+Emoções aparecem também no corpo.
+Sentir duas emoções opostas ao mesmo tempo é normal.
+Tentar não pensar em algo pode fazer o pensamento voltar.
+Reavaliar uma situação pode mudar o que sentimos.
+Atividade física costuma fazer bem ao humor.
+Escrever sobre o que sentimos ajuda algumas pessoas.
+Gratidão praticada pode trazer um pequeno ganho de bem-estar.
+Nos adaptamos a coisas boas e ruins mais do que esperamos.
+Ajudar alguém costuma aumentar o bem-estar de quem ajuda.
+Bons relacionamentos estão ligados a mais saúde e satisfação.
+A nostalgia pode aumentar a sensação de conexão.
+No efeito espectador, mais gente presente pode diminuir a ajuda.
+Nos experimentos de Asch, muitos seguiram o grupo mesmo vendo o erro.
+Ter um único aliado reduz muito a conformidade.
+Bocejos podem ser contagiosos.
+Imitamos gestos de quem conversa com a gente sem perceber.
+Favorecemos quem vemos como do nosso grupo.
+Contato cooperativo entre grupos pode reduzir preconceito.
+Expectativas de um professor podem influenciar um aluno, em parte.
+Pedidos pequenos aceitos podem facilitar um pedido maior.
+Um favor recebido desperta vontade de retribuir.
+Em grupo, pessoas às vezes se esforçam menos.
+Querer consenso demais pode piorar decisões em grupo.
+Bebês se interessam por rostos desde muito cedo.
+A permanência do objeto é saber que algo existe mesmo escondido.
+A teoria do apego estuda os vínculos com quem cuida.
+Brincar ajuda no desenvolvimento social e cognitivo.
+O cérebro continua mudando na vida adulta: é a neuroplasticidade.
+O córtex pré-frontal segue amadurecendo até por volta dos vinte e poucos anos.
+Usamos o cérebro muito além de 10%: isso é mito.
+“Lado esquerdo lógico, direito criativo” é uma simplificação enganosa.
+Ensinar pelo “estilo de aprendizagem” preferido não mostrou o benefício prometido.
+O efeito placebo pode mudar sintomas, como a dor.
+Expectativas negativas também podem causar sintomas: efeito nocebo.
+Wundt abriu um famoso laboratório de psicologia em 1879.
+No Brasil, o Dia do Psicólogo é 27 de agosto.`);
+const REC=q(`Ovo mexido cremoso|2 ovos, 1 col. manteiga, sal|Mexa em fogo baixo e tire ainda úmido.
+Omelete de queijo|2 ovos, queijo, sal|Doure um lado, recheie e dobre.
+Ovo no pão|1 fatia de pão, 1 ovo, manteiga|Fure o miolo, ponha na frigideira e quebre o ovo dentro.
+Crepioca de queijo|1 ovo, 2 col. tapioca, queijo|Misture, doure dos dois lados e recheie.
+Tapioca de banana|3 col. goma, 1 banana, canela|Aqueça a goma até unir e recheie.
+Panqueca de aveia|1 ovo, 1 banana, 3 col. aveia|Amasse, misture e doure em porções.
+Mingau de chocolate|1 xíc. leite, 2 col. aveia, 1 col. cacau, açúcar|Mexa no fogo até engrossar.
+Vitamina de abacate|1/2 abacate, 1 copo de leite, mel|Bata no liquidificador.
+Vitamina de morango|6 morangos, 1 iogurte, leite|Bata e sirva gelada.
+Suco verde|1 folha de couve, 1 laranja, água|Bata e coe se quiser.
+Limonada suíça|2 limões, 3 col. açúcar, água, gelo|Pulse rapidamente e coe.
+Chocolate quente|1 xíc. leite, 1 col. cacau, açúcar, 1 col. chá de amido|Mexa no fogo até encorpar.
+Chá de maçã|cascas de 2 maçãs, canela, água|Ferva 10 min e coe.
+Pão na chapa|pão francês, manteiga|Abra, passe manteiga e prense na frigideira.
+Torrada de tomate|pão, tomate, azeite, orégano|Cubra o pão e leve ao forno 8 min.
+Misto quente|2 pães de forma, presunto, queijo|Doure até derreter.
+Sanduíche de ricota|pão, ricota, cenoura ralada, azeite|Misture o recheio e monte.
+Sanduíche de atum|pão, 1 lata de atum, iogurte, milho|Misture e recheie.
+Sanduíche de ovo|pão, 1 ovo cozido, maionese, cheiro-verde|Amasse o ovo, tempere e monte.
+Homus simples|1 xíc. grão-de-bico cozido, limão, azeite, alho|Bata até ficar cremoso.
+Guacamole|1 abacate, tomate, cebola, limão, sal|Amasse e misture.
+Patê de cenoura|1 cenoura cozida, 2 col. requeijão|Bata e tempere.
+Chips de batata-doce|1 batata-doce, azeite, sal|Fatie fino e asse a 180 °C, virando, por 20 a 25 min.
+Grão-de-bico crocante|grão-de-bico cozido, azeite, páprica|Seque e asse 30 min.
+Pipoca de canela|milho, óleo, açúcar, canela|Estoure e polvilhe a mistura.
+Salada caprese|tomate, muçarela, manjericão, azeite|Intercale fatias e tempere.
+Salada de pepino|pepino, iogurte, limão, hortelã|Fatie e misture.
+Salada de repolho e maçã|repolho, maçã, iogurte, limão|Fatie fino e envolva no molho.
+Vinagrete de feijão-fradinho|feijão cozido, tomate, cebola, vinagre|Misture e gele.
+Salada morna de lentilha|lentilha cozida, cenoura, cebola, azeite|Refogue os legumes e junte a lentilha.
+Salada de beterraba|beterraba cozida, laranja, azeite|Corte e tempere.
+Tabule|1/2 xíc. trigo para quibe, tomate, pepino, hortelã, limão|Hidrate o trigo 30 min, escorra e misture.
+Cuscuz com ovo|1 xíc. flocão, água, sal, 1 ovo|Hidrate 10 min, cozinhe no vapor e sirva com ovo.
+Arroz de brócolis|2 xíc. arroz cozido, brócolis, alho|Refogue o alho e o brócolis e junte o arroz.
+Arroz com cenoura|1 xíc. arroz, 1 cenoura, alho, 2 xíc. água|Refogue e cozinhe tampado.
+Arroz de tomate|1 xíc. arroz, 2 tomates, cebola, 2 xíc. água|Refogue e cozinhe até secar.
+Mexidão|arroz, feijão, ovo, couve|Refogue a couve, junte o ovo e depois o resto.
+Couve refogada|couve, alho, azeite|Salteie por 2 min.
+Abobrinha salteada|abobrinha, alho, orégano|Doure em fogo alto.
+Cenoura glaceada|2 cenouras, manteiga, 1 col. mel|Cozinhe e envolva na manteiga com mel.
+Vagem com alho|vagem, alho, azeite|Cozinhe 5 min e salteie.
+Batata ao murro|batatas, alho, azeite|Cozinhe, amasse de leve e asse até dourar.
+Purê de batata|3 batatas, 1/2 xíc. leite, manteiga|Cozinhe, amasse e mexa no fogo.
+Purê de mandioquinha|mandioquinha, leite, manteiga|Cozinhe, amasse e acerte o sal.
+Polenta cremosa|1 xíc. fubá, 4 xíc. água, sal|Dissolva a frio e mexa no fogo por 20 min.
+Macarrão alho e óleo|200 g macarrão, alho, azeite|Doure o alho e envolva a massa.
+Macarrão ao limão|200 g macarrão, limão, manteiga, parmesão|Misture com um pouco da água do cozimento.
+Macarrão com atum|200 g macarrão, atum, molho de tomate|Aqueça o molho com atum e junte.
+Macarrão com abobrinha|200 g macarrão, abobrinha ralada, alho|Refogue e misture.
+Macarrão de queijo|200 g macarrão, 1 xíc. leite, queijo|Cozinhe no leite com um pouco de água e derreta o queijo.
+Sopa de abóbora|500 g abóbora, cebola, água|Cozinhe e bata.
+Sopa de mandioquinha|mandioquinha, cebola, alho, água|Cozinhe e bata até ficar lisa.
+Sopa de tomate|5 tomates, cebola, manjericão|Refogue, cozinhe 20 min e bata.
+Sopa de lentilha|1 xíc. lentilha, cenoura, alho, água|Cozinhe até ficar macia.
+Caldo de abobrinha|2 abobrinhas, 1 batata, cebola|Cozinhe e bata.
+Frango grelhado com limão|filé de frango, limão, alho|Marine 20 min e grelhe até cozinhar por dentro.
+Frango na mostarda|frango em cubos, mostarda, creme de leite|Doure bem e junte o molho.
+Frango desfiado|peito de frango, tomate, cebola|Cozinhe na pressão 20 min, desfie e refogue.
+Iscas de carne aceboladas|carne em tiras, cebola, shoyu|Sele em fogo alto e junte a cebola.
+Carne moída com legumes|carne moída, cenoura, batata|Doure, junte os legumes e um pouco de água.
+Peixe ao forno|filé de peixe, tomate, limão, azeite|Asse a 200 °C por 20 min.
+Sardinha com tomate|sardinha em lata, tomate, cebola|Refogue rapidamente.
+Ovos ao molho|2 ovos, molho de tomate|Quebre no molho quente e tampe até firmar.
+Berinjela assada|berinjela, alho, azeite, queijo|Asse em metades por 30 min e gratine.
+Abobrinha pizza|rodelas de abobrinha, molho, queijo|Monte e asse 15 min.
+Tomate recheado|tomates, ricota, ervas|Retire o miolo, recheie e asse 15 min.
+Bolinho de abobrinha|abobrinha ralada, 1 ovo, 4 col. farinha|Esprema, misture e doure às colheradas.
+Hambúrguer de lentilha|lentilha cozida, aveia, alho|Amasse, modele e doure.
+Almôndega de frango|frango moído, aveia, alho|Modele e asse a 200 °C por 25 min.
+Torta de frigideira|2 ovos, 3 col. farinha, leite, legumes|Misture e cozinhe tampado dos dois lados.
+Pizza de pão sírio|pão sírio, molho, queijo|Monte e asse 10 min.
+Quesadilla|tortilha, queijo, tomate|Doure dos dois lados.
+Bolo de caneca de cacau|1 ovo, 4 col. farinha, 2 col. cacau, 3 col. açúcar, 3 col. leite, 2 col. óleo, fermento|Micro-ondas por cerca de 1 min e meio, em caneca grande.
+Bolo de caneca de limão|1 ovo, 5 col. farinha, 3 col. açúcar, 3 col. leite, 2 col. óleo, raspas, fermento|Micro-ondas por cerca de 1 min e meio.
+Brigadeiro de cacau|1 lata de leite condensado, 3 col. cacau, manteiga|Mexa até soltar do fundo.
+Beijinho de leite em pó|leite condensado, coco, 2 col. leite em pó|Mexa no fogo, esfrie e enrole.
+Docinho de leite em pó|1 xíc. leite em pó, 4 col. leite condensado|Amasse e enrole.
+Cocada de forno|2 xíc. coco, leite condensado, 1 ovo|Asse em montinhos até dourar.
+Biscoito de 3 ingredientes|1 xíc. amido, 1/2 xíc. açúcar, 1/2 xíc. manteiga|Modele e asse 15 min a 180 °C.
+Cookie de banana e aveia|1 banana, 1 xíc. aveia, gotas de chocolate|Asse 15 min a 180 °C.
+Cookie de amendoim|1 xíc. pasta de amendoim, 1/2 xíc. açúcar, 1 ovo|Modele e asse 12 min.
+Maçã no micro-ondas|1 maçã, canela, mel|Fatie e aqueça 2 min.
+Banana assada|banana, canela, chocolate|Abra, recheie e asse 10 min.
+Pera ao chá|2 peras, chá de hibisco, açúcar|Cozinhe até ficarem macias.
+Morango com chocolate|morangos, chocolate meio amargo|Banhe e leve à geladeira.
+Uva com creme|uvas, creme de leite, leite condensado|Misture e gele.
+Sorvete de manga|manga congelada, 2 col. iogurte|Bata até ficar cremoso.
+Picolé de iogurte|iogurte, morango, mel|Bata e congele em forminhas.
+Mousse de iogurte e limão|2 iogurtes, leite condensado, limão|Misture e gele 2 h.
+Creme de abacate|1 abacate, limão, açúcar|Bata e sirva gelado.
+Pudim de chia|2 col. chia, 1/2 xíc. leite, fruta|Misture e deixe na geladeira 4 h.
+Parfait de iogurte|iogurte, granola, frutas|Monte em camadas.
+Canjica de micro-pressa|1 lata de milho, leite, leite condensado, canela|Bata metade do milho e cozinhe tudo mexendo.
+Arroz-doce rápido|1 xíc. arroz cozido, leite, açúcar, canela|Cozinhe até ficar cremoso.
+Doce de leite com coco|doce de leite, coco, biscoito|Monte em potinhos.
+Pavê de pote|biscoito maisena, leite, creme de chocolate|Molhe e intercale em camadas.
+Chocolate na xícara com morango|chocolate, leite, morangos|Derreta o chocolate com o leite e mergulhe os morangos.
+Salada de frutas com laranja|banana, maçã, mamão, suco de laranja|Pique e regue com o suco.
+Queijo quente com orégano|2 pães de forma, muçarela, orégano|Recheie e doure dos dois lados.
+Torradinha doce|pão amanhecido, manteiga, açúcar, canela|Asse até ficar crocante.`);
 const T={
 melody:["melody|sanrio|kuromi|piano|flat|mari land",q(`Eu apareci pela primeira vez em 1975.
 Meu primeiro visual foi inspirado na Chapeuzinho Vermelho.
@@ -94,47 +327,6 @@ Carolina Maria de Jesus escreveu “Quarto de Despejo”.
 “O Menino Maluquinho” é de Ziraldo.
 Mary Shelley publicou “Frankenstein” em 1818.`)]
 };
-// assuntos que já existiam no app
-const ANTIGOS={anim:"anima|desenho animado|filme",des:"desenh|pintar|pintura|arte",bich:"animal|bicho|gato|cachorro|coelho|peixe|passaro",psi:"psicolog|memoria|cerebro|emoc",tea:"autis|sensorial|tea\\b"};
-for(const [k,r] of Object.entries(ANTIGOS))T[k]=[r,PAPOS[k]];
-
-const frase=()=>`${proxima("A",A)} ${proxima("B",B)} ${proxima("C",C)}`;
-const acha=t=>Object.keys(T).find(k=>new RegExp("\\b("+T[k][0]+")").test(t));
-let ultimoTema="";
-const fato=k=>{ultimoTema=k;return "💡 "+proxima("m"+k,T[k][1])};
-const diz=f=>reagir("feliz",f,"💗","pula");
-// se houver qualquer sinal de que não está bem, quem responde é o código que já existia (com o apoio)
-const DELICADO=/suicid|matar|morr|cortar|machuc|minha vida|viver|sumir|triste|chor|sozinh|ansi|medo|nervos|preocup|cansad|exaust|raiva|irritad|crise|sobrecarr|sobrecarga|mal\b|dor\b|pior|odeio|nao aguento/;
-
-form.onsubmit=e=>{
-  const texto=campo.value.trim(),t=limpa(texto);
-  if(!texto||!pronto||DELICADO.test(t))return original.call(form,e);
-  let r="",m;
-  if(m=texto.match(/(?:^|\s)(?<!não )(?:eu )?(?:amo|adoro|gosto muito d[eoa]|gosto d[eoa]|minha? \S+ favorit[oa] é)\s+([^.!?,]{2,40})/i)){
-    if(!/\bn[aã]o\b/i.test(texto.slice(0,m.index+1))){
-      S.gostos=[...new Set([...(S.gostos||[]),m[1].trim()])].slice(-20);salvar();
-      const k=acha(t);r=`Anotei: você gosta de ${m[1].trim()} ♡`+(k?" "+fato(k):" Me conta por quê?");
-    }
-  }else if(/o que eu gosto|lembra de mim|meus gostos/.test(t))r=S.gostos?.length?`Você me contou que gosta de: ${S.gostos.join(", ")} ♡`:"Ainda não sei. Escreve “eu gosto de…” pra mim?";
-  else if(/^(mais|outra|outro|conta mais)\b/.test(t)&&ultimoTema)r=fato(ultimoTema);
-  else if(/curiosidade|me conta (algo|uma coisa)/.test(t))r=fato(acha(t)||proxima("temas",Object.keys(T)));
-  else if(/^(oi+|ola|bom dia|boa tarde|boa noite)\b/.test(t))r=frase();
-  else if(/obrigad/.test(t))r="De nada! Fazer companhia é uma alegria ♡";
-  else if(/quem e voce|seu nome/.test(t))r="Eu sou a coelhinha do seu cantinho, no jeitinho da My Melody 🎀";
-  else{const k=acha(t);if(k)r=fato(k)}
-  if(!r)return original.call(form,e);
-  e.preventDefault();campo.value="";diz(r);
-};
-
-const papo=document.querySelector("#bi-papo"),antesPapo=papo.onclick;let n=0;
-papo.onclick=e=>{const g=S.gostos,i=n++%3;
-  if(i===0)return antesPapo.call(papo,e);
-  diz(i===2&&g?.length?`Lembrei que você gosta de ${proxima("g"+g.join(),g)}! Quer falar disso? ♡`:frase());
-};
-const curio=document.querySelector("#bi-curio"),antesCurio=curio.onclick;let v=0;
-curio.onclick=e=>v++%2?antesCurio.call(curio,e):diz(fato(proxima("temas",Object.keys(T))));
-
-// Animais: nome|curiosidade|onde vive|o que come (100 bichos x 4 = 400 falas)
 const BICHOS={"um mamífero":`o leão|o macho costuma ter juba|savanas da África|carne
 o tigre|nada muito bem|florestas da Ásia|carne
 a onça-pintada|tem uma mordida fortíssima|matas das Américas|carne
@@ -241,26 +433,93 @@ for(const [classe,bloco] of Object.entries(BICHOS))for(const linha of bloco.spli
   const f=[`${N}: ${cur}.`,`Onde vive ${nome}? A resposta é: ${onde}.`,`O que ${nome} come? ${come[0].toUpperCase()+come.slice(1)}.`,`${N} é ${classe}.`];
   animais.push(...f);porNome[limpa(nome.replace(/^[oa] /,""))]=f;
 }
-T.bich[1]=[...T.bich[1],...animais];
-
 const SAL=`macarrão à bolonhesa,escondidinho de carne seca,escondidinho de frango,estrogonofe de frango,estrogonofe de carne,estrogonofe de cogumelos,panqueca de carne,panqueca de frango com catupiry,lasanha à bolonhesa,lasanha de frango,lasanha de berinjela,nhoque de batata,nhoque de mandioquinha,macarrão alho e óleo com brócolis,macarrão carbonara,macarrão ao pesto,macarrão de panela de pressão,macarronada de forno,penne ao molho rosé,talharim com frango e creme,yakisoba caseiro,arroz de forno,arroz carreteiro,arroz à grega,arroz biro-biro,arroz com lentilha,risoto de frango,risoto de queijo,risoto de abóbora,risoto de tomate,galinhada,baião de dois,feijão tropeiro,tutu de feijão,virado à paulista,frango com quiabo,frango com açafrão,frango com creme de milho,frango à parmegiana,bife à parmegiana,bife à rolê,bife acebolado com purê,carne de panela com batata,carne louca,picadinho carioca,vaca atolada,costelinha com mandioca,lombo assado,linguiça acebolada com mandioca,almôndegas ao sugo,bolo de carne recheado,kibe de forno,fricassê de frango,salpicão,empadão de frango,torta de liquidificador de sardinha,torta de legumes,quiche de alho-poró,quiche de queijo,omelete de forno,tortilha de batata,suflê de queijo,batata recheada,batata rosti,purê de abóbora com carne seca,abobrinha recheada,berinjela à parmegiana,chuchu gratinado,couve-flor gratinada,brócolis ao alho,legumes assados com ervas,farofa de banana,farofa de cenoura,cuscuz paulista,cuscuz nordestino recheado,tapioca de frango,crepioca,pão de queijo,pastel de forno,esfiha caseira,enroladinho de salsicha,coxinha de frigideira,bolinho de arroz,bolinho de mandioca,dadinho de tapioca,caldo verde,caldo de mandioca,caldo de feijão,sopa de legumes com macarrão,canja de galinha,creme de abóbora,creme de milho,moqueca de peixe,peixe assado com batatas,bobó de frango,bobó de camarão,strogonoff de grão-de-bico,hambúrguer caseiro,cachorro-quente de forno,pizza de frigideira,calzone,wrap de frango,sanduíche natural,salada de macarrão,salada de grão-de-bico,maionese de batata,polenta com molho,angu à baiana,quibebe,vatapá simples,escondidinho de calabresa,macarrão com linguiça e tomate,arroz cremoso de forno,sobrecoxa assada com batata,torta de frango de liquidificador,nhoque ao sugo`;
 const DOCE=`bolo de cenoura com chocolate,bolo de fubá,bolo de laranja,bolo de limão,bolo de milho,bolo de banana,bolo de maçã com canela,bolo de chocolate molhadinho,bolo formigueiro,bolo de coco gelado,bolo de iogurte,bolo de aipim,bolo de amêndoas,bolo de caneca,bolo mármore,cuca de banana,brigadeiro de colher,beijinho,cajuzinho,bicho de pé,casadinho,palha italiana,pavê de chocolate,pavê de maracujá,pavê de morango,mousse de maracujá,mousse de limão,mousse de chocolate,pudim de leite,pudim de pão,manjar de coco,arroz-doce,canjica,curau,mingau de aveia,doce de abóbora com coco,cocada de colher,quindim,queijadinha,brevidade,biscoito de polvilho,sequilhos,biscoito amanteigado,cookies de chocolate,rosquinha de coco,sonho de forno,bolinho de chuva,churros de frigideira,rabanada,panqueca de banana,waffle,crepe de doce de leite,torta de limão,torta de maçã,torta holandesa,banoffee,cheesecake de frigideira de goiabada,romeu e julieta de colher,brownie,petit gâteau,cupcake de baunilha,muffin de mirtilo,sorvete de banana,picolé de fruta,sacolé de coco,gelatina colorida,salada de frutas com creme,creme de papaia,açaí na tigela,banana caramelada,maçã assada,goiabada cascão com queijo,pé de moleque,paçoca caseira,bala de coco,bolo de abacaxi,pavê de abacaxi,mousse de coco,torta de banana,pudim de coco,bolo de cenoura de liquidificador,brigadeirão,doce de banana,creme de maracujá`;
-const sal=SAL.split(","),doce=DOCE.split(",");
-const dica=t=>{const d=/doce|sobremesa|bolo|lanche da tarde/.test(t),s=/salgad|almoc|jant/.test(t);
-  const l=d?doce:s?sal:[...sal,...doce];ultimoTema="receita";
-  return `${proxima("abre",["Já pensou em fazer","Que tal preparar","Hoje combina com","Minha dica é"])} ${proxima("r"+(d?"d":s?"s":"t"),l)}? 🍳`};
 
-const anterior=form.onsubmit;
-form.onsubmit=e=>{
-  const texto=campo.value.trim(),t=limpa(texto);
-  let r="";
-  if(texto&&pronto&&!DELICADO.test(t)&&!/\b(amo|adoro|gosto)\b/.test(t)){
-    if(/receita|cozinhar|o que (eu )?(faco|fazer) (no|de|pro|para o) (almoco|jantar|lanche)|sobremesa/.test(t)||(ultimoTema==="receita"&&/^(mais|outra|outro)\b/.test(t)))r=dica(t);
-    else{const n=Object.keys(porNome).find(k=>new RegExp("\\b"+k+"\\b").test(t));if(n){ultimoTema="bich";r="💡 "+proxima("a"+n,porNome[n])}}
-  }
-  if(!r)return anterior.call(form,e);
-  e.preventDefault();campo.value="";diz(r);
+// junta tudo por assunto, sem repetir frase
+const G={psicologia:[...PSI,...(PAPOS.psi||[]),...(PAPOS.psic||[])],animais:[...(PAPOS.animais||[]),...(PAPOS.bich||[]),...animais]};
+for(const [k,l] of Object.entries(PAPOS))if(!["papo","psi","psic","animais","bich"].includes(k))G[k]=[...l];
+for(const [k,v] of Object.entries(T))G[k]=[...(G[k]||[]),...v[1]];
+const vistas=new Set();
+for(const k in G){G[k]=G[k].filter(f=>{const n=limpa(f).replace(/\W/g,"");return !vistas.has(n)&&vistas.add(n)});if(!G[k].length)delete G[k]}
+
+// falas dela: as novas e as antigas, sem as que pediam resposta digitada
+const PEDE=/me conta|contar|escreve|conversa|curiosa hoje|quer aprender|anda te fazendo|responder/i;
+const MM=[...INI.flatMap(a=>FIM.map(b=>a+" "+b)),...A.flatMap(a=>B.map((b,i)=>`${a} ${b} ${C[i%C.length]}`)),...(PAPOS.papo||[])].filter(f=>!PEDE.test(f));
+
+const diz=(t,e)=>reagir("feliz",t,e,"pula");
+let v=0,n=0;
+document.querySelector("#bi-curio").onclick=()=>{
+  // uma de psicologia, uma de outro assunto
+  const k=v++%2?proxima("assuntos",Object.keys(G).filter(k=>k!=="psicologia")):"psicologia";
+  diz("💡 "+proxima("c-"+k,G[k]),"💡");
 };
-const bt=document.createElement("button");bt.type="button";bt.textContent="🍳 Receita";bt.onclick=()=>diz(dica(""));
-document.querySelector("#bi-mais").append(bt);
+document.querySelector("#bi-papo")?.remove();
+const botao=(txt,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=txt;b.onclick=fn;box.append(b)};
+botao("🎀 My Melody",()=>{const l=doApp();diz(n++%5===4&&l.length?proxima("app"+l.join(),l):proxima("mm",MM),"💗")});
+botao("🍳 Receita",()=>{const [nome,ing,preparo]=proxima("rec",REC).split("|");diz(`💡 ${nome}\nIngredientes: ${ing}.\nPreparo: ${preparo}`,"🍳")});
+const ideias=[...SAL.split(","),...DOCE.split(",")];
+botao("💭 Ideia de prato",()=>diz(`💡 Que tal preparar ${proxima("ideia",ideias)}?`,"💭"));
+})();
+
+// ── Interações por toque: ela pergunta, você escolhe ──
+(()=>{
+const card=document.querySelector("#bicho"),box=document.querySelector("#bi-mais");if(!card||!box)return;
+const op=document.createElement("div");op.className="linha";op.style.flexWrap="wrap";card.append(op);
+let ultimo=Date.now();
+const fala=(t,e="💗",classe="pula")=>{ultimo=Date.now();reagir("feliz",t,e,classe);document.querySelector("#bi-fala").textContent=t};
+const botao=(onde,txt,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=txt;b.onclick=fn;onde.append(b)};
+const pergunta=(t,opcoes)=>{fala(t,"🎀");op.innerHTML="";opcoes.forEach(([txt,fn])=>botao(op,txt,()=>{op.innerHTML="";fn()}))};
+const um=(k,l)=>proxima("int-"+k,l);
+
+const humor=()=>pergunta("Como você está agora? ♡",[
+  ["😊 Bem",()=>pergunta("Oba! Quer comemorar comigo?",[["💃 Dancinha",()=>fala("Um passinho pra lá, outro pra cá… hihi!","🎵","brinca")],["🤗 Abraço",()=>fala("Abraço bem apertadinho pra guardar esse momento!","💗","carinho")]])],
+  ["😐 Mais ou menos",()=>pergunta("Tudo bem ser um dia assim. O que combina?",[["💧 Água",()=>fala("Um golinho pra você, um pra mim. Tim-tim!","💧")],["🌬️ Respirar",respirar]])],
+  ["🥺 Difícil",()=>pergunta("Sinto muito que esteja pesado. Vou ficar aqui. Quer chamar alguém de confiança também?",[["🌬️ Respirar juntas",respirar],["🤗 Só um abraço",()=>fala("Estou abraçando você. Se ficar pesado demais, peça ajuda a alguém. O CVV atende no 188.","💗","carinho")]])],
+  ["😴 Com sono",()=>fala("Então vamos com calma. Se der, descanse um pouquinho ☁️","💤")]]);
+
+function respirar(){
+  op.innerHTML="";
+  const passos=["Puxe o ar devagar… 🌷","Segure só um pouquinho, se for confortável…","Solte bem devagar… ☁️"];
+  let i=0;const vai=()=>{if(i<9){fala(passos[i++%3],"☁️","");setTimeout(vai,4000)}else fala("Prontinho! Obrigada por respirar comigo ♡")};vai();
+}
+
+const presente=()=>pergunta("Um presente? Pra mim?! O que é?",[
+  ["🍰 Bolo",["Bolo de amêndoas?! Vou dividir: metade é sua.","Nham! Ficou uma delícia, hihi."]],
+  ["🌷 Flor",["Que flor linda! Vou colocar num copinho.","Vou prender no meu capuz!"]],
+  ["🎀 Laço",["Ficou bom em mim? Diz que sim!","Vou usar hoje o dia inteiro."]],
+  ["💌 Cartinha",["Vou guardar na minha caixinha especial.","Li com o coração quentinho."]]
+].map(([n,l])=>[n,()=>fala(um(n,l),n.split(" ")[0],"carinho")]));
+
+let eu=0,ela=0;
+const jokenpo=()=>pergunta(`Jokenpô! Placar: você ${eu} × ${ela} eu`,["✊","✋","✌️"].map((m,i)=>[m,()=>{
+  const j=Math.floor(Math.random()*3),r=(i-j+3)%3;if(r===1)eu++;if(r===2)ela++;
+  pergunta(`Eu fui de ${["✊","✋","✌️"][j]}. ${["Empatamos!","Você ganhou! Palminhas!","Ganhei, hihi!"][r]} (${eu} × ${ela})`,[["De novo",jokenpo],["Chega",()=>fala("Adorei brincar com você ♡")]]);
+}]));
+
+// pergunta | certa | errada | errada
+const ADV=`Quantos corações tem um polvo?|3|1|8
+Quantas teclas tem um piano comum?|88|66|100
+Qual é o maior planeta?|Júpiter|Saturno|Terra
+O chocolate vem de qual semente?|Cacau|Café|Guaraná
+Qual animal é o maior roedor?|Capivara|Castor|Paca
+Qual é a minha comida favorita?|Bolo de amêndoas|Pizza|Sushi
+Como se chama meu irmãozinho?|Rhythm|Flat|Piano
+Qual rio nasce na Serra da Canastra?|São Francisco|Tietê|Doce
+Quantos lados costuma ter um floco de neve?|6|5|8
+Qual ave voa para trás?|Beija-flor|Tucano|Coruja
+Em que ano BH foi inaugurada?|1897|1922|1960
+Qual é o menor país do mundo?|Vaticano|Mônaco|Malta`.split("\n").map(l=>l.split("|"));
+const adivinha=()=>{const [p,c,...e]=um("adv",ADV);
+  pergunta(p,[c,...e].sort(()=>Math.random()-.5).map(o=>[o,()=>pergunta(o===c?"Acertou! Que orgulho! ✨":`Quase! Era ${c}.`,[["Outra",adivinha],["Chega",()=>fala("Foi divertido aprender com você ♡")]])]));
+};
+
+botao(box,"🌷 Como estou",humor);botao(box,"🎁 Presentear",presente);botao(box,"✂️ Jokenpô",jokenpo);botao(box,"❓ Adivinha",adivinha);
+
+// ela puxa assunto depois de 1 minuto de silêncio, sem interromper uma brincadeira
+box.addEventListener("click",e=>{ultimo=Date.now();if(!["🌷","🎁","✂","❓"].some(x=>e.target.textContent.startsWith(x)))op.innerHTML=""});
+setInterval(()=>{
+  if(Date.now()-ultimo<60000||op.innerHTML||document.hidden||!card.offsetParent)return;
+  pergunta(um("puxa",["Psiu… quer brincar um pouquinho?","Ei, lembrei de você! O que vamos fazer?","Minhas orelhinhas querem companhia."]),[["✂️ Jokenpô",jokenpo],["❓ Adivinha",adivinha],["🌷 Contar como estou",humor],["Agora não",()=>fala("Tudo bem, fico quietinha aqui ♡")]]);
+},15000);
 })();

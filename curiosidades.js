@@ -467,8 +467,7 @@ guardei um abraço fofinho pra você.`);
 const falas=ini.flatMap(a=>fim.map(b=>a+" "+(/:$/.test(a)?b:b[0].toUpperCase()+b.slice(1))));
 Object.assign(PAPOS,{soc,nat,geo,animais,psic,natureza2});
 PAPOS.papo.push(...falas);
-const tudo=[...Object.values(PAPOS).flatMap((l,i)=>l===PAPOS.papo?[]:l),...cap.map(([p,c])=>`A capital de ${p} é ${c}.`)];
-document.querySelector("#bi-curio").onclick=()=>reagir("feliz","💡 "+proxima("tudo2",tudo),"💡","pula");
+PAPOS.capitais=cap.map(([p,c])=>`A capital de ${p} é ${c}.`);
 
 })();
 
@@ -620,12 +619,10 @@ function apoio(){
 
 const card=document.querySelector("#bicho");if(!card)return;
 const area=document.createElement("div");
-area.innerHTML=`<form style="margin-top:10px"><input class="grow" type="text" placeholder="Me conta alguma coisa…" aria-label="Contar para a coelhinha"><button class="btn">Contar</button></form><label class="soft"><input type="checkbox"> Reagir ao meu diário e notas</label>`;
+area.innerHTML=`<label class="soft"><input type="checkbox"> Reagir ao meu diário e notas</label>`;
 card.append(area);
-const form=area.querySelector("form"),campo=form.querySelector("input"),chk=area.querySelector("[type=checkbox]");
+const chk=area.querySelector("[type=checkbox]");
 const diz=f=>reagir("feliz",f,"💗","pula");
-form.onsubmit=e=>{e.preventDefault();if(!campo.value.trim())return;const r=ler(campo.value);campo.value="";
-  if(r?.risco){diz("Estou levando a sério. Veja o recado no topo.");apoio()}else diz(r?.fala||proxima("ouvi",["Estou ouvindo. Quer contar mais?","Obrigada por me contar.","Entendi. Posso ficar aqui com você."]))};
 const liga=()=>pronto&&S.coelhaLe!==false;
 chk.checked=true;setTimeout(()=>{chk.checked=S.coelhaLe!==false},1500);
 chk.onchange=()=>{if(!pronto)return;S.coelhaLe=chk.checked;pendente="";salvar()};
@@ -637,6 +634,5 @@ document.addEventListener("change",e=>{
 });
 document.addEventListener("click",e=>{if(pendente&&e.target.closest('[data-go="hoje"]')){diz(pendente);pendente=""}});
 
-const antes=document.querySelector("#bi-curio").onclick;let vez=0;
-document.querySelector("#bi-curio").onclick=e=>{vez++%2?antes(e):reagir("feliz","💡 "+proxima("novas",novas),"💡","pula")};
+PAPOS.novas=novas;
 })();
