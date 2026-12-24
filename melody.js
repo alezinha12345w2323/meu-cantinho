@@ -689,3 +689,36 @@ const chip=document.createElement("div");chip.id="cl-chip";card.append(chip);
 const copiar=()=>{const t=(document.querySelector("#cl-temp")?.textContent||"").replace("·","").trim();chip.hidden=!t;const html=(document.querySelector("#cl-ic")?.innerHTML||"")+"<span>"+t.replace(/[<>&]/g,"")+"</span>";if(chip.innerHTML!==html)chip.innerHTML=html};
 new MutationObserver(copiar).observe(clima,{subtree:true,childList:true,characterData:true});copiar();
 })();
+
+// ── Progresso: três partes (Agenda, Bem-estar, Gastos) e formulários recolhidos ──
+(()=>{
+const aba=document.querySelector('[data-tab="progresso"]');if(!aba)return;
+const $$=id=>aba.querySelector("#"+id),filhos=[...aba.children];
+const cartao=id=>filhos.find(c=>c.querySelector("#"+id));
+const titulo=c=>c?.previousElementSibling?.classList.contains("sec-head")?c.previousElementSibling:null;
+const tarefas=cartao("ft"),gastos=cartao("fg"),agenda=cartao("fa");
+const partes={agenda:[agenda,titulo(tarefas),tarefas],bem:[cartao("week-pct"),cartao("fh"),cartao("mood-cal")],gastos:[titulo(gastos),gastos]};
+if(Object.values(partes).flat().some(x=>!x))return;
+document.head.insertAdjacentHTML("beforeend",`<style>[data-tab=progresso] .fora,[data-tab=progresso] form.fechado{display:none!important}#pg-abas{display:flex;gap:8px;margin:0 0 14px}#pg-abas button{flex:1}.pg-novo{width:100%;margin-top:10px}</style>`);
+const barra=document.createElement("div");barra.id="pg-abas";barra.className="linha";
+filhos[0].after(barra);
+// o progresso da semana vem primeiro em Bem-estar
+partes.bem[1].before(partes.bem[0]);
+const mostrar=k=>{for(const [n,l] of Object.entries(partes))l.forEach(c=>c.classList.toggle("fora",n!==k));[...barra.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k))};
+for(const [k,n] of [["agenda","Agenda"],["bem","Bem-estar"],["gastos","Gastos"]]){
+  const b=document.createElement("button");b.type="button";b.dataset.k=k;b.textContent=n;b.onclick=()=>mostrar(k);barra.append(b);
+}
+const fechos={};
+for(const [id,nome] of [["fa","Adicionar na agenda"],["fh","Novo hábito"],["ft","Nova tarefa"],["fg","Anotar gasto"]]){
+  const f=$$(id);if(!f)continue;
+  const b=document.createElement("button");b.type="button";b.className="btn btn-soft pg-novo";
+  const abrir=sim=>{f.classList.toggle("fechado",!sim);b.textContent=sim?"✕ Fechar":"+ "+nome;b.setAttribute("aria-expanded",sim)};
+  b.onclick=()=>abrir(f.classList.contains("fechado"));
+  f.before(b);abrir(false);
+  f.addEventListener("submit",()=>setTimeout(()=>{const campo=f.querySelector("input[type=text],input:not([type])");if(!campo||!campo.value)abrir(false)},100));
+  fechos[id]=abrir;
+}
+// ao tocar em Editar (ou vir do resumo), o formulário preenchido precisa estar à vista
+aba.addEventListener("click",e=>{const b=e.target.closest("[data-a=ed]");if(b)fechos.fa?.(true)},true);
+mostrar("agenda");
+})();
