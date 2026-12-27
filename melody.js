@@ -523,7 +523,7 @@ Quantos quadros por segundo são padrão no cinema?|24|10|60
 Que cor surge ao misturar tinta azul e amarela?|Verde|Roxo|Laranja
 O que a lagarta vira?|Borboleta ou mariposa|Libélula|Joaninha
 Qual ave não voa e nada muito bem?|Pinguim|Gaivota|Pato
-De que é feito o chifre do rinoceronte?|Queratina|Marfim|Pedra`.split("\n").map(l=>l.split("|"));
+De que é feito o chifre do rinoceronte?|Queratina|Marfim|Pedra`.split("\n").map(l=>l.split("|")).concat((window.MAIS_ADV||[]).map(l=>l.split("|")));
 const adivinha=()=>{const [p,c,...e]=um("adv",ADV);
   pergunta(p,[c,...e].sort(()=>Math.random()-.5).map(o=>[o,()=>pergunta(o===c?"Acertou! Que orgulho! ✨":`Quase! Era ${c}.`,[["Outra",adivinha],["Chega",()=>fala("Foi divertido aprender com você ♡")]])]));
 };

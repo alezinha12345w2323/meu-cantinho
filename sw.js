@@ -1,6 +1,6 @@
-const CACHE = 'meu-cantinho-v42';
+const CACHE = 'meu-cantinho-v44';
 const SONS_CACHE = 'meu-cantinho-sons-v1'; // mude o número só se trocar algum áudio
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './my-melody.jpeg', './curiosidades.js', './ipe.js', './melody.js'];
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './my-melody.jpeg', './curiosidades.js', './ipe.js', './melody.js', './mais.js', './mais2.js'];
 const SONS = ['chuva','mar','floresta','vento','trovoes','telhado','janela','passaros','lareira','cafeteria','ventilador','branco'].map(n => `./${n}.mp3`);
 self.addEventListener('install', e => {
   self.skipWaiting();
