@@ -32,6 +32,7 @@
   --m-ok:#e9e1ff;
   --m-cansado:#fff2d6;
   --m-cheio:#e1f0ff;
+  --m-neutro:#ece8e4;--m-triste:#d3daf7;
 }
 body[data-cor="lilas"]{--pink:#a894f5;--pink-dark:#836bd9;--pink-light:#dfd8fc;--pink-soft:#f4f1fe;--line:#ebe6fa}
 body[data-cor="menta"]{--pink:#63c798;--pink-dark:#42a375;--pink-light:#cdeee0;--pink-soft:#eef9f3;--line:#e0f1e9}
@@ -98,7 +99,7 @@ img{max-width:100%}
   background:none;border:0;padding:4px 0;cursor:pointer;font:700 .74rem "Nunito",sans-serif;color:var(--soft);
 }
 .mood-circle{
-  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
   font-size:1.35rem;border:2.5px solid transparent;transition:transform .15s, border-color .15s;
 }
 .mood-pill[aria-pressed="true"] .mood-circle{border-color:var(--pink-dark);transform:scale(1.08)}
@@ -195,6 +196,8 @@ img{max-width:100%}
 .mood-day.m-bem{background:var(--m-bem);color:#9e3c5c}
 .mood-day.m-ok{background:var(--m-ok);color:var(--lilac-ink)}
 .mood-day.m-cansado{background:var(--m-cansado);color:var(--yellow-ink)}
+.mood-day.m-neutro{background:var(--m-neutro);color:var(--ink)}
+.mood-day.m-triste{background:var(--m-triste);color:var(--ink)}
 .mood-day.m-cheio{background:var(--m-cheio);color:var(--blue-ink)}
 .mood-legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px;font-size:.76rem;color:var(--soft)}
 .mood-legend span{display:flex;align-items:center;gap:5px}
@@ -387,7 +390,7 @@ html body.noite{
   --bg:#0f0c11;--card:#1c171f;--ink:#f4e9ee;--soft:#b3a2ab;--line:#302731;
   --pink-soft:#2b1f29;--pink-light:#4d3040;--lilac:#29233d;--lilac-ink:#cbbcff;
   --yellow:#332a1a;--yellow-ink:#f2cf85;--mint:#18302a;--mint-ink:#97dfbd;--blue:#18283a;--blue-ink:#a5d2f7;
-  --m-bem:#4d2b3b;--m-ok:#322b4d;--m-cansado:#453820;--m-cheio:#203a4f;
+  --m-bem:#4d2b3b;--m-ok:#322b4d;--m-cansado:#453820;--m-cheio:#203a4f;--m-neutro:#3d3a38;--m-triste:#2c3258;
 }
 body.noite.has-bg::before{background:rgba(15,12,17,.93)}
 .noite nav{background:rgba(28,23,31,.97)}
@@ -1000,7 +1003,9 @@ function botoes(alvo,ops,atual,fn){
 const moods=[
   ["bem","Feliz","😊","var(--m-bem)"],
   ["ok","Calma","😌","var(--m-ok)"],
+  ["neutro","Neutra","😐","var(--m-neutro)"],
   ["cansado","Cansaço","🥱","var(--m-cansado)"],
+  ["triste","Triste","😢","var(--m-triste)"],
   ["cheio","Sobrecarga","🫨","var(--m-cheio)"]
 ];
 
@@ -1332,7 +1337,7 @@ let biExpr="",biFala="",biPose="",biVisto=null,biT=0;
 const noite=()=>{const h=new Date().getHours();return h>=22||h<6};
 function expressaoBase(){
   const humor=(S.humor||{})[dia()]?.h;
-  if(humor)return {bem:"feliz",ok:"calma",cansado:"cansada",cheio:"triste"}[humor];
+  if(humor)return {bem:"feliz",ok:"calma",cansado:"cansada",cheio:"triste",neutro:"calma",triste:"triste"}[humor];
   if(S.dificil===dia())return "calma";
   return noite()?"dormindo":"feliz";
 }
@@ -1670,9 +1675,9 @@ function renderBemEstar(){
     botoes("#hum-op",moods.map(m=>[m[0],m[2]+" "+m[1]]),v.h,k=>{S.humor[diaH]={...S.humor[diaH],h:k};feito()});
     if(document.activeElement!==$("#hum-obs")||$("#hum-obs").dataset.d!==diaH){$("#hum-obs").value=v.n||"";$("#hum-obs").dataset.d=diaH}
   }
-  const nivel={bem:0,ok:1,cansado:2,cheio:3};
-  const pts=Object.entries(S.humor||{}).filter(([k,v])=>k.startsWith(mes)&&v.h in nivel).sort().map(([k,v])=>[60+(+k.slice(8)-1)*7.6,14+nivel[v.h]*24,v.h]);
-  $("#hum-graf").innerHTML=pts.length?`<svg viewBox="0 0 300 100" style="width:100%" role="img" aria-label="Humor ao longo do mês">${moods.map((m,i)=>`<text x="0" y="${18+i*24}" font-size="9" fill="currentColor">${m[1]}</text>`).join("")}<polyline fill="none" stroke="var(--pink)" stroke-width="1.5" points="${pts.map(p=>p[0]+","+p[1]).join(" ")}"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--pink-dark)"/>`).join("")}</svg><p class="soft">${moods.map(m=>[m[1],pts.filter(p=>p[2]===m[0]).length]).filter(c=>c[1]).map(c=>c.join(": ")).join(" · ")}</p>`:'<p class="soft">Sem registros neste mês.</p>';
+  const nivel={bem:0,ok:1,neutro:2,cansado:3,triste:4,cheio:5};
+  const pts=Object.entries(S.humor||{}).filter(([k,v])=>k.startsWith(mes)&&v.h in nivel).sort().map(([k,v])=>[60+(+k.slice(8)-1)*7.6,9+nivel[v.h]*16,v.h]);
+  $("#hum-graf").innerHTML=pts.length?`<svg viewBox="0 0 300 100" style="width:100%" role="img" aria-label="Humor ao longo do mês">${moods.map((m,i)=>`<text x="0" y="${12+i*16}" font-size="9" fill="currentColor">${m[1]}</text>`).join("")}<polyline fill="none" stroke="var(--pink)" stroke-width="1.5" points="${pts.map(p=>p[0]+","+p[1]).join(" ")}"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--pink-dark)"/>`).join("")}</svg><p class="soft">${moods.map(m=>[m[1],pts.filter(p=>p[2]===m[0]).length]).filter(c=>c[1]).map(c=>c.join(": ")).join(" · ")}</p>`:'<p class="soft">Sem registros neste mês.</p>';
 }
 $("#dif-btn").onclick=()=>{S.dificil=S.dificil===dia()?"":dia();feito()};
 $("#dif-lista").onclick=e=>{
@@ -2022,8 +2027,8 @@ for(const i of ["#cfg-blocos","#cfg-atalhos"]){$(i).onclick=e=>{const b=e.target
 $(".menu-4").onclick=e=>{const b=e.target.closest("[data-at]");if(b)irPara(b.dataset.at)};
 
 // Ícones: biblioteca própria em SVG (funciona sem internet)
-const FORMAS={coracao:"M12 20S3 14.5 3 8.8C3 4.5 9 3 12 7c3-4 9-2.500 9 1.800C21 14.500 12 20 12 20z",flor:"M12 8c-1-7 8-4 3 1 7-1 4 8-1 3 1 7-8 7-4 0-5 4-10-4-2-3-5-5 3-9 4-1z",estrela:"M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2-5.6-3.2L6.400 20l1.300-6.200L3 9.500l6.300-.7z",lua:"M19 15.500A8.500 8.500 0 0 1 9 4a8.500 8.500 0 1 0 10 11.500z",nuvem:"M7 18a4.500 4.500 0 0 1 0-9 5.500 5.500 0 0 1 10.500 1A4 4 0 0 1 17 18z",gota:"M12 3s7 7 7 11.500a7 7 0 0 1-14 0C5 10 12 3 12 3z",laco:"M10 12L4 7v10zM14 12l6-5v10zM10 10h4v4h-4z",folha:"M5 19C3 8 11 4 20 4c0 10-5 17-15 15zM5 19l8-8",livro:"M4 5q4-2 8 1 4-3 8-1v14q-4-2-8 1-4-3-8-1zM12 6v14",relogio:"M12 3a9 9 0 1 0 .1 0zM12 7v5l3 2",pasta:"M3 8h18v12H3zM9 8V5h6v3",pin:"M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 8v4M10 10h4",camera:"M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.500 3.500 0 1 0 .1 0z",lapis:"M4 20l1-5L16 4l4 4L9 19zM14 6l4 4",sino:"M6 17v-6a6 6 0 0 1 12 0v6l2 1H4zM10 21h4",sol:"M12 8a4 4 0 1 0 .1 0zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2",onda:"M2 9q3-4 6 0t6 0 8 0M2 16q3-4 6 0t6 0 8 0",raio:"M13 3L5 14h6l-1 7 9-12h-6z",feliz:"M12 3a9 9 0 1 0 .1 0zM8.500 9v1M15.500 9v1M8 14q4 4 8 0",calma:"M12 3a9 9 0 1 0 .1 0zM7 10q1.500 1.500 3 0M14 10q1.500 1.500 3 0M9 15q3 2 6 0",cansado:"M12 3a9 9 0 1 0 .1 0zM7 10h3M14 10h3M10 16h4",cheio:"M12 3a9 9 0 1 0 .1 0zM7 8l3 2-3 1M17 8l-3 2 3 1M8 16l2-2 2 2 2-2 2 2"};
-const PADROES={"💗":["Pausa","coracao"],"🪷":["Rotina","flor"],"⏳":["Foco","relogio"],"📔":["Diário","livro"],"🌸":["Seções","flor"],"🌷":["Pessoal","flor"],"🎀":["Laço","laco"],"🐰":["Coelhinho","laco"],"🐱":["Perfil","coracao"],"⭐":["Destaque","estrela"],"📚":["Estudo","livro"],"💼":["Trabalho","pasta"],"📌":["Compromisso","pin"],"🩺":["Consulta","coracao"],"🎉":["Evento","estrela"],"💊":["Remédio","coracao"],"🌙":["Noite","lua"],"☀":["Dia","sol"],"💧":["Água","gota"],"🌱":["Hábitos","folha"],"📷":["Memórias","camera"],"💰":["Gastos","pasta"],"☁":["Relaxar","nuvem"],"🌧":["Chuva","gota"],"🌊":["Mar","onda"],"🌲":["Floresta","folha"],"🍃":["Vento","folha"],"⚡":["Trovão","raio"],"🔔":["Lembretes","sino"],"💾":["Backup","pasta"],"🗑":["Lixeira","pasta"],"🎨":["Cores","flor"],"📝":["Notas","lapis"],"💌":["Entrada","coracao"],"📸":["Imagens","camera"],"✨":["Brilho","estrela"],"🏠":["Início","coracao"],"🔥":["Progresso","estrela"],"💕":["Carinho","coracao"],"😊":["Feliz","feliz"],"😌":["Calma","calma"],"🥱":["Cansaço","cansado"],"🫨":["Sobrecarga","cheio"]};
+const FORMAS={coracao:"M12 20S3 14.5 3 8.8C3 4.5 9 3 12 7c3-4 9-2.500 9 1.800C21 14.500 12 20 12 20z",flor:"M12 8c-1-7 8-4 3 1 7-1 4 8-1 3 1 7-8 7-4 0-5 4-10-4-2-3-5-5 3-9 4-1z",estrela:"M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2-5.6-3.2L6.400 20l1.300-6.200L3 9.500l6.300-.7z",lua:"M19 15.500A8.500 8.500 0 0 1 9 4a8.500 8.500 0 1 0 10 11.500z",nuvem:"M7 18a4.500 4.500 0 0 1 0-9 5.500 5.500 0 0 1 10.500 1A4 4 0 0 1 17 18z",gota:"M12 3s7 7 7 11.500a7 7 0 0 1-14 0C5 10 12 3 12 3z",laco:"M10 12L4 7v10zM14 12l6-5v10zM10 10h4v4h-4z",folha:"M5 19C3 8 11 4 20 4c0 10-5 17-15 15zM5 19l8-8",livro:"M4 5q4-2 8 1 4-3 8-1v14q-4-2-8 1-4-3-8-1zM12 6v14",relogio:"M12 3a9 9 0 1 0 .1 0zM12 7v5l3 2",pasta:"M3 8h18v12H3zM9 8V5h6v3",pin:"M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 8v4M10 10h4",camera:"M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.500 3.500 0 1 0 .1 0z",lapis:"M4 20l1-5L16 4l4 4L9 19zM14 6l4 4",sino:"M6 17v-6a6 6 0 0 1 12 0v6l2 1H4zM10 21h4",sol:"M12 8a4 4 0 1 0 .1 0zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2",onda:"M2 9q3-4 6 0t6 0 8 0M2 16q3-4 6 0t6 0 8 0",raio:"M13 3L5 14h6l-1 7 9-12h-6z",feliz:"M12 3a9 9 0 1 0 .1 0zM8.500 9v1M15.500 9v1M8 14q4 4 8 0",calma:"M12 3a9 9 0 1 0 .1 0zM7 10q1.500 1.500 3 0M14 10q1.500 1.500 3 0M9 15q3 2 6 0",neutro:"M12 3a9 9 0 1 0 .1 0zM8.5 9.5v1M15.5 9.5v1M8 15h8",triste:"M12 3a9 9 0 1 0 .1 0zM8.5 9.5v1M15.5 9.5v1M8 17q4-4 8 0",cansado:"M12 3a9 9 0 1 0 .1 0zM7 10h3M14 10h3M10 16h4",cheio:"M12 3a9 9 0 1 0 .1 0zM7 8l3 2-3 1M17 8l-3 2 3 1M8 16l2-2 2 2 2-2 2 2"};
+const PADROES={"💗":["Pausa","coracao"],"🪷":["Rotina","flor"],"⏳":["Foco","relogio"],"📔":["Diário","livro"],"🌸":["Seções","flor"],"🌷":["Pessoal","flor"],"🎀":["Laço","laco"],"🐰":["Coelhinho","laco"],"🐱":["Perfil","coracao"],"⭐":["Destaque","estrela"],"📚":["Estudo","livro"],"💼":["Trabalho","pasta"],"📌":["Compromisso","pin"],"🩺":["Consulta","coracao"],"🎉":["Evento","estrela"],"💊":["Remédio","coracao"],"🌙":["Noite","lua"],"☀":["Dia","sol"],"💧":["Água","gota"],"🌱":["Hábitos","folha"],"📷":["Memórias","camera"],"💰":["Gastos","pasta"],"☁":["Relaxar","nuvem"],"🌧":["Chuva","gota"],"🌊":["Mar","onda"],"🌲":["Floresta","folha"],"🍃":["Vento","folha"],"⚡":["Trovão","raio"],"🔔":["Lembretes","sino"],"💾":["Backup","pasta"],"🗑":["Lixeira","pasta"],"🎨":["Cores","flor"],"📝":["Notas","lapis"],"💌":["Entrada","coracao"],"📸":["Imagens","camera"],"✨":["Brilho","estrela"],"🏠":["Início","coracao"],"🔥":["Progresso","estrela"],"💕":["Carinho","coracao"],"😊":["Feliz","feliz"],"😌":["Calma","calma"],"🥱":["Cansaço","cansado"],"🫨":["Sobrecarga","cheio"],"😐":["Neutra","neutro"],"😢":["Triste","triste"]};
 const CORES={rosa:["#c94f7c","#ffd6e4"],lilas:["#6b58a6","#e2d9ff"],menta:["#2f7a53","#d5f3e4"],ceu:["#326a9c","#d8ecff"],mel:["#9a6b16","#ffedc2"]};
 const RE=new RegExp(`(${Object.keys(PADROES).join("|")})\uFE0F?`,"u");
 function desenho(e){
@@ -2110,5 +2115,6 @@ if ('serviceWorker' in navigator) {
 <script src="mais.js"></script>
 <script src="mais2.js"></script>
 <script src="melody.js"></script>
+<script src="pilula.js"></script>
 </body>
 </html>
