@@ -2116,5 +2116,166 @@ if ('serviceWorker' in navigator) {
 <script src="mais2.js"></script>
 <script src="melody.js"></script>
 <script src="pilula.js"></script>
+<script>
+(()=>{
+const main=document.querySelector("main"),inicio=document.querySelector('[data-tab="hoje"]');if(!main||!inicio)return;
+const el=(tag,txt,pai,classe)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(classe)e.className=classe;pai?.append(e);return e};
+const botao=(txt,pai,fn,classe="btn btn-soft")=>{const b=el("button",txt,pai,classe);b.type="button";b.onclick=fn;return b};
+const PASSOS=["Afinar","Postura e arco","Cordas soltas","Escala","Música"];
+// Os dados ficam em S.violino, então entram no backup junto com o resto.
+const dados=()=>S.violino??={passos:[...PASSOS],feito:{d:"",ids:[]},bpm:60,nota:"",sessoes:[]};
+const hojeFeitos=()=>{const v=dados();return v.feito.d===dia()?v.feito.ids:[]};
+
+const aba=el("div","",main);aba.dataset.tab="violino";aba.hidden=true;
+const abrirAba=botao("🎻 Treino de violino",null,()=>{if(!pronto)return;go("violino");desenhar()});
+abrirAba.style.marginBottom="14px";
+document.querySelector("#dif-btn").after(abrirAba);
+
+let audio,metro=null,inicioTreino=0;
+function tom(freq,dur,vol){
+  audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();
+  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
+  o.type="triangle";o.frequency.value=freq;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(audio.destination);o.start(t);o.stop(t+dur);
+}
+function pararMetro(){clearInterval(metro);metro=null}
+function ligarMetro(){pararMetro();const bate=()=>{if(aba.hidden||document.hidden){pararMetro();desenhar();return}tom(1000,.08,.25)};metro=setInterval(bate,60000/dados().bpm);bate()}
+const cartao=titulo=>{const c=el("div","",aba,"card");c.style.marginBottom="14px";el("h2",titulo,c);return c};
+const tempo=()=>{const s=Math.floor((Date.now()-inicioTreino)/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+
+const CORDAS=[["Sol",["G3","A3","B3","C4","D4"]],["Ré",["D4","E4","F#4","G4","A4"]],["Lá",["A4","B4","C#5","D5","E5"]],["Mi",["E5","F#5","G#5","A5","B5"]]];
+const NOMES={C:"Dó",D:"Ré",E:"Mi",F:"Fá",G:"Sol",A:"Lá",B:"Si"},SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const nome=n=>NOMES[n[0]]+(n[1]==="#"?"♯":"");
+const freq=n=>440*2**((SEMI[n[0]]+(n[1]==="#"?1:0)-9)/12+(+n.slice(-1)-4));
+const dedo=i=>i?`dedo ${i}`:"corda solta";
+// [título, nota, explicação]
+const LICOES=[
+ ["Corda Lá solta","A4","É o segundo espaço da pauta, contando de baixo. Passe o arco na corda Lá sem apertar nenhum dedo."],
+ ["Si, dedo 1","B4","Fica na linha do meio. Coloque o dedo 1 (indicador) na corda Lá."],
+ ["Dó♯, dedo 2","C#5","Fica no terceiro espaço. Coloque o dedo 2 (médio), deixando o dedo 1 na corda."],
+ ["Ré, dedo 3","D5","Fica na quarta linha. Coloque o dedo 3 (anelar)."],
+ ["Ré solta","D4","Fica logo abaixo da primeira linha. É a corda Ré, sem dedos."],
+ ["Mi, dedo 1","E4","É a primeira linha, a de baixo."],
+ ["Fá♯, dedo 2","F#4","É o primeiro espaço."],
+ ["Sol, dedo 3","G4","É a segunda linha, onde a clave de Sol faz a voltinha."],
+ ["Mi solta","E5","É o quarto espaço. É a corda Mi, a mais fina, sem dedos."]];
+// Brilha, brilha, estrelinha (melodia tradicional)
+const MUSICA="A4 A4 E5 E5 F#5 F#5 E5 D5 D5 C#5 C#5 B4 B4 A4".split(" ");
+let modo="licao",passo=0,jogo=false,corda=2,alvo="A4",recado="",marcado="";
+
+function pauta(n){
+  const passo="CDEFGAB".indexOf(n[0])+7*+n.slice(-1)-30,y=p=>90-p*7;
+  let s="";
+  for(const p of [0,2,4,6,8])s+=`<path d="M10 ${y(p)}H210"/>`;
+  for(let p=-2;p>=passo;p-=2)s+=`<path d="M118 ${y(p)}h34"/>`;
+  for(let p=10;p<=passo;p+=2)s+=`<path d="M118 ${y(p)}h34"/>`;
+  s+=`<path d="M42 112c-8 8 4 14 8 6c3-8-8-60-8-80c0-18 16-24 12-4c-3 16-28 24-28 44c0 20 34 24 34 5c0-16-26-16-24 0" stroke-width="2.5"/>`;
+  s+=`<ellipse cx="135" cy="${y(passo)}" rx="8" ry="6" fill="currentColor"/><path d="${passo<4?`M143 ${y(passo)}v-40`:`M127 ${y(passo)}v40`}" stroke-width="2"/>`;
+  if(n[1]==="#")s+=`<text x="103" y="${y(passo)+7}" font-size="22" fill="currentColor" stroke="none">♯</text>`;
+  return `<svg viewBox="0 0 220 160" role="img" aria-label="${jogo?"Nota na pauta":"Pauta com a nota "+nome(n)}" style="width:100%;max-width:300px;display:block;margin:auto" fill="none" stroke="currentColor" stroke-width="1.3">${s}</svg>`;
+}
+const sortear=()=>{const notas=corda<0?CORDAS.flatMap(c=>c[1]):CORDAS[corda][1];let n;do n=notas[Math.floor(Math.random()*notas.length)];while(n===alvo);alvo=n;recado="";marcado=""};
+
+function miniViolino(){
+  const c=cartao("Mini violino: aprender a ler 🎼");
+  const ajuda=el("details","",c);ajuda.style.margin="0 0 10px";
+  el("summary","🐰 Nunca peguei num violino: comece aqui",ajuda).style.fontWeight="800";
+  for(const t of [
+    "Violino: apoie no ombro esquerdo e encoste o queixo de leve na queixeira.",
+    "Arco: segure sem apertar, com o polegar curvado.",
+    "Som: passe o arco devagar, entre o cavalete e o espelho (a parte preta).",
+    "Cordas, da mais grossa para a mais fina: Sol, Ré, Lá, Mi.",
+    "Partitura: bolinha mais alta, som mais agudo.",
+    "Dor é sinal para parar e descansar."])el("p",t,ajuda);
+  let l=el("div","",c,"linha");l.style.flexWrap="wrap";
+  for(const [t,m] of [["Lições","licao"],["Música","musica"],["Explorar","explorar"],["Adivinhar","jogo"]])botao(t,l,()=>{modo=m;jogo=m==="jogo";recado="";marcado="";passo=0;if(jogo)sortear();desenhar()}).setAttribute("aria-pressed",modo===m);
+  const v=dados(),i=Math.min(v.licao??0,LICOES.length-1);
+  if(modo==="licao"){
+    const [titulo,n,texto]=LICOES[i];alvo=n;
+    el("h3",`Lição ${i+1} de ${LICOES.length}: ${titulo}`,c);el("p",["Passe o arco na corda Lá. Não aperte nada.","Aperte a corda Lá com o dedo indicador.","Deixe o indicador e coloque também o dedo do meio.","Deixe os dois e coloque também o anelar.","Passe o arco na corda Ré. Não aperte nada.","Na corda Ré, aperte com o indicador.","Na corda Ré, coloque também o dedo do meio.","Na corda Ré, coloque também o anelar.","Passe o arco na corda Mi, a mais fina. Não aperte nada."][i],c).style.fontSize="1.1rem";
+    el("p","Toque em Ouvir. Depois faça igual no seu violino.",c);
+    const mais=el("details","",c);el("summary","Onde essa nota fica na partitura?",mais);el("p",texto.split(". ")[0]+".",mais);
+    l=el("div","",c,"linha");l.style.flexWrap="wrap";
+    botao("Ouvir",l,()=>tom(freq(n),2,.35));
+    if(i>0)botao("‹ Anterior",l,()=>{v.licao=i-1;recado="";salvar();desenhar()});
+    if(i<LICOES.length-1)botao("Próxima ›",l,()=>{v.licao=i+1;recado="";salvar();desenhar()});
+  }
+  if(modo==="musica"){
+    alvo=MUSICA[passo%MUSICA.length];
+    el("h3","Brilha, brilha, estrelinha",c);el("p",`Nota ${passo%MUSICA.length+1} de ${MUSICA.length}: ${nome(alvo)}. Toque na bolinha rosa para seguir.`,c);
+    botao("Começar de novo",c,()=>{passo=0;recado="";desenhar()});
+  }
+  if(jogo){
+    el("p","Qual corda treinar?",c);l=el("div","",c,"linha");l.style.flexWrap="wrap";
+    ["Sol","Ré","Lá","Mi","Todas"].forEach((t,i)=>{const k=i>3?-1:i;botao(t,l,()=>{corda=k;sortear();desenhar()}).setAttribute("aria-pressed",corda===k)});
+  }
+  el("div","",c).innerHTML=pauta(alvo);
+  const aviso=el("p",recado||(jogo?"Toque no lugar dessa nota no violino.":"Toque numa bolinha do violino."),c);aviso.style.cssText="text-align:center;font-weight:700";aviso.setAttribute("aria-live","polite");
+  if(jogo){l=el("div","",c,"linha");botao("Ouvir",l,()=>tom(freq(alvo),1.5,.35));botao("Outra nota",l,()=>{sortear();desenhar()})}
+  const braco=el("div","",c);braco.style.cssText="display:grid;grid-template-columns:repeat(4,1fr);row-gap:8px;max-width:280px;margin:10px auto;padding:12px 8px;background:#6b4550;border-radius:40px 40px 90px 90px";
+  for(const [t] of CORDAS)el("b",t,braco).style.cssText="color:#fff;text-align:center";
+  for(let i=0;i<5;i++)CORDAS.forEach(([t,notas])=>{
+    const n=notas[i],guia=(modo==="licao"||modo==="musica")&&n===alvo&&CORDAS.findIndex(x=>x[1].includes(n)&&(x[1][0]===n||x[1].indexOf(n)<4))===CORDAS.findIndex(x=>x[0]===t),casa=el("div","",braco),id=t+i;
+    casa.style.cssText="display:flex;justify-content:center;background:linear-gradient(#f4dfe4,#f4dfe4) center/2px calc(100% + 8px) no-repeat";
+    const b=botao(jogo?String(i):nome(n),casa,()=>{
+      tom(freq(n),1.5,.35);marcado=id;
+      if(modo==="musica"){if(n===alvo){passo++;recado=passo%MUSICA.length?"":"Você tocou a música inteira 💗"}else recado=`Essa é ${nome(n)}. Procure ${nome(alvo)}.`}
+      else if(modo==="licao")recado=n===alvo?`Isso! ${nome(n)}, ${dedo(i)} 💗`:`Essa é ${nome(n)}. A da lição está em rosa.`
+      else if(!jogo){alvo=n;recado=`${nome(n)}: corda ${t}, ${dedo(i)}.`}
+      else recado=n===alvo?`Isso! É ${nome(n)}: corda ${t}, ${dedo(i)} 💗`:`Essa é ${nome(n)}. Pode tentar de novo, sem pressa.`;
+      desenhar();
+    },"");
+    b.style.cssText=`width:46px;height:46px;border-radius:50%;border:2px solid #ffd6e4;font-weight:800;background:${guia||marcado===id&&modo!=="licao"&&modo!=="musica"?"#ff8fb3":"#fff"};color:#5a3d4a`;
+    if(guia)b.style.boxShadow="0 0 0 5px #ffd6e4";
+    b.setAttribute("aria-label",`corda ${t}, ${dedo(i)}`);
+  });
+  el("small","De cima para baixo: corda solta (0), depois os dedos 1, 2, 3 e 4. O sinal ♯ deixa a nota um pouquinho mais aguda.",c);
+}
+
+function desenhar(){
+  const rolagem=scrollY;
+  const v=dados();aba.replaceChildren();
+  botao("‹ Voltar ao início",aba,()=>{pararMetro();go("hoje")}).style.marginBottom="14px";
+
+  let c=cartao("Afinação 🎵");el("p","Toque numa corda para ouvir a nota.",c);
+  let l=el("div","",c,"linha");
+  for(const [n,f] of [["Sol",196],["Ré",293.66],["Lá",440],["Mi",659.25]])botao(n,l,()=>tom(f,3,.35));
+
+  miniViolino();
+
+  c=cartao("Treino de hoje 🎀");
+  const feitos=hojeFeitos();
+  v.passos.forEach((p,i)=>{
+    const linha=el("div","",c,"linha");
+    const b=botao((feitos.includes(p)?"✓ ":"○ ")+p,linha,()=>{v.feito={d:dia(),ids:feitos.includes(p)?feitos.filter(x=>x!==p):[...feitos,p]};salvar();desenhar()});
+    b.setAttribute("aria-pressed",feitos.includes(p));b.style.flex="1";
+    botao("✕",linha,()=>{if(confirm(`Tirar "${p}" do treino?`)){v.passos.splice(i,1);salvar();desenhar()}}).setAttribute("aria-label","Tirar "+p);
+  });
+  l=el("div","",c,"linha");const novo=el("input","",l);novo.placeholder="Novo passo";novo.maxLength=60;
+  botao("+ Adicionar",l,()=>{const t=novo.value.trim();if(t&&!v.passos.includes(t)){v.passos.push(t);salvar();desenhar()}});
+
+  c=cartao("Tempo de treino ⏳");
+  const visor=el("p",inicioTreino?tempo():"00:00",c);visor.id="vl-tempo";visor.style.cssText="font-size:2rem;font-weight:800;text-align:center";
+  botao(inicioTreino?"Terminar e guardar":"Começar",c,()=>{
+    if(!inicioTreino)inicioTreino=Date.now();
+    else{const min=Math.round((Date.now()-inicioTreino)/60000);if(min)v.sessoes.push({d:dia(),min});inicioTreino=0;salvar()}
+    desenhar()},"btn");
+  const soma=v.sessoes.filter(s=>s.d===dia()).reduce((a,s)=>a+s.min,0);
+  el("p",`Hoje: ${soma} min. Qualquer tempo conta.`,c);
+  for(const s of v.sessoes.slice(-5).reverse())el("small",`${s.d.split("-").reverse().join("/")}: ${s.min} min`,c).style.display="block";
+
+  c=cartao("Metrônomo 🕰️");const rotulo=el("p",`${v.bpm} batidas por minuto`,c);
+  const faixa=el("input","",c);faixa.type="range";faixa.min=40;faixa.max=160;faixa.value=v.bpm;faixa.style.width="100%";faixa.setAttribute("aria-label","Velocidade");
+  faixa.oninput=()=>{v.bpm=+faixa.value;rotulo.textContent=`${v.bpm} batidas por minuto`;if(metro)ligarMetro()};faixa.onchange=()=>salvar();
+  botao(metro?"Parar":"Ligar",c,()=>{metro?pararMetro():ligarMetro();desenhar()});
+
+  c=cartao("Anotações 📝");const nota=el("textarea","",c);nota.rows=4;nota.style.width="100%";nota.value=v.nota;
+  nota.placeholder="O que a professora pediu, trechos difíceis, o que ficou bonito…";nota.onchange=()=>{v.nota=nota.value;salvar()};
+  scrollTo(0,rolagem);
+}
+setInterval(()=>{const t=document.querySelector("#vl-tempo");if(t&&inicioTreino)t.textContent=tempo()},1000);
+})();
+</script>
 </body>
 </html>
