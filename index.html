@@ -2128,8 +2128,8 @@ const hojeFeitos=()=>{const v=dados();return v.feito.d===dia()?v.feito.ids:[]};
 
 const aba=el("div","",main);aba.dataset.tab="violino";aba.hidden=true;
 const abrirAba=botao("🎻 Treino de violino",null,()=>{if(!pronto)return;go("violino");desenhar()});
-abrirAba.style.marginBottom="14px";
-document.querySelector("#dif-btn").after(abrirAba);
+abrirAba.style.margin="10px 0 14px";
+(document.querySelector(".menu-4")??document.querySelector("#dif-btn")).after(abrirAba);
 
 let audio,metro=null,inicioTreino=0;
 function tom(freq,dur,vol){
